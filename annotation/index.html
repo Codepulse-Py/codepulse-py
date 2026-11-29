@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Annotation</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#1d1d1b;--muted:#6b6b66;--line:#e4e3de;--card:#fff;--hl:#fff1c2;--accent:#2457c5;--ok:#1f7a3d}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--muted:#9b9a93;--line:#2e2e2b;--card:#1f1f1d;--hl:#4a3f12;--accent:#7aa2ff;--ok:#5fc27e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+header{display:flex;gap:16px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header b{font-size:16px}.muted{color:var(--muted)}main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;padding:16px 20px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 8px}
+pre{margin:0;overflow:auto;font:13px/1.45 ui-monospace,Menlo,monospace;max-height:60vh}
+.ln{display:inline-block;width:3.2em;color:var(--muted);user-select:none}.hl{background:var(--hl)}
+table{border-collapse:collapse;width:100%;font-size:13px}td{padding:3px 6px;border-top:1px solid var(--line);vertical-align:top}
+td.t{white-space:nowrap;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}tr.zero td{border-top:2px solid var(--accent)}
+.labels{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 10px;cursor:pointer}
+button.sel{border-color:var(--accent);outline:2px solid var(--accent)}button.nav{padding:6px 14px}kbd{font:12px ui-monospace,monospace;color:var(--muted)}
+textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--card);color:var(--fg)}
+.code-tabs button{padding:3px 8px;font-size:13px}.cb{font-size:13px}.cb td:first-child{font-weight:600;white-space:nowrap}.saved{color:var(--ok)}
+</style></head><body>
+<header><b>CodePulse-Py annotation</b><span id="who" class="muted"></span><span id="pos"></span><span id="progress" class="muted"></span>
+<span style="flex:1"></span><button class="nav" id="prev">&larr; Previous</button><button class="nav" id="next">Next &rarr;</button><button class="nav" id="open">Next unlabelled</button></header>
+<main>
+<section class="card"><h2 id="what"></h2><div id="flag" class="muted"></div>
+<div class="code-tabs" style="margin:8px 0"><button id="tab-now" class="sel">Code at this moment</button> <button id="tab-after">Code 30 s later</button></div>
+<pre id="code"></pre></section>
+<section class="card"><h2>Label</h2>
+<div class="labels" id="labels"></div>
+<textarea id="note" rows="2" placeholder="Note (optional): what made you decide"></textarea>
+<div id="status" class="muted" style="margin-top:6px"></div>
+<h2 style="margin-top:16px">Edits and runs, &plusmn;30 s <span class="muted">(0 s = this moment)</span></h2>
+<table id="trace"></table>
+<h2 style="margin-top:16px">Codebook (Appendix A)</h2><table class="cb" id="codebook"></table>
+<p class="muted cb">A misconception label needs the structural condition <b>and</b> at least one behavioural or outcome indicator. Otherwise label NONE. Keys: <kbd>1</kbd>&ndash;<kbd>8</kbd> label, <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> previous/next.</p>
+</section></main>
+<script>
+let meta, cur, view = "now";
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
+async function j(u, o) { const r = await fetch(u, o); if (!r.ok) throw new Error(await r.text()); return r.json(); }
+function renderCode() {
+  const text = view === "now" ? cur.code : cur.code_after_30s;
+  const marks = new Set();
+  if (view === "now") for (const f of cur.flagged) for (let l = f.line; l <= f.end_line; l++) marks.add(l);
+  $("code").innerHTML = text.split("\n").map((l, i) => `<span class="${marks.has(i + 1) ? "hl" : ""}"><span class="ln">${i + 1}</span>${esc(l)}</span>`).join("\n");
+  $("tab-now").classList.toggle("sel", view === "now"); $("tab-after").classList.toggle("sel", view === "after");
+  const first = $("code").querySelector(".hl");  // bring the flagged line into view
+  $("code").scrollTop = first ? Math.max(0, first.offsetTop - $("code").offsetTop - $("code").clientHeight / 3) : 0;
+}
+async function load(id) {
+  cur = await j("/api/item/" + id); view = "now";
+  $("pos").textContent = `Item ${cur.position} of ${meta.total} (${cur.item_id})`;
+  $("what").textContent = cur.kind === "candidate" ? `Candidate: ${meta.codebook[cur.detector].title}` : "Random window (no detector flag)";
+  $("flag").textContent = cur.kind === "candidate" ? (cur.flagged.map(f => `line ${f.line}: ${f.message}`).join("  ·  ") || "flag not visible in this exact state") : `${cur.cohort} · ${cur.file}`;
+  renderCode();
+  $("trace").innerHTML = cur.trace.map(s => `<tr><td class="t">${s.t > 0 ? "+" : ""}${s.t.toFixed(1)} s</td><td>${esc(s.what)}${s.file !== cur.file ? ` <span class="muted">(${esc(s.file)})</span>` : ""}</td></tr>`).join("") || "<tr><td class='muted'>no edits or runs</td></tr>";
+  const firstAfter = [...$("trace").rows].findIndex((r, i) => cur.trace[i] && cur.trace[i].t >= 0); if (firstAfter > 0) $("trace").rows[firstAfter].classList.add("zero");
+  $("note").value = cur.saved ? cur.saved.note : "";
+  markSelected(); history.replaceState(null, "", "#" + cur.item_id);
+}
+function markSelected() {
+  for (const b of $("labels").children) b.classList.toggle("sel", cur.saved && cur.saved.label === b.dataset.label);
+  $("status").innerHTML = cur.saved ? `<span class="saved">Saved: ${cur.saved.label}</span>` : "Not labelled yet";
+}
+async function choose(label) {
+  const r = await j("/api/label", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({item_id: cur.item_id, label, note: $("note").value})});
+  cur.saved = {label, note: $("note").value}; markSelected(); meta.done = r.done; progress();
+  if (cur.next_open) setTimeout(() => load(cur.next_open), 250);
+}
+function progress() { $("progress").textContent = `${meta.done} of ${meta.total} labelled`; }
+(async () => {
+  meta = await j("/api/meta");
+  $("who").textContent = `annotator ${meta.annotator}${meta.shared_only ? " (shared subset)" : ""}`; progress();
+  $("labels").innerHTML = meta.labels.map((l, i) => `<button data-label="${l}">${i + 1} · ${l === "NONE" ? "NONE" : meta.codebook[l].title}</button>`).join("");
+  for (const b of $("labels").children) b.onclick = () => choose(b.dataset.label);
+  $("codebook").innerHTML = Object.values(meta.codebook).map(c => `<tr><td>${c.title}</td><td><b>Yes:</b> ${esc(c.yes)}<br><b>NONE:</b> ${esc(c.no)}</td></tr>`).join("");
+  $("prev").onclick = () => cur.previous && load(cur.previous); $("next").onclick = () => cur.next && load(cur.next);
+  $("open").onclick = () => cur.next_open && load(cur.next_open);
+  $("tab-now").onclick = () => { view = "now"; renderCode(); }; $("tab-after").onclick = () => { view = "after"; renderCode(); };
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "TEXTAREA") return;
+    const n = parseInt(e.key); if (n >= 1 && n <= meta.labels.length) choose(meta.labels[n - 1]);
+    if (e.key === "ArrowRight") $("next").click(); if (e.key === "ArrowLeft") $("prev").click();
+  });
+  const start = location.hash.slice(1) || meta.first_open; if (start) load(start);
+})();
+</script></body></html>

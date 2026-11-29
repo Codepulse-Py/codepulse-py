@@ -86,6 +86,12 @@ Validate synthetic windows against real data (the panel's check; see [docs/synth
 python scripts/validate_synthetic.py run
 ```
 
+Manually verify candidates in a local labelling tool (see [docs/annotation.md](docs/annotation.md)):
+
+```bash
+python scripts/annotate.py prepare && python scripts/annotate.py serve --annotator A
+```
+
 ## Running the stack
 
 ```bash
