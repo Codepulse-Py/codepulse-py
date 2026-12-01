@@ -113,17 +113,28 @@ conceding, after seeing B's reasoning. It is not independent agreement. **Report
 resolution (0.749) as the reliability estimate**, and the after value as the outcome of the
 resolution process.
 
-### Adjudication (author, to do)
+### Adjudication (author, done)
 
-One item is still disputed: **I0431**. Both annotators kept their labels.
+One item, **I0431**, was still disputed after the discussion. Both annotators kept their labels:
 
 | Annotator | Label | Reading |
 |---|---|---|
 | A | NONE | The rewritten `break` is unreachable, but the one run shows no reaction |
 | B | indentation scope | Writing the `break` inside the `if` after `continue` and running it shows an expectation that the block belongs one level out |
 
-The author fills in `final_label` and `reason` in `data/labels/adjudication.csv`, then runs
-`python scripts/agreement.py report`. This writes `data/labels/resolved_shared.csv`.
+**The author decided indentation scope** (`data/labels/adjudication.csv`).
+
+### Final shared labels
+
+`data/labels/resolved_shared.csv`: 123 items, of which 122 were agreed and 1 adjudicated.
+
+| Label | Items |
+|---|---:|
+| NONE | 95 |
+| Indentation scope | 10 |
+| Global vs local | 8 |
+| Int vs float division | 7 |
+| `self` confusion | 3 |
 
 ## Consistency note for the gate
 

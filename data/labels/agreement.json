@@ -138,6 +138,13 @@
   },
   "adjudication": {
     "items": 1,
-    "decided": 0
+    "decided": 1
+  },
+  "final_label_counts": {
+    "NONE": 95,
+    "indentation_scope": 10,
+    "global_local": 8,
+    "int_division": 7,
+    "self_confusion": 3
   }
 }
