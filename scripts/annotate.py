@@ -5,6 +5,12 @@
     python scripts/annotate.py serve --annotator B --shared # second annotator, shared subset
     python scripts/annotate.py export                       # verified labels + gate
 
+AI annotators (method change, see docs/annotation.md):
+
+    python scripts/annotate.py packet --annotator A           # all items, batches
+    python scripts/annotate.py packet --annotator B --shared  # shared subset only
+    python scripts/annotate.py ingest --annotator A --model NAME OUT.jsonl ...
+
 ``prepare`` writes data/labels/sample.csv (item metadata, committed) and
 data/interim/annotation/items.jsonl (code and traces from the dataset,
 git-ignored). Labels are written to data/labels/annotations_<annotator>.csv.
@@ -29,6 +35,8 @@ sys.path.insert(0, str(ROOT))
 
 from annotation.codebook import CODEBOOK, NONE  # noqa: E402
 from annotation.content import session_content  # noqa: E402
+from annotation.packet import ingest as ingest_jsonl  # noqa: E402
+from annotation.packet import prompt_sha256, write_packets  # noqa: E402
 from annotation.sample import build_sample  # noqa: E402
 from features.run_outcomes import load_run_outcomes  # noqa: E402
 from features.windows import RunOutcome  # noqa: E402
@@ -126,6 +134,39 @@ def export(annotator: str) -> int:
     return 0
 
 
+def _items(shared: bool) -> list[dict]:
+    items = [json.loads(x) for x in ITEMS.read_text().splitlines() if x.strip()]
+    return [i for i in items if i["shared"]] if shared else items
+
+
+def packet(annotator: str, shared: bool, batch_size: int) -> int:
+    """Packets for an AI annotator: shared instructions + rendered items, no other labels."""
+    out = INTERIM / "annotation" / "packets" / annotator
+    paths = write_packets(_items(shared), out, annotator, batch_size)
+    print(f"{len(paths)} packet(s) for annotator {annotator} in {out}")
+    return 0
+
+
+def ingest(annotator: str, model: str, shared: bool, paths: list[Path]) -> int:
+    """Validate an AI annotator's JSON Lines output and record who produced it."""
+    expected = [i["item_id"] for i in _items(shared)]
+    out = LABELS / f"annotations_{annotator}.csv"
+    result = ingest_jsonl(paths, expected, annotator, out)
+    registry_path = LABELS / "annotators.json"
+    registry = json.loads(registry_path.read_text()) if registry_path.exists() else {}
+    registry[annotator] = {
+        "kind": "AI model (not a person)",
+        "model": model,
+        "instructions": "annotation/ai_prompt.md",
+        "instructions_sha256": prompt_sha256(),
+        "items": "shared subset" if shared else "all",
+        "labelled": result["labelled"],
+    }
+    registry_path.write_text(json.dumps(registry, indent=2) + "\n")
+    print(json.dumps({k: v if k != "missing" else len(v) for k, v in result.items()}, indent=2))
+    return 0 if not result["missing"] and not result["problems"] else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -138,9 +179,22 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--port", type=int, default=8765)
     e = sub.add_parser("export")
     e.add_argument("--annotator", default="A")
+    p = sub.add_parser("packet")
+    p.add_argument("--annotator", required=True)
+    p.add_argument("--shared", action="store_true")
+    p.add_argument("--batch-size", type=int, default=25)
+    g = sub.add_parser("ingest")
+    g.add_argument("--annotator", required=True)
+    g.add_argument("--model", required=True, help="the model's exact name and version")
+    g.add_argument("--shared", action="store_true")
+    g.add_argument("paths", type=Path, nargs="+")
     args = parser.parse_args(argv)
     if args.command == "prepare":
         return prepare()
+    if args.command == "packet":
+        return packet(args.annotator, args.shared, args.batch_size)
+    if args.command == "ingest":
+        return ingest(args.annotator, args.model, args.shared, args.paths)
     if args.command == "serve":
         return serve(args.annotator, args.shared, args.port)
     return export(args.annotator)

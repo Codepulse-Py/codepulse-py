@@ -58,6 +58,7 @@ v2 §6.6 is now §3.2.1, and v2 §7 is now §3.2.3–3.2.4.
 | Occurrence gate across both cohorts: fewer than 50 **verified** real cases means the misconception is exploratory and excluded from the main claims. | #8 |
 | The NONE class is built from flagged slips plus random unflagged windows. A random unflagged sample estimates the detectors' missed cases. | #10 |
 | κ is reported before and after resolution, with a shared subset of at least 20%. | #11 |
+| **Method change (Dec 2026):** both annotators are AI models (A: `claude-opus-5-5`, all items; B: Gemini Neon, 123 shared items). The labels are reported as model labels, and κ as agreement between two models. A blind human spot-check of 50 shared items is recommended, and supervisor approval should be recorded. See `docs/annotation.md`. | #10, #11, #41 |
 | Detection phases: earliness is measured for the pre-run misconceptions (aliasing, identity, indentation, int/float division). For the post-run ones (mutable default, global/local, `self`), p95 time-to-flag must be ≤ 11 s. | #27 |
 | Statistical testing: a bootstrap CI over students for fusion − B3, and McNemar's test against each baseline. | #28 |
 | Run events confirmed in both cohorts (#2), so RUNNING and execution features are used in training. | #5, #7 |
@@ -68,7 +69,7 @@ v2 §6.6 is now §3.2.1, and v2 §7 is now §3.2.3–3.2.4.
 | Objective | Due | Status on 26 Nov 2026 |
 |---|---|---|
 | SO1 Schema audit, code-state replay, occurrence count | 31 Oct 2026 | Audit (#2) and replay (#3) done; detectors 1–4 in review (#6); detectors 5–7 (#40) and the count (#8) outstanding, so **overdue** |
-| SO2 Human-verified corpus, κ ≥ 0.80 | 15 Dec 2026 | Not started (#10, #11, #41) |
+| SO2 Human-verified corpus, κ ≥ 0.80 | 15 Dec 2026 | Changed to two AI annotators. A has labelled all 598 items; under A, no class reaches the 50-case gate. B is pending (#10, #11, #41) |
 | SO3 LoRA fusion model and ablation under five-fold CV | 31 Jan 2027 | Not started |
 | SO4 Web MVP, p95 latency < 1 s | 28 Feb 2027 | Scaffold only (#1) |
 | SO5 Replay, cross-cohort and expert evaluation | 31 Mar 2027 | Not started |
