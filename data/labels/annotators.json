@@ -9,7 +9,7 @@
   },
   "B": {
     "kind": "AI model (not a person)",
-    "model": "Gemini Neon",
+    "model": "Gemini Neon (macOS app 1.150.3.1601, 2026-12-01)",
     "instructions": "annotation/ai_prompt.md",
     "instructions_sha256": "a1130014770c75f02e6483a07c4099d013de65a69cbfcb7ba20568253a018b76",
     "items": "shared subset",
@@ -17,7 +17,7 @@
   },
   "S_B": {
     "kind": "AI model (not a person)",
-    "model": "Gemini Neon",
+    "model": "Gemini Neon (macOS app 1.150.3.1601, 2026-12-01)",
     "instructions": "annotation/ai_prompt_synthetic.md",
     "instructions_sha256": "74442c9a06aa81ccb16ee4b653210d3ac3821bdc61d28a8e859ea0ed7d30a937",
     "items": "synthetic task (synthetic items + real decoys, blind)",
@@ -33,7 +33,7 @@
   },
   "discussion_B": {
     "kind": "AI model (not a person)",
-    "model": "Gemini Neon",
+    "model": "Gemini Neon (macOS app 1.150.3.1601, 2026-12-01)",
     "instructions": "annotation/ai_prompt_discussion.md + annotation/ai_prompt.md",
     "instructions_sha256": "b3353087abb7540d59232cb6f1d3b339790c624efe5ea24d3ed820a90a2a8686",
     "items": "disputed shared items (resolution round)",
@@ -49,7 +49,7 @@
   },
   "ext_B": {
     "kind": "AI model (not a person)",
-    "model": "Gemini Neon",
+    "model": "Gemini Neon (macOS app 1.150.3.1601, 2026-12-01)",
     "instructions": "annotation/ai_prompt.md",
     "instructions_sha256": "a1130014770c75f02e6483a07c4099d013de65a69cbfcb7ba20568253a018b76",
     "items": "shared subset (unflagged extension)",
