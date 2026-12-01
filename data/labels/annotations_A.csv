@@ -1,0 +1,599 @@
+item_id,label,note,annotator,labelled_at
+I0001,NONE,"Student is still writing final_test and duplicating a line; no run, error or sign of expecting the global to change.",A,2026-12-01T08:21:08+00:00
+I0002,NONE,"'is' sits inside print text whose quotes are missing; the NameError is fixed by adding quotes, not by changing an operator.",A,2026-12-01T08:21:08+00:00
+I0003,NONE,"continue after break while experimenting with loop control; the student then writes a new correctly indented block, no scope confusion shown.",A,2026-12-01T08:21:08+00:00
+I0004,int_division,"endNum / 2 typed inside range(), the run raised TypeError, and the student then removed the division.",A,2026-12-01T08:21:08+00:00
+I0005,NONE,Default list is part of a function header being written; it is never mutated or relied on.,A,2026-12-01T08:21:08+00:00
+I0006,NONE,Only comment editing.,A,2026-12-01T08:21:08+00:00
+I0007,NONE,Editing a corrupted template file; no misconception evidence.,A,2026-12-01T08:21:08+00:00
+I0008,NONE,List slicing and repetition work as intended.,A,2026-12-01T08:21:08+00:00
+I0009,NONE,Typing a function header.,A,2026-12-01T08:21:08+00:00
+I0010,NONE,Building an output string; no target misconception.,A,2026-12-01T08:21:08+00:00
+I0011,NONE,Random keyboard input being cleaned up.,A,2026-12-01T08:21:08+00:00
+I0012,NONE,"count += 1 typed in a recursive function, then count is turned into a parameter within 17 s without any run or error: redesigned, no struggle shown.",A,2026-12-01T08:21:08+00:00
+I0013,NONE,"'is' was typed on the way to 'if' (s changed to f) while writing a conditional expression, not a comparison.",A,2026-12-01T08:21:08+00:00
+I0014,NONE,"Outer loop logic for 'go again' uses continue/break oddly, but nothing shows an indentation expectation; it is control-flow drafting.",A,2026-12-01T08:21:08+00:00
+I0015,int_division,"Student switched // to /, ran and got an error, then restored //: alternating division operators by trial.",A,2026-12-01T08:21:08+00:00
+I0016,self_confusion,"Calls Face.changeMouth() on the class (and sets Face.__happy), and the run immediately raises TypeError.",A,2026-12-01T08:21:08+00:00
+I0017,global_local,"After a run raised UnboundLocalError, the student added a local numInteration = 0 inside the function to silence it, shadowing the global counter.",A,2026-12-01T08:21:08+00:00
+I0018,indentation_scope,The while loop and return sit outside the function body; the student re-indents line by line and gets repeated SyntaxError runs.,A,2026-12-01T08:21:08+00:00
+I0019,NONE,"i/2 in range() was wrapped in int() within 8 s, before any run: a slip corrected at once.",A,2026-12-01T08:21:08+00:00
+I0020,NONE,Pasted Monty Hall code; the default list is never mutated and is always overridden by an argument.,A,2026-12-01T08:21:08+00:00
+I0021,NONE,Adjusting format strings.,A,2026-12-01T08:21:08+00:00
+I0022,NONE,Filling in a broken template.,A,2026-12-01T08:21:08+00:00
+I0023,NONE,"again.lower without parentheses is a different error, not one of the seven.",A,2026-12-01T08:21:08+00:00
+I0024,NONE,Writing a binary search helper.,A,2026-12-01T08:21:08+00:00
+I0025,NONE,Filling in method bodies of a template.,A,2026-12-01T08:21:08+00:00
+I0026,NONE,Writing a new selection sort function.,A,2026-12-01T08:21:08+00:00
+I0027,NONE,"count += 1 added in several branches and then passed as a parameter, with no run or error: a redesign, no struggle with scope shown.",A,2026-12-01T08:21:08+00:00
+I0028,identity_literal,"Uses 'is True' to test numeric results (num % fac == 0 is True, then num // fac is True) and swaps operators between runs; borderline.",A,2026-12-01T08:21:08+00:00
+I0029,NONE,"Return inside the loop is dedented out during a restructuring within 13 s, before any run: corrected without investigation.",A,2026-12-01T08:21:08+00:00
+I0030,NONE,len(famList)/2 in range() is typed while the function is still being written; no run or reaction.,A,2026-12-01T08:21:08+00:00
+I0031,NONE,"Methods called on the class name, but the student is still writing (just added self to the definitions) and never runs it in the window.",A,2026-12-01T08:21:08+00:00
+I0032,global_local,"A run raised UnboundLocalError, and the student 'fixed' it by adding local right = 0 in both functions, so the module-level counter stays 0.",A,2026-12-01T08:21:08+00:00
+I0033,indentation_scope,Repeated IndentationError and SyntaxError runs while the student dedents a function body out of its def line by line.,A,2026-12-01T08:21:08+00:00
+I0034,NONE,i/2 in range() ran without error in this editor and the student shows no reaction.,A,2026-12-01T08:21:08+00:00
+I0035,NONE,Pasted code whose default list is never mutated; deleted shortly after.,A,2026-12-01T08:21:08+00:00
+I0036,NONE,Adjusting turtle colours.,A,2026-12-01T08:21:08+00:00
+I0037,NONE,Small edit to a template.,A,2026-12-01T08:21:08+00:00
+I0038,NONE,Commenting out code and starting a function.,A,2026-12-01T08:21:08+00:00
+I0039,NONE,Trying numbers for a test value.,A,2026-12-01T08:21:08+00:00
+I0040,NONE,Corrupted file being edited.,A,2026-12-01T08:21:08+00:00
+I0041,NONE,Writing output statements.,A,2026-12-01T08:21:08+00:00
+I0042,global_local,Before writing 'global count' the student tried and deleted a def count(count): count += 1 helper to increment the global; borderline.,A,2026-12-01T08:21:08+00:00
+I0043,identity_literal,"Switches from != to 'is not' and back to != around a run while comparing an input string with ""YES"".",A,2026-12-01T08:21:08+00:00
+I0044,NONE,"Rearranging an input loop in a game; the return and loop placement are design drafting, not a block-scope expectation.",A,2026-12-01T08:21:08+00:00
+I0045,int_division,"(count + 1) / 2 in range() raised TypeError, was removed, re-added, raised TypeError again and was removed: operator trial.",A,2026-12-01T08:21:08+00:00
+I0046,self_confusion,"Methods called on the class with TypeError runs, then the student writes face.draw_face(self), passing self explicitly.",A,2026-12-01T08:21:08+00:00
+I0047,NONE,"A local count is added inside the function and the global is then deleted, so the local is intended.",A,2026-12-01T08:21:08+00:00
+I0048,indentation_scope,"The student moves break between indentation levels inside the loop and runs, so the loop exits on its first pass.",A,2026-12-01T08:21:08+00:00
+I0049,NONE,i/2 in range() typed without any run or reaction in the window.,A,2026-12-01T08:21:08+00:00
+I0050,NONE,"A large paste with a default options list that is only read, never mutated.",A,2026-12-01T08:21:08+00:00
+I0051,NONE,"IndentationError runs come from mixing tabs and spaces in pasted code, not from a block-scope expectation.",A,2026-12-01T08:21:08+00:00
+I0052,NONE,Bulk re-indent of pasted code.,A,2026-12-01T08:21:08+00:00
+I0053,NONE,Editing a class; the TypeError is in another file.,A,2026-12-01T08:21:08+00:00
+I0054,NONE,Adjusting coordinates in a turtle class.,A,2026-12-01T08:21:08+00:00
+I0055,NONE,Starting a new file.,A,2026-12-01T08:21:08+00:00
+I0056,NONE,Tweaking drawing numbers between runs.,A,2026-12-01T08:21:08+00:00
+I0057,NONE,count is printed and incremented in main and then moved to module level; the ValueError is unrelated and nothing shows a scope struggle.,A,2026-12-01T08:21:08+00:00
+I0058,NONE,'is' typed on the way to 'if' (s changed to f) while writing a conditional expression.,A,2026-12-01T08:21:08+00:00
+I0059,NONE,"The errors come from 'return' used outside a function; this is a return misconception, not indentation scope.",A,2026-12-01T08:21:08+00:00
+I0060,int_division,len(...) / 4 in a slice; the student imports floor and ceil and tries .ceil and .floor to turn the float into an int by trial.,A,2026-12-01T08:21:08+00:00
+I0061,self_confusion,"Types def draw_face(self), then deletes self, the call raises TypeError, then removes the parentheses from Face() and the call: adding and removing by trial.",A,2026-12-01T08:21:08+00:00
+I0062,NONE,A leftover local 'again' while restructuring the main loop; no struggle with scope.,A,2026-12-01T08:21:08+00:00
+I0063,NONE,"Python 2 code pasted in: the SyntaxErrors come from print statements, then the block is deleted.",A,2026-12-01T08:21:08+00:00
+I0064,NONE,i / 2 typed in range() with no run or reaction.,A,2026-12-01T08:21:08+00:00
+I0065,NONE,Writing design notes in a docstring.,A,2026-12-01T08:21:08+00:00
+I0066,NONE,Removing a template placeholder.,A,2026-12-01T08:21:08+00:00
+I0067,NONE,Editing a class header.,A,2026-12-01T08:21:08+00:00
+I0068,NONE,Fixing a garbled print line.,A,2026-12-01T08:21:08+00:00
+I0069,NONE,Writing turtle drawing code.,A,2026-12-01T08:21:08+00:00
+I0070,NONE,Moving debug prints out of a loop.,A,2026-12-01T08:21:08+00:00
+I0071,NONE,count +=1 typed in a recursive function with no run or reaction in the window.,A,2026-12-01T08:21:08+00:00
+I0072,NONE,"A return before a loop is removed during restructuring, with no run.",A,2026-12-01T08:21:08+00:00
+I0073,NONE,"height1 / 8 as a range step, typed while the function is being written; no run.",A,2026-12-01T08:21:08+00:00
+I0074,self_confusion,"Calls Face.changeMouth() on the class and sets Face.__smile, then types self into the call and deletes it again.",A,2026-12-01T08:21:08+00:00
+I0075,global_local,"count2 += 1 inside a function, and the run then raises UnboundLocalError.",A,2026-12-01T08:21:08+00:00
+I0076,NONE,A break placed before the perfect-number check; the run finishes and the student shows no reaction in the window.,A,2026-12-01T08:21:08+00:00
+I0077,int_division,"Tries backslash, then '/', then backslash again, then '/ 2' inside range(), and the run raises TypeError: does not know which operator gives an int.",A,2026-12-01T08:21:08+00:00
+I0078,NONE,Restructuring input validation.,A,2026-12-01T08:21:08+00:00
+I0079,NONE,Editing face methods; the TypeError is unrelated to the seven.,A,2026-12-01T08:21:08+00:00
+I0080,NONE,Fixing a list name.,A,2026-12-01T08:21:08+00:00
+I0081,NONE,Writing list comprehensions.,A,2026-12-01T08:21:08+00:00
+I0082,NONE,Clearing old code.,A,2026-12-01T08:21:08+00:00
+I0083,NONE,Uncommenting a block.,A,2026-12-01T08:21:08+00:00
+I0084,global_local,"After threading count through parameters and incrementing it at module level, the student strips all the count plumbing out again: body rewritten around a scope problem.",A,2026-12-01T08:21:08+00:00
+I0085,NONE,A return inside a while loop in code being written; no run.,A,2026-12-01T08:21:08+00:00
+I0086,int_division,"Alternates between '/', '//' and '( / 2' in range() by trial while editing the loop bound.",A,2026-12-01T08:21:08+00:00
+I0087,self_confusion,"Writes changeMouth(self) and Face.self.changeEyes(), then removes self and calls methods on the class: adding and removing self by trial.",A,2026-12-01T08:21:08+00:00
+I0088,NONE,Pasted code with broken indentation; the local picker is incidental.,A,2026-12-01T08:21:08+00:00
+I0089,indentation_scope,"break is dedented to the loop body so the loop stops after one pass; the student runs twice, then tries continue at the same place.",A,2026-12-01T08:21:08+00:00
+I0090,int_division,"i/2 in range() raises TypeError; the student adds parentheses, gets TypeError again, then wraps it in int(): trial.",A,2026-12-01T08:21:08+00:00
+I0091,NONE,Writing print statements.,A,2026-12-01T08:21:08+00:00
+I0092,NONE,Uses Face.__attr in methods (class-level misuse) but shows no add/remove trial or error in this random window.,A,2026-12-01T08:21:08+00:00
+I0093,NONE,An import change; the TypeError is unrelated.,A,2026-12-01T08:21:08+00:00
+I0094,NONE,Writing a factor loop.,A,2026-12-01T08:21:08+00:00
+I0095,NONE,Writing a string-reversal loop.,A,2026-12-01T08:21:08+00:00
+I0096,NONE,Fixing += syntax.,A,2026-12-01T08:21:08+00:00
+I0097,NONE,The module-level counter l is moved into the function as a local before any UnboundLocalError; the TypeError comes from len() on an int.,A,2026-12-01T08:21:08+00:00
+I0098,indentation_scope,"break is moved between indentation levels across several runs, then replaced with continue: indentation placement by trial.",A,2026-12-01T08:21:08+00:00
+I0099,int_division,(count + 1)/2 in range() makes the run fail; the student removes the division and it runs.,A,2026-12-01T08:21:08+00:00
+I0100,self_confusion,"Starts typing face (the instance), deletes it and calls Face.changeEmotion() and Face.changeEyes() on the class instead.",A,2026-12-01T08:21:08+00:00
+I0101,global_local,Adds iterations += 1 to a function over a module-level counter; the run raises UnboundLocalError and the line is removed.,A,2026-12-01T08:21:08+00:00
+I0102,indentation_scope,break sits at column 0; re-indented to two different levels across two runs.,A,2026-12-01T08:21:08+00:00
+I0103,NONE,"range(1, a / 2) drafted; no TypeError or division change follows (the run outcome does not reflect it).",A,2026-12-01T08:21:08+00:00
+I0104,NONE,Turtle drawing; no misconception structure.,A,2026-12-01T08:21:08+00:00
+I0105,NONE,Stub function being written; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0106,NONE,"String/int comparison bugs, outside the codebook.",A,2026-12-01T08:21:08+00:00
+I0107,NONE,"input(eval(...)) reversed, outside the codebook.",A,2026-12-01T08:21:08+00:00
+I0108,NONE,Drafting calls; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0109,NONE,Moving an accumulator reset into the loop; runs succeed; no codebook issue.,A,2026-12-01T08:21:08+00:00
+I0110,global_local,Moves countFactor = 0 out of the function so += reads a module-level name without global; the next run errors.,A,2026-12-01T08:21:08+00:00
+I0111,NONE,return placed at the end of the while body while drafting; no run in window.,A,2026-12-01T08:21:08+00:00
+I0112,int_division,"range(1, count / 2) runs with an error; the student then wraps it in int().",A,2026-12-01T08:21:08+00:00
+I0113,NONE,"Experiment calling Test.getname() on the class, but no run or reaction in the window.",A,2026-12-01T08:21:08+00:00
+I0114,NONE,Code mid-refactor into a function (loop not yet indented); the flag reflects the refactor.,A,2026-12-01T08:21:08+00:00
+I0115,indentation_scope,break moved between indentation levels several times across runs (with continue tried).,A,2026-12-01T08:21:08+00:00
+I0116,int_division,Removes and re-adds int() around num/2+1 across runs; trial alternation over the float result.,A,2026-12-01T08:21:08+00:00
+I0117,NONE,Tab adjustments of print lines across runs; mixed tabs make the intended level unclear.,A,2026-12-01T08:21:08+00:00
+I0118,NONE,Drafting a seed/randint loop; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0119,NONE,Finished program; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0120,NONE,len() on an int; outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0121,NONE,Pasted code being split into lines.,A,2026-12-01T08:21:08+00:00
+I0122,NONE,Removing blank lines; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0123,NONE,Replaces a count parameter with a correct global declaration; no misconception shown.,A,2026-12-01T08:21:08+00:00
+I0124,NONE,return typed above a call while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0125,NONE,num / 2 typed and corrected to int(num / 2) + 1 within seconds without a run.,A,2026-12-01T08:21:08+00:00
+I0126,self_confusion,Calls Blobber.getVitals() on the class inside a method; the run raises TypeError.,A,2026-12-01T08:21:08+00:00
+I0127,indentation_scope,Function body dedented to module level; repeated IndentationError/SyntaxError runs with re-indent edits moving lines in and out of the def.,A,2026-12-01T08:21:08+00:00
+I0128,NONE,return inside a module-level loop; the SyntaxError run is equally explained by other syntax errors; no indentation trial.,A,2026-12-01T08:21:08+00:00
+I0129,NONE,"range(1, testNumber / 2) drafted; no run in window.",A,2026-12-01T08:21:08+00:00
+I0130,NONE,Removing a variable; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0131,NONE,Removing a call; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0132,NONE,Missing call parentheses on capitalize/lower; outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0133,NONE,Turtle drawing code being cleaned up; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0134,NONE,Name-mangled private attribute access errors (AttributeError); not a codebook misconception.,A,2026-12-01T08:21:08+00:00
+I0135,NONE,Writing comments; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0136,NONE,"Code being wrapped in a function and counters moved inside it; no run, consistent refactor.",A,2026-12-01T08:21:08+00:00
+I0137,NONE,"while loop with an immediate break used as a yes/no check; loop-control confusion, not indentation scope.",A,2026-12-01T08:21:08+00:00
+I0138,int_division,range(sizeDiff / 2) is run and then changed to // shortly after.,A,2026-12-01T08:21:08+00:00
+I0139,NONE,"Missing self added within seconds while drafting, without a run.",A,2026-12-01T08:21:08+00:00
+I0140,NONE,"Assigns value inside a function and reads it at module level, but no error or reaction in the window.",A,2026-12-01T08:21:08+00:00
+I0141,NONE,"break added to a while body and removed after a run; presence, not level, of the statement changes.",A,2026-12-01T08:21:08+00:00
+I0142,int_division,"range(2, endNum/2) raises TypeError; the student removes /2 and moves the division elsewhere.",A,2026-12-01T08:21:08+00:00
+I0143,NONE,Formatting output; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0144,NONE,Garbled file state from editing; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0145,NONE,Drafting an input loop; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0146,NONE,Turtle rotation code; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0147,NONE,Finished program; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0148,NONE,Changing call arguments; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0149,NONE,count += 1 typed in a function over a module-level counter but no run before the code is reordered.,A,2026-12-01T08:21:08+00:00
+I0150,NONE,return inside a for loop while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0151,NONE,Float index computed with / while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0152,NONE,"Renames the first parameter from self to blobber; valid Python, no run or error.",A,2026-12-01T08:21:08+00:00
+I0153,global_local,loops += 1 in a function over a module-level counter raises UnboundLocalError; the increment is moved to module level.,A,2026-12-01T08:21:08+00:00
+I0154,NONE,Whole file pasted; no edits to the loop.,A,2026-12-01T08:21:08+00:00
+I0155,int_division,"range(1, i/2+1) written and run; the run raises TypeError.",A,2026-12-01T08:21:08+00:00
+I0156,NONE,Output formatting; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0157,NONE,Drafting a script; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0158,NONE,Drafting; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0159,NONE,Building strings; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0160,NONE,Loop-control experiments with continue/break; outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0161,NONE,Import statements; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0162,NONE,count += 1 added inside a recursive function over a module-level counter; no run in window.,A,2026-12-01T08:21:08+00:00
+I0163,NONE,break in a module-level else while the block is being re-indented into a function; no run.,A,2026-12-01T08:21:08+00:00
+I0164,NONE,range(len(famList) / 2) typed; no run in window.,A,2026-12-01T08:21:08+00:00
+I0165,self_confusion,Method written without self but using self in the body; the student repeatedly adds and removes self and renames parameters in the signature.,A,2026-12-01T08:21:08+00:00
+I0166,indentation_scope,Loop body sits at module level; repeated SyntaxError/IndentationError runs while re-indenting lines into the function and loop.,A,2026-12-01T08:21:08+00:00
+I0167,NONE,break moved into the if during a bulk re-indent; no run or other indicator.,A,2026-12-01T08:21:08+00:00
+I0168,int_division,"range(2, i/2) is run immediately and raises TypeError.",A,2026-12-01T08:21:08+00:00
+I0169,NONE,Drafting with syntax errors; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0170,NONE,Fixing timer variable names; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0171,NONE,Loop range tweaks; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0172,NONE,Adding a clear function; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0173,NONE,str/int concatenation TypeError; outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0174,NONE,Adding a loop exit; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0175,NONE,count += 1 typed in a recursive function; no run in window.,A,2026-12-01T08:21:08+00:00
+I0176,NONE,return indented into the loop and run once; no error or further level changes in the window.,A,2026-12-01T08:21:08+00:00
+I0177,int_division,"range(1, i / 2) run gives an error; the student switches to //.",A,2026-12-01T08:21:08+00:00
+I0178,NONE,Blobber.getElapsedTime() called on the class while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0179,NONE,Drafting a helper function; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0180,NONE,break moved into the if during re-indentation; no run.,A,2026-12-01T08:21:08+00:00
+I0181,NONE,"range(1, i /2) drafted; no run.",A,2026-12-01T08:21:08+00:00
+I0182,NONE,Turtle drawing; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0183,NONE,Garbled file state; nothing assessable.,A,2026-12-01T08:21:08+00:00
+I0184,NONE,Commenting out functions; TypeError not tied to a codebook structure.,A,2026-12-01T08:21:08+00:00
+I0185,NONE,Garbled timer code; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0186,NONE,Drafting a pyramid function; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0187,NONE,Turtle tweaks; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0188,NONE,Assigns width inside a function over a module-level name; no run in window.,A,2026-12-01T08:21:08+00:00
+I0189,NONE,"Adds an else around a return inside a while loop; run stopped by the student, no clear evidence.",A,2026-12-01T08:21:08+00:00
+I0190,NONE,/ 2 added to a range step and removed within seconds without a run.,A,2026-12-01T08:21:08+00:00
+I0191,NONE,"Explicit self passed to methods (Blobber.vitalsOK(self), self.feedBlobber(self, food)) but no run in window.",A,2026-12-01T08:21:08+00:00
+I0192,NONE,loopCounter updated in a function over a module-level counter; no run.,A,2026-12-01T08:21:08+00:00
+I0193,indentation_scope,break moved between three indentation levels across successive runs.,A,2026-12-01T08:21:08+00:00
+I0194,int_division,"range(1,i/2) raises TypeError; the student wraps it in int().",A,2026-12-01T08:21:08+00:00
+I0195,NONE,Assignment vs comparison errors in conditions; outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0196,NONE,Defining function signatures; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0197,NONE,Assigning __smile etc. as locals in main instead of via the object; no run in window.,A,2026-12-01T08:21:08+00:00
+I0198,NONE,Loop experiments; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0199,NONE,Turtle loop; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0200,NONE,Drafting; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0201,NONE,count += 1 placed after returns in a function over a module-level counter; no run in window.,A,2026-12-01T08:21:08+00:00
+I0202,NONE,"while True with a deliberate trailing break; runs succeed, no sign of a scope error.",A,2026-12-01T08:21:08+00:00
+I0203,NONE,range() used with float bounds for a membership test; no run in window.,A,2026-12-01T08:21:08+00:00
+I0204,self_confusion,Removes self from method signatures and calls methods on the class (Face.drawHead()); runs raise TypeError and AttributeError.,A,2026-12-01T08:21:08+00:00
+I0205,NONE,Drafting a condition; nothing assessable.,A,2026-12-01T08:21:08+00:00
+I0206,NONE,"Trailing break in a replay loop removed after a run; presence of break, not indentation level.",A,2026-12-01T08:21:08+00:00
+I0207,int_division,"range(1, cap / 2) raises TypeError twice; the student switches to num // 2.",A,2026-12-01T08:21:08+00:00
+I0208,NONE,Drafting with sqrt; no division structure.,A,2026-12-01T08:21:08+00:00
+I0209,NONE,Loop experiments; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0210,NONE,Drafting a method body; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0211,NONE,Printing factors; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0212,NONE,List assignment; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0213,NONE,Filling placeholders; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0214,NONE,Adds a correct global declaration for a counter; no misconception evidence.,A,2026-12-01T08:21:08+00:00
+I0215,NONE,return placement inside loops edited while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0216,NONE,"Float bound comes from **(1/2) (square root), not misunderstood division; wrapped in int() after a run.",A,2026-12-01T08:21:08+00:00
+I0217,self_confusion,"Repeatedly renames self to __self and back across the class, conflating self with name-mangled attributes.",A,2026-12-01T08:21:08+00:00
+I0218,NONE,"Assigns start inside a function hoping to stop a module-level loop; runs stopped manually, but the or ""y"" bug confounds it.",A,2026-12-01T08:21:08+00:00
+I0219,NONE,Drafting with unreachable code; no run.,A,2026-12-01T08:21:08+00:00
+I0220,NONE,i/2 typed and changed to (i//2)+1 within seconds without a run.,A,2026-12-01T08:21:08+00:00
+I0221,NONE,Drafting input code; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0222,NONE,Correct // use; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0223,NONE,Commenting out code; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0224,NONE,Turtle coordinates; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0225,NONE,Drafting a string loop; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0226,NONE,Declaring global count in stub functions; no misconception shown.,A,2026-12-01T08:21:08+00:00
+I0227,NONE,rotation += inside a function over a module-level name; no run in window.,A,2026-12-01T08:21:08+00:00
+I0228,NONE,Stub code with unreachable print being deleted; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0229,int_division,"range(1, count / 2) run errors; the student wraps in int() then removes the division.",A,2026-12-01T08:21:08+00:00
+I0230,self_confusion,"Calls Face.draw_face() on the class; TypeError run, then tries Face.draw_face(self).",A,2026-12-01T08:21:08+00:00
+I0231,global_local,Assigns message inside a function and reads it at module level; the run raises NameError.,A,2026-12-01T08:21:08+00:00
+I0232,NONE,Loop-control edits around break/sys.exit; outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0233,int_division,"range(1, N/2 + 1) runs raise TypeError twice.",A,2026-12-01T08:21:08+00:00
+I0234,NONE,Output formatting; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0235,NONE,len() on an int fixed with str(); outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0236,NONE,Re-indenting a nested if body after an error; ordinary block structuring.,A,2026-12-01T08:21:08+00:00
+I0237,NONE,Filling in methods; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0238,NONE,AttributeError unrelated to the codebook.,A,2026-12-01T08:21:08+00:00
+I0239,NONE,Pasted binary search; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0240,NONE,"count += 1 typed in a recursive function, then removed; no run.",A,2026-12-01T08:21:08+00:00
+I0241,NONE,Functions nested under another function are dedented without a run.,A,2026-12-01T08:21:08+00:00
+I0242,NONE,range(len(...) / 2) edited; no run of this file in the window.,A,2026-12-01T08:21:08+00:00
+I0243,NONE,Calls Face.get_name() on the class while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0244,global_local,table read and then assigned in a function over a module-level name; the run raises UnboundLocalError.,A,2026-12-01T08:21:08+00:00
+I0245,NONE,Unreachable return in an except block while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0246,int_division,"range(2, (endNum / 2)) runs raise TypeError; the division is then removed.",A,2026-12-01T08:21:08+00:00
+I0247,NONE,Turtle arithmetic; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0248,NONE,Pasted code; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0249,NONE,Turtle loop tweaks; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0250,NONE,Dedented function body and stray y. prefixes; errors in another file.,A,2026-12-01T08:21:08+00:00
+I0251,NONE,Adding input statements; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0252,NONE,Editing a volume formula; no run.,A,2026-12-01T08:21:08+00:00
+I0253,global_local,Removes the local count = 0 so count += 1 reads the module-level counter; the run errors.,A,2026-12-01T08:21:08+00:00
+I0254,NONE,"Experimenting with break/continue in a scratch file; loop control, not scope.",A,2026-12-01T08:21:08+00:00
+I0255,int_division,"range(2, (num / 2 + 1)) errors on several runs; the student wraps it in int().",A,2026-12-01T08:21:08+00:00
+I0256,self_confusion,"Calls Face.isSmile()/Face.changeMouth() etc. on the class throughout, including inside methods; types self.__happy then reverts to Face.isHappy().",A,2026-12-01T08:21:08+00:00
+I0257,NONE,Refactoring a loop into a function with right += 1; no run.,A,2026-12-01T08:21:08+00:00
+I0258,NONE,"return sits in a for body; runs finish, no reaction to the placement.",A,2026-12-01T08:21:08+00:00
+I0259,NONE,"range(1, num / 2 + 1) drafted; no run.",A,2026-12-01T08:21:08+00:00
+I0260,NONE,Turtle drawing; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0261,NONE,Turtle drawing; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0262,NONE,Rounding a percentage; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0263,NONE,Factor loop; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0264,NONE,Calling setup; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0265,NONE,Comparison operator change; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0266,NONE,Local count = 0 replaces a counter call; no run.,A,2026-12-01T08:21:08+00:00
+I0267,NONE,"Unreachable line after break edited; runs succeed, no level changes.",A,2026-12-01T08:21:08+00:00
+I0268,NONE,Float bounds in range edited; no run.,A,2026-12-01T08:21:08+00:00
+I0269,NONE,"Uses myBlobber as the self name while drafting; valid Python, no run.",A,2026-12-01T08:21:08+00:00
+I0270,global_local,iterations += 1 in a function over a module-level counter raises UnboundLocalError on two runs.,A,2026-12-01T08:21:08+00:00
+I0271,NONE,"while vs if swapped around a break; loop/conditional confusion, outside the codebook.",A,2026-12-01T08:21:08+00:00
+I0272,NONE,"range(1, val/2) run (outcome unreliable for 2019); only parentheses added.",A,2026-12-01T08:21:08+00:00
+I0273,NONE,Writing a docstring; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0274,NONE,Pasted code; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0275,NONE,if/while swapped while drafting a pyramid; no assessable evidence.,A,2026-12-01T08:21:08+00:00
+I0276,NONE,range(360 / count) typed while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0277,NONE,"Existing Face.draw_face() calls not touched; edits elsewhere, no run.",A,2026-12-01T08:21:08+00:00
+I0278,global_local,Removes the local initialiser so numInteration += 1 reads the module-level counter; the run raises UnboundLocalError.,A,2026-12-01T08:21:08+00:00
+I0279,NONE,"break vs continue after a print; loop control, not indentation level.",A,2026-12-01T08:21:08+00:00
+I0280,int_division,"range(1, num / 2 + 1) gives repeated TypeErrors; the student tries round() and math.floor before using a separate cap.",A,2026-12-01T08:21:08+00:00
+I0281,NONE,Renaming variables; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0282,NONE,Local count = 0 added and removed without a run.,A,2026-12-01T08:21:08+00:00
+I0283,NONE,Rewriting return statements; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0284,int_division,"range(2, (i/2)+1) is run and errors; the student keeps adjusting the expression.",A,2026-12-01T08:21:08+00:00
+I0285,NONE,Typo selfs fixed to self while drafting.,A,2026-12-01T08:21:08+00:00
+I0286,NONE,Drafting a function that assigns a module-level name; no run.,A,2026-12-01T08:21:08+00:00
+I0287,NONE,"break appended to a while body; runs succeed, no level changes.",A,2026-12-01T08:21:08+00:00
+I0288,NONE,range(i / 2) drafted; no run.,A,2026-12-01T08:21:08+00:00
+I0289,NONE,Bulk re-indent with tabs; no run in window.,A,2026-12-01T08:21:08+00:00
+I0290,NONE,count updates typed and removed in main; no run.,A,2026-12-01T08:21:08+00:00
+I0291,NONE,Removing pasted line numbers; SyntaxErrors unrelated to scope.,A,2026-12-01T08:21:08+00:00
+I0292,int_division,"range(1, (1/2)*i + 1) run errors; the student moves the float expression into a variable.",A,2026-12-01T08:21:08+00:00
+I0293,self_confusion,face = Face (the class) then face.draw_face(face)/(self); TypeError and NameError runs while toggling self in a method signature.,A,2026-12-01T08:21:08+00:00
+I0294,global_local,iterations += 1 in a function over a module-level counter raises UnboundLocalError on two runs.,A,2026-12-01T08:21:08+00:00
+I0295,NONE,while loop with a trailing break while drafting; errors are syntax/attribute errors.,A,2026-12-01T08:21:08+00:00
+I0296,int_division,"range(1, i/2) raises TypeError; the student wraps it in int().",A,2026-12-01T08:21:08+00:00
+I0297,NONE,format() syntax; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0298,NONE,listSum += in a function over a module-level name; no run in window.,A,2026-12-01T08:21:08+00:00
+I0299,NONE,Unreachable loop after return while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0300,int_division,"range(2, k / 2) run errors; the student switches to //.",A,2026-12-01T08:21:08+00:00
+I0301,self_confusion,"Uses the class Face instead of the object, alternating Face.isHappy() and Face.isHappy = False.",A,2026-12-01T08:21:08+00:00
+I0302,indentation_scope,Function body dedented to module level; IndentationError run followed by re-indenting the loop into the function.,A,2026-12-01T08:21:08+00:00
+I0303,NONE,Editing a continue line; no run.,A,2026-12-01T08:21:08+00:00
+I0304,int_division,"Switches between // and / in range; the / version raises TypeError, then // 2 + 1 is used.",A,2026-12-01T08:21:08+00:00
+I0305,NONE,format() drafting; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0306,NONE,Debugging edits around count += 1; no run.,A,2026-12-01T08:21:08+00:00
+I0307,NONE,Drafting continue conditions; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0308,int_division,"range(1, number/2 + 1) errors on two runs; the division is then removed.",A,2026-12-01T08:21:08+00:00
+I0309,self_confusion,Strips self from method signatures and self. from calls so Face.draw_face() can be called on the class.,A,2026-12-01T08:21:08+00:00
+I0310,NONE,Refactoring a busy-wait loop into a function; no run.,A,2026-12-01T08:21:08+00:00
+I0311,NONE,"break statements added; run finishes, no reaction.",A,2026-12-01T08:21:08+00:00
+I0312,NONE,range((x/2) + 1) drafted; no run.,A,2026-12-01T08:21:08+00:00
+I0313,NONE,Comments; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0314,NONE,Removing a counter line; no run.,A,2026-12-01T08:21:08+00:00
+I0315,NONE,"Dedenting a loop body; run succeeds, ordinary restructuring.",A,2026-12-01T08:21:08+00:00
+I0316,NONE,range() used with float bounds for a membership test; not a division misconception.,A,2026-12-01T08:21:08+00:00
+I0317,NONE,Typo sel fixed to self.,A,2026-12-01T08:21:08+00:00
+I0318,global_local,count2 += 1 in a function over a module-level counter raises UnboundLocalError.,A,2026-12-01T08:21:08+00:00
+I0319,NONE,Bulk re-indent that also moves break into the if; no run in window.,A,2026-12-01T08:21:08+00:00
+I0320,NONE,"range(2,i/2) typed; no run.",A,2026-12-01T08:21:08+00:00
+I0321,NONE,Drafting a replay loop; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0322,NONE,Incomplete global line deleted; no run.,A,2026-12-01T08:21:08+00:00
+I0323,NONE,"return inside a for body while drafting; run succeeds, no reaction.",A,2026-12-01T08:21:08+00:00
+I0324,int_division,"Tries count / 1.5 and count / 1 in range with errors, then // 2, then removes the division.",A,2026-12-01T08:21:08+00:00
+I0325,self_confusion,"Calls Face.isSmile()/Face.isHappy() on the class, switching from attribute assignment on the class.",A,2026-12-01T08:21:08+00:00
+I0326,global_local,numIterations += 1 in a function over a module-level counter raises UnboundLocalError on repeated runs while the student fiddles with indentation.,A,2026-12-01T08:21:08+00:00
+I0327,NONE,"Module-level function bodies with SyntaxError runs, but edits target print parentheses and the block is then deleted.",A,2026-12-01T08:21:08+00:00
+I0328,int_division,"Types, deletes and retypes /2 in range across a run, then wraps the expression in int().",A,2026-12-01T08:21:08+00:00
+I0329,NONE,Docstring edits; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0330,NONE,count += 1 typed and removed; no run.,A,2026-12-01T08:21:08+00:00
+I0331,NONE,return inside a for loop while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0332,NONE,"Slice bounds rewritten with round(); no run, no error.",A,2026-12-01T08:21:08+00:00
+I0333,self_confusion,"Removes self and adds explicit wordinator parameters, then re-adds self; same alternation pattern as earlier in this file.",A,2026-12-01T08:21:08+00:00
+I0334,global_local,iterations += 1 raises UnboundLocalError; renaming the counter to loops does not help and the error repeats.,A,2026-12-01T08:21:08+00:00
+I0335,NONE,if changed to while for input validation; outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0336,NONE,Pasted code; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0337,NONE,Restoring commented code; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0338,NONE,Moves a counter initialiser to module level; no run in window.,A,2026-12-01T08:21:08+00:00
+I0339,NONE,print to return changes in a binary search; no run.,A,2026-12-01T08:21:08+00:00
+I0340,NONE,Index arithmetic changed from // to %; no run.,A,2026-12-01T08:21:08+00:00
+I0341,NONE,Test.get_name() typed on the class; no run.,A,2026-12-01T08:21:08+00:00
+I0342,NONE,Whole file pasted; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0343,NONE,Pasted code re-indented in bulk; no run.,A,2026-12-01T08:21:08+00:00
+I0344,NONE,"range(1,currentNumber/2) run (2019 outcome unreliable); no reaction.",A,2026-12-01T08:21:08+00:00
+I0345,NONE,Output formatting; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0346,NONE,count += 1 typed in main; no run.,A,2026-12-01T08:21:08+00:00
+I0347,NONE,return moved out of the loop without a run.,A,2026-12-01T08:21:08+00:00
+I0348,int_division,range((line2-r3)/2) raises TypeError; the student switches to //.,A,2026-12-01T08:21:08+00:00
+I0349,NONE,Wrapping code into a function with a bulk re-indent; no run.,A,2026-12-01T08:21:08+00:00
+I0350,NONE,"break added after a run and removed; presence, not level.",A,2026-12-01T08:21:08+00:00
+I0351,NONE,"range(2, a/2) drafted; no run.",A,2026-12-01T08:21:08+00:00
+I0352,NONE,Turtle drawing; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0353,NONE,Pasted code being re-indented; no run.,A,2026-12-01T08:21:08+00:00
+I0354,NONE,"An if/break dedented out of a loop after a run; single correction, no error.",A,2026-12-01T08:21:08+00:00
+I0355,NONE,/ changed to // without a run.,A,2026-12-01T08:21:08+00:00
+I0356,indentation_scope,Function body sits at module level; the student re-indents it into the def and runs get a NameError.,A,2026-12-01T08:21:08+00:00
+I0357,NONE,Re-indenting module-level lines back into nested blocks; no run in window.,A,2026-12-01T08:21:08+00:00
+I0358,NONE,Float bound from a square root exponent; SyntaxError from parentheses.,A,2026-12-01T08:21:08+00:00
+I0359,NONE,Writing a print; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0360,NONE,count += 1 moved within a function; no run.,A,2026-12-01T08:21:08+00:00
+I0361,NONE,return value fixed and print moved out of the function without a run.,A,2026-12-01T08:21:08+00:00
+I0362,NONE,Float slice bound typed; no run.,A,2026-12-01T08:21:08+00:00
+I0363,indentation_scope,Function body at module level re-indented into the def with tabs; SyntaxError runs follow.,A,2026-12-01T08:21:08+00:00
+I0364,indentation_scope,break moved from the if body to loop level and then deeper with tabs across runs.,A,2026-12-01T08:21:08+00:00
+I0365,int_division,"range(1, (num / 2)) variants raise TypeError on two runs.",A,2026-12-01T08:21:08+00:00
+I0366,NONE,Turtle setup; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0367,NONE,colorPen initialiser moved from module level into the function; no run.,A,2026-12-01T08:21:08+00:00
+I0368,NONE,Commenting out an if/break; loop control.,A,2026-12-01T08:21:08+00:00
+I0369,NONE,Float range step typed and removed without a run.,A,2026-12-01T08:21:08+00:00
+I0370,NONE,"count += 1 in a function over a module-level counter; 2019 runs report success, no reaction.",A,2026-12-01T08:21:08+00:00
+I0371,indentation_scope,break moved between indentation levels across runs with repeated IndentationErrors.,A,2026-12-01T08:21:08+00:00
+I0372,NONE,Removing scratch code; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0373,NONE,Docstring edit; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0374,global_local,NameError leads the student to move rowMsg to module level; the next run raises UnboundLocalError and it is moved back into the function.,A,2026-12-01T08:21:08+00:00
+I0375,NONE,return True inside a for loop while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0376,NONE,Float step typed then removed without a run; later error not tied to it.,A,2026-12-01T08:21:08+00:00
+I0377,NONE,"value += in main; run succeeds, no reaction.",A,2026-12-01T08:21:08+00:00
+I0378,NONE,Bulk re-indent moving break into the if; no run in window.,A,2026-12-01T08:21:08+00:00
+I0379,NONE,Float bound from a square root exponent.,A,2026-12-01T08:21:08+00:00
+I0380,NONE,Writing a print; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0381,NONE,rowPrint += in a function over a module-level name; no run.,A,2026-12-01T08:21:08+00:00
+I0382,NONE,while/break used as a yes/no check then removed; loop control.,A,2026-12-01T08:21:08+00:00
+I0383,int_division,Switches between // and / in range across runs.,A,2026-12-01T08:21:08+00:00
+I0384,global_local,message += inside a function; the student adds a module-level message = 0 as the fix.,A,2026-12-01T08:21:08+00:00
+I0385,NONE,break removed after a run; the ValueError is from input conversion.,A,2026-12-01T08:21:08+00:00
+I0386,int_division,"Tries num / 3, num / 2, int(...) and // in range in quick succession around a run.",A,2026-12-01T08:21:08+00:00
+I0387,NONE,format() commas; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0388,NONE,"startX reassigned in a function; run succeeds, no reaction.",A,2026-12-01T08:21:08+00:00
+I0389,NONE,return in a for loop while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0390,int_division,Slice bound count + 1 / count errors on run; the student starts wrapping it in int.,A,2026-12-01T08:21:08+00:00
+I0391,NONE,Wrapping code into main with a bulk re-indent; no run.,A,2026-12-01T08:21:08+00:00
+I0392,NONE,Drafting a perfect-number check; no run.,A,2026-12-01T08:21:08+00:00
+I0393,indentation_scope,Function body at module level; IndentationError run followed by re-indenting the loop into the function.,A,2026-12-01T08:21:08+00:00
+I0394,NONE,Header comment edits; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0395,NONE,Pasted code reordering functions; no run.,A,2026-12-01T08:21:08+00:00
+I0396,NONE,Experimenting with break in a loop; loop control.,A,2026-12-01T08:21:08+00:00
+I0397,NONE,Index divided by a constant with /; no run.,A,2026-12-01T08:21:08+00:00
+I0398,indentation_scope,Function body at module level; IndentationError and SyntaxError runs while tabs are adjusted.,A,2026-12-01T08:21:08+00:00
+I0399,NONE,"break added before a print; runs succeed, no reaction.",A,2026-12-01T08:21:08+00:00
+I0400,int_division,"range(1, n/2+1) in a comprehension raises TypeError.",A,2026-12-01T08:21:08+00:00
+I0401,NONE,Pasted perfect-number code; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0402,global_local,count += 1 added to a function over a module-level counter; the next run errors.,A,2026-12-01T08:21:08+00:00
+I0403,NONE,return inside a for loop in a scratch file; no run.,A,2026-12-01T08:21:08+00:00
+I0404,NONE,"Uses // throughout in range edits; runs succeed, no float-division confusion shown.",A,2026-12-01T08:21:08+00:00
+I0405,NONE,"Monty Hall code with TypeErrors unrelated to scope, then deleted.",A,2026-12-01T08:21:08+00:00
+I0406,NONE,Completing an increment statement; no run.,A,2026-12-01T08:21:08+00:00
+I0407,NONE,range with num/2 drafted on float input; no run.,A,2026-12-01T08:21:08+00:00
+I0408,NONE,Renaming variables; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0409,NONE,"currentRowNum += in a function, but the run errors are tied to other edits (EOFError).",A,2026-12-01T08:21:08+00:00
+I0410,NONE,break added to a spacing loop; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0411,NONE,/ changed to // in range without an error shown.,A,2026-12-01T08:21:08+00:00
+I0412,NONE,selected_door read and assigned in a function while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0413,NONE,Deleting scoring code; runs stopped by the student.,A,2026-12-01T08:21:08+00:00
+I0414,NONE,"range(1, number/2) typed; no run.",A,2026-12-01T08:21:08+00:00
+I0415,NONE,Docstring writing; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0416,NONE,count parameter removed and count += 1 added; no run.,A,2026-12-01T08:21:08+00:00
+I0417,NONE,Dedenting loop body lines without a run.,A,2026-12-01T08:21:08+00:00
+I0418,NONE,"randint(int(famList), 1/2) raises TypeError, but int(famList) is the likely cause.",A,2026-12-01T08:21:08+00:00
+I0419,global_local,"iterations += 1 in a function raises UnboundLocalError, with indentation trial runs around it.",A,2026-12-01T08:21:08+00:00
+I0420,indentation_scope,Function body at module level; IndentationError run followed by re-indenting the loop into the function.,A,2026-12-01T08:21:08+00:00
+I0421,int_division,"range(1,i/2) raises TypeError on two runs; the student wraps it in int().",A,2026-12-01T08:21:08+00:00
+I0422,NONE,Docstring; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0423,NONE,count += 1 typed; no run.,A,2026-12-01T08:21:08+00:00
+I0424,NONE,return moved out of a sort loop without a run.,A,2026-12-01T08:21:08+00:00
+I0425,NONE,range(famList/2) fixed to len(famList)//2 without a run.,A,2026-12-01T08:21:08+00:00
+I0426,indentation_scope,Lines moved out of a function body to module level and back; a NameError run is followed by re-indenting them into the function.,A,2026-12-01T08:21:08+00:00
+I0427,NONE,continue typed and removed while editing; no run after.,A,2026-12-01T08:21:08+00:00
+I0428,indentation_scope,Function body at module level; IndentationError and SyntaxError runs while tabs are adjusted.,A,2026-12-01T08:21:08+00:00
+I0429,NONE,Writing prints; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0430,NONE,Pasted starter code; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0431,NONE,Loop-control edits with continue/break; runs succeed.,A,2026-12-01T08:21:08+00:00
+I0432,NONE,Float bound from a square root exponent; no run.,A,2026-12-01T08:21:08+00:00
+I0433,global_local,numIterations += 1 in a function over a module-level counter raises UnboundLocalError.,A,2026-12-01T08:21:08+00:00
+I0434,NONE,return in a for loop while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0435,int_division,"range(1,(i/2)) raises TypeError; the student wraps it in int.",A,2026-12-01T08:21:08+00:00
+I0436,NONE,Blank lines; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0437,NONE,count += 1 typed; no run.,A,2026-12-01T08:21:08+00:00
+I0438,NONE,"TypeError fixed with int(gap2), but where the float comes from is not visible; candidate break is incidental.",A,2026-12-01T08:21:08+00:00
+I0439,int_division,Replaces % with / in list indices; the run errors.,A,2026-12-01T08:21:08+00:00
+I0440,NONE,Variable name fix; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0441,NONE,Using continue as a value; syntax confusion outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0442,NONE,Looks for a round-up function for i/2; shows awareness of float results.,A,2026-12-01T08:21:08+00:00
+I0443,NONE,Renaming variables; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0444,global_local,count += 1 added in a recursive function over a module-level counter; the run errors and the line is removed.,A,2026-12-01T08:21:08+00:00
+I0445,NONE,Moving returns and accumulators out of loops; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0446,NONE,Code after a return dedented out of the if; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0447,NONE,Pseudocode-style drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0448,NONE,str + float TypeError; outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0449,NONE,Replacing input lines with pasted turtle code; no run.,A,2026-12-01T08:21:08+00:00
+I0450,NONE,"Switching continue and break across runs; loop control, not indentation level.",A,2026-12-01T08:21:08+00:00
+I0451,indentation_scope,A module-level call to the function is indented into the function body after its return; repeated Syntax/Indentation/NameError runs while re-tabbing it.,A,2026-12-01T08:21:08+00:00
+I0452,NONE,Drafting a function with num/2 in range; no run.,A,2026-12-01T08:21:08+00:00
+I0453,NONE,Turtle drawing; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0454,NONE,Re-indenting pasted code after a continue; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0455,NONE,break added and removed around runs stopped by the student.,A,2026-12-01T08:21:08+00:00
+I0456,int_division,"range(1, number / 2 +1) raises TypeError; the student switches to //.",A,2026-12-01T08:21:08+00:00
+I0457,NONE,Turtle drawing; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0458,NONE,Drafting after continue; no run.,A,2026-12-01T08:21:08+00:00
+I0459,indentation_scope,Function body at module level; IndentationError and SyntaxError runs while tabs are adjusted.,A,2026-12-01T08:21:08+00:00
+I0460,NONE,// apparently lost while deleting a stray backslash; no run.,A,2026-12-01T08:21:08+00:00
+I0461,NONE,Distance formula; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0462,NONE,A helper def indented into main and back after one error; weak evidence.,A,2026-12-01T08:21:08+00:00
+I0463,NONE,Bulk re-indent moving break into the if; no run in window.,A,2026-12-01T08:21:08+00:00
+I0464,NONE,"range(1,((num/2)+1)) drafted; no run.",A,2026-12-01T08:21:08+00:00
+I0465,NONE,Input unpacking; outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0466,NONE,"return statements in a pyramid loop; runs succeed, no clear reaction.",A,2026-12-01T08:21:08+00:00
+I0467,NONE,"Monty Hall code with TypeErrors unrelated to scope, then deleted.",A,2026-12-01T08:21:08+00:00
+I0468,NONE,Drafting with num/2 in range; no run.,A,2026-12-01T08:21:08+00:00
+I0469,NONE,Variable setup; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0470,NONE,return inside a while body while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0471,NONE,return at module level while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0472,int_division,"range(2, i/2) is in the file when a run raises TypeError.",A,2026-12-01T08:21:08+00:00
+I0473,NONE,Nested function being re-indented; no run.,A,2026-12-01T08:21:08+00:00
+I0474,NONE,if changed to while with a break for input validation; outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0475,NONE,Drafting with num / 2 in range; no run.,A,2026-12-01T08:21:08+00:00
+I0476,NONE,Statement moved from after a return to before it without a run.,A,2026-12-01T08:21:08+00:00
+I0477,indentation_scope,"break moved from the inner if level to the outer loop level across runs, then removed.",A,2026-12-01T08:21:08+00:00
+I0478,NONE,"range(1, i / 2) drafted; no run.",A,2026-12-01T08:21:08+00:00
+I0479,NONE,Drafting a quit function; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0480,NONE,break/continue typed at odd levels with an IndentationError; no consistent level change.,A,2026-12-01T08:21:08+00:00
+I0481,int_division,"range(1, count / 2) raises TypeError; the student switches to //.",A,2026-12-01T08:21:08+00:00
+I0482,NONE,Adding a return value; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0483,indentation_scope,"break moved between indentation levels across runs, continue added; same pattern as earlier windows for this student.",A,2026-12-01T08:21:08+00:00
+I0484,int_division,"Removes a print(""7 / 2 ="", 7//2) experiment on division, then changes / to // in range.",A,2026-12-01T08:21:08+00:00
+I0485,NONE,if/else returns in a loop while drafting; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0486,NONE,Module-level return removed without a run.,A,2026-12-01T08:21:08+00:00
+I0487,NONE,Drafting with num/2 in range; no run.,A,2026-12-01T08:21:08+00:00
+I0488,NONE,String case logic in a scratch file; no run.,A,2026-12-01T08:21:08+00:00
+I0489,NONE,Counter added after a break; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0490,int_division,"range(1, (i / 2)) raises TypeError; the student switches to //.",A,2026-12-01T08:21:08+00:00
+I0491,NONE,Bulk re-indent; no run.,A,2026-12-01T08:21:08+00:00
+I0492,NONE,continue added and removed; runs succeed.,A,2026-12-01T08:21:08+00:00
+I0493,NONE,Edits around int( and in in a for header; no run.,A,2026-12-01T08:21:08+00:00
+I0494,NONE,Drafting a loop over an int; no run.,A,2026-12-01T08:21:08+00:00
+I0495,NONE,TypeError from sum() on an int; outside the codebook.,A,2026-12-01T08:21:08+00:00
+I0496,NONE,Float bound from a square root exponent; no run.,A,2026-12-01T08:21:08+00:00
+I0497,NONE,return inside a while body while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0498,NONE,return at the end of a module-level loop removed after stopped runs; no clear scope evidence.,A,2026-12-01T08:21:08+00:00
+I0499,NONE,return merged with the turtle call; AttributeError earlier is unrelated.,A,2026-12-01T08:21:08+00:00
+I0500,indentation_scope,break moved between indentation levels across runs with repeated IndentationErrors.,A,2026-12-01T08:21:08+00:00
+I0501,NONE,count += 1 moved from after a return to the top of the function; no run.,A,2026-12-01T08:21:08+00:00
+I0502,NONE,Pasted code; nothing assessable.,A,2026-12-01T08:21:08+00:00
+I0503,NONE,Pasted loop being re-indented; no run.,A,2026-12-01T08:21:08+00:00
+I0504,indentation_scope,"break placed at the if level, run, removed, then placed at the loop level and run again.",A,2026-12-01T08:21:08+00:00
+I0505,NONE,Edits around return/print in main; TypeError unrelated to placement.,A,2026-12-01T08:21:08+00:00
+I0506,NONE,Drafting a module-level check after a function; errors are syntax/name errors.,A,2026-12-01T08:21:08+00:00
+I0507,NONE,Merging two returns; TypeError in another file.,A,2026-12-01T08:21:08+00:00
+I0508,NONE,break used to exit a while loop instead of a counter; loop control.,A,2026-12-01T08:21:08+00:00
+I0509,NONE,Debugging with a trailing break; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0510,NONE,Drafting a loop body; no run.,A,2026-12-01T08:21:08+00:00
+I0511,NONE,return value added inside a sort loop while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0512,NONE,Return expression edits; no scope evidence.,A,2026-12-01T08:21:08+00:00
+I0513,indentation_scope,Dedenting break and following lines across two runs that both error.,A,2026-12-01T08:21:08+00:00
+I0514,NONE,Pasted code; nothing assessable.,A,2026-12-01T08:21:08+00:00
+I0515,NONE,"done = True after a return; one TypeError then success, unclear link.",A,2026-12-01T08:21:08+00:00
+I0516,indentation_scope,"return sum indented into the loop, run, dedented, run again.",A,2026-12-01T08:21:08+00:00
+I0517,NONE,Commenting an if/break; runs stopped by the student.,A,2026-12-01T08:21:08+00:00
+I0518,NONE,Debugging with a break; runs succeed.,A,2026-12-01T08:21:08+00:00
+I0519,NONE,Removing a def and dedenting its body; no run.,A,2026-12-01T08:21:08+00:00
+I0520,NONE,Bulk re-indent of result lines; no run.,A,2026-12-01T08:21:08+00:00
+I0521,NONE,Accumulator and return lines indented once and run; no reaction.,A,2026-12-01T08:21:08+00:00
+I0522,NONE,Single SyntaxError then a re-indent that runs; weak evidence.,A,2026-12-01T08:21:08+00:00
+I0523,indentation_scope,"random.seed and following lines indented under a continue, run, then dedented and run again.",A,2026-12-01T08:21:08+00:00
+I0524,NONE,Unreachable print after return edited; runs succeed.,A,2026-12-01T08:21:08+00:00
+I0525,NONE,Removing an unfinished sort; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0526,NONE,Returns inside a pattern loop while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0527,indentation_scope,"else/break inserted at module level (run errors), then re-inserted at a nested level and run again.",A,2026-12-01T08:21:08+00:00
+I0528,NONE,"break added in an if body, run once, removed; single placement.",A,2026-12-01T08:21:08+00:00
+I0529,NONE,if/continue dedented without a run.,A,2026-12-01T08:21:08+00:00
+I0530,indentation_scope,if/break written at column 0 inside the loop's context errors on run; indenting it into the loop fixes the run.,A,2026-12-01T08:21:08+00:00
+I0531,NONE,Bulk dedent of a method; no run.,A,2026-12-01T08:21:08+00:00
+I0532,NONE,Turtle loop restructuring; run stopped by the student.,A,2026-12-01T08:21:08+00:00
+I0533,NONE,return added before turtle.done; no reaction.,A,2026-12-01T08:21:08+00:00
+I0534,NONE,Second return being written; error in another file.,A,2026-12-01T08:21:08+00:00
+I0535,NONE,Garbled edit state; nothing assessable.,A,2026-12-01T08:21:08+00:00
+I0536,NONE,Rewriting a stub after a return; no run.,A,2026-12-01T08:21:08+00:00
+I0537,NONE,Extra return value; TypeError unrelated to placement.,A,2026-12-01T08:21:08+00:00
+I0538,NONE,return added and removed before a turtle call; one stopped run.,A,2026-12-01T08:21:08+00:00
+I0539,NONE,continue added and a following if/break removed; runs succeed.,A,2026-12-01T08:21:08+00:00
+I0540,NONE,Trailing break in an outer loop toggled; loop control.,A,2026-12-01T08:21:08+00:00
+I0541,NONE,"print after break; runs succeed, no reaction.",A,2026-12-01T08:21:08+00:00
+I0542,NONE,Switching continue and break across runs; loop control.,A,2026-12-01T08:21:08+00:00
+I0543,indentation_scope,continue placed at the loop level and then inside the inner for across runs that raise TypeError.,A,2026-12-01T08:21:08+00:00
+I0544,NONE,"break after a return in an if; error unrelated, then removed.",A,2026-12-01T08:21:08+00:00
+I0545,NONE,print moved out from after a break without a run.,A,2026-12-01T08:21:08+00:00
+I0546,NONE,"break moved within the same block across runs; position, not level.",A,2026-12-01T08:21:08+00:00
+I0547,NONE,Temporary break used as a breakpoint; removed.,A,2026-12-01T08:21:08+00:00
+I0548,NONE,break typed before a print; no run after.,A,2026-12-01T08:21:08+00:00
+I0549,NONE,Switching break and continue across stopped runs; loop control.,A,2026-12-01T08:21:08+00:00
+I0550,NONE,Toggling return in main; runs succeed.,A,2026-12-01T08:21:08+00:00
+I0551,NONE,continue at the top of a while loop while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0552,NONE,Unreachable print edited; runs succeed.,A,2026-12-01T08:21:08+00:00
+I0553,NONE,Method body rewritten with returns; no run.,A,2026-12-01T08:21:08+00:00
+I0554,NONE,"return in a for loop while drafting; run succeeds, no reaction.",A,2026-12-01T08:21:08+00:00
+I0555,NONE,Debugging with a trailing break; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0556,indentation_scope,return dedented to module level gives an error on run; it is re-indented into the function.,A,2026-12-01T08:21:08+00:00
+I0557,NONE,Rewriting a return in a stub; no run.,A,2026-12-01T08:21:08+00:00
+I0558,NONE,return inside a for loop while drafting; error in another file.,A,2026-12-01T08:21:08+00:00
+I0559,NONE,Commenting conditions in and out; runs succeed.,A,2026-12-01T08:21:08+00:00
+I0560,NONE,Nested loops with return while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0561,NONE,Swapping assignments and returns in methods; run stopped.,A,2026-12-01T08:21:08+00:00
+I0562,NONE,Pasted code being re-indented; no run.,A,2026-12-01T08:21:08+00:00
+I0563,NONE,return placed before loop code while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0564,NONE,Module-level return indented into the function; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0565,indentation_scope,Blocks moved between indentation levels across several runs that error.,A,2026-12-01T08:21:08+00:00
+I0566,NONE,break toggled by one space between runs; unclear intent.,A,2026-12-01T08:21:08+00:00
+I0567,NONE,Filling placeholders; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0568,NONE,return placement edited; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0569,NONE,Returns in a loop for random patterns; no run of this file.,A,2026-12-01T08:21:08+00:00
+I0570,NONE,"return moved within the same block across runs; position, not level.",A,2026-12-01T08:21:08+00:00
+I0571,indentation_scope,"break placed at the loop level, then at module level, then indented, across runs that raise TypeError.",A,2026-12-01T08:21:08+00:00
+I0572,NONE,Adding a parameter; nothing relevant.,A,2026-12-01T08:21:08+00:00
+I0573,indentation_scope,"Accumulator and return indented into the loop, run, then dedented and run again.",A,2026-12-01T08:21:08+00:00
+I0574,NONE,"Trailing break added and removed; presence, not level.",A,2026-12-01T08:21:08+00:00
+I0575,NONE,break added to a for loop; runs stopped by the student.,A,2026-12-01T08:21:08+00:00
+I0576,NONE,"Re-indenting a replay block and switching break/continue; loop control, no run.",A,2026-12-01T08:21:08+00:00
+I0577,NONE,Return values added to a helper; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0578,NONE,Removing a def and dedenting its body; no run.,A,2026-12-01T08:21:08+00:00
+I0579,NONE,Pasted code; nothing assessable.,A,2026-12-01T08:21:08+00:00
+I0580,NONE,return pyramid moved out of the loop without a run.,A,2026-12-01T08:21:08+00:00
+I0581,NONE,Drafting after a continue; no run.,A,2026-12-01T08:21:08+00:00
+I0582,NONE,Unreachable print after return edited; runs succeed.,A,2026-12-01T08:21:08+00:00
+I0583,NONE,Temporary return added and removed; no run.,A,2026-12-01T08:21:08+00:00
+I0584,NONE,Assignment replaced by return; no run.,A,2026-12-01T08:21:08+00:00
+I0585,NONE,Stub return in a loop; run errors from unfinished menu code.,A,2026-12-01T08:21:08+00:00
+I0586,NONE,Nested method defs dedented in bulk; no run.,A,2026-12-01T08:21:08+00:00
+I0587,NONE,Adding an else around continue; run stopped.,A,2026-12-01T08:21:08+00:00
+I0588,NONE,return inside a for loop while drafting; runs stopped.,A,2026-12-01T08:21:08+00:00
+I0589,NONE,Invalid return count += 1 typed and removed; no run.,A,2026-12-01T08:21:08+00:00
+I0590,NONE,Unreachable loop after return in a stub; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0591,NONE,Pasted code renamed; no run.,A,2026-12-01T08:21:08+00:00
+I0592,NONE,return statement moved within a function; run succeeds.,A,2026-12-01T08:21:08+00:00
+I0593,NONE,while True with break while drafting; no run.,A,2026-12-01T08:21:08+00:00
+I0594,NONE,Second return added then removed after an error; no level confusion.,A,2026-12-01T08:21:08+00:00
+I0595,NONE,Deliberate one-iteration loop with break; no run.,A,2026-12-01T08:21:08+00:00
+I0596,NONE,return inside a for loop while drafting; error in another file.,A,2026-12-01T08:21:08+00:00
+I0597,NONE,Code after return rewritten; no run.,A,2026-12-01T08:21:08+00:00
+I0598,NONE,"print/return order in a helper; one error, unclear link.",A,2026-12-01T08:21:08+00:00
