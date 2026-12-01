@@ -136,11 +136,12 @@ One item, **I0431**, was still disputed after the discussion. Both annotators ke
 | Int vs float division | 7 |
 | `self` confusion | 3 |
 
-## Consistency note for the gate
+## Consistency note for the gate (author's decision: keep)
 
-The resolution changes how A's rule is read for one pattern: **module-level bodies re-indented
-with tabs across failing runs** now count as whitespace repair (NONE), not indentation scope.
-Some of A's non-shared labels used the old reading:
+The resolution read one pattern differently from A's first round. On the shared items, a
+**module-level body re-indented with tabs across failing runs** was resolved as whitespace
+repair (NONE): I0166 and I0363. A's non-shared labels for the same pattern were labelled
+indentation scope:
 
 | Group | Items |
 |---|---|
@@ -148,11 +149,13 @@ Some of A's non-shared labels used the old reading:
 | Same moment in three items | I0398, I0428, I0459 |
 | Single items | I0127, I0356 |
 
-If the author applies the resolved reading to these too, then together with A's changes on
-the shared items (I0166 and I0363 out, I0117 in), real indentation-scope cases fall from 36
-to about 27. The synthetic top-up for indentation (#88) was sized on 36. Re-run
-`python scripts/synthetic_annotation.py gate` after deciding. This is the author's decision,
-because it re-labels items after seeing B's labels.
+**The author decided to keep all eight as indentation scope.** Re-labelling non-shared items
+after seeing B's reasoning would itself be a post-hoc change. The resolution therefore applies
+only to the shared items it covered.
+
+Disclose that the same pattern carries different labels inside and outside the shared subset:
+NONE for 2 shared items, indentation scope for 8 non-shared items. Without these 8, real
+indentation cases would be about 26 rather than 34.
 
 ## How to report
 

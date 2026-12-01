@@ -92,6 +92,6 @@ rests on **one** sampled window; treat it as a sign that misses exist, not as a 
   supervisor-approved synthetic top-up, all seven do (`docs/synthetic_annotation.md`). The
   rule-only baseline is evaluated on real data only, so mutable default, aliasing and identity
   vs equality have almost no real evaluation items: 0, 0 and 2 positives in 2021.
-- **Pending decision.** The indentation consistency question in `docs/agreement.md` is still
-  open. Applying it would relabel 8 more 2019 indentation items as NONE, lowering 2019
-  indentation precision. Re-run this script after any label change.
+- **Indentation consistency.** The author kept eight non-shared items, whose pattern was
+  resolved to NONE on the shared items, as indentation scope (`docs/agreement.md`). They are
+  all 2019, so they affect only the held-out 2019 figures, not the 2021 CV.

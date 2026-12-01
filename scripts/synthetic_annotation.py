@@ -4,9 +4,10 @@
     python scripts/synthetic_annotation.py ingest --model "Gemini Neon <version>" OUT.jsonl ...
     python scripts/synthetic_annotation.py gate             # real + confirmed synthetic per class
 
-Supervisor-approved method change (docs/synthetic_annotation.md). Real cases come
-from annotator A's labels. A synthetic case counts only when B's blind label equals
-its intended label. Real and synthetic counts are always reported separately.
+Supervisor-approved method change (docs/synthetic_annotation.md). Real cases come from
+the final labels: the resolved shared labels over annotator A's. A synthetic case counts
+only when B's blind label equals its intended label. Real and synthetic counts are always
+reported separately.
 
 Files:
 
@@ -55,6 +56,16 @@ GENERATION = LABELS / "synthetic_generation.json"
 B_OUT = LABELS / "annotations_S_B.csv"
 GATE_OUT = LABELS / "synthetic_gate.csv"
 BATCH = 41
+
+
+def _final_labels() -> dict[str, str]:
+    """Final real labels: the resolved shared labels (#11) over annotator A's labels."""
+    final = _a_labels()
+    resolved = LABELS / "resolved_shared.csv"
+    if resolved.exists():
+        r = pd.read_csv(resolved, keep_default_na=False)
+        final.update(dict(zip(r.item_id, r.label, strict=True)))
+    return final
 
 
 def _a_labels() -> dict[str, str]:
@@ -127,7 +138,7 @@ def report() -> int:
     task = pd.read_csv(TASK).to_dict("records")
     b = pd.read_csv(B_OUT, keep_default_na=False)
     b_labels = dict(zip(b.item_id, b.label, strict=True))
-    rows = gate(real_counts(_a_labels()), synthetic, task, b_labels)
+    rows = gate(real_counts(_final_labels()), synthetic, task, b_labels)
     pd.DataFrame(rows).to_csv(GATE_OUT, index=False)
     print(pd.DataFrame(rows).to_string(index=False))
     decoys = [r for r in task if r["source"] == "real"]

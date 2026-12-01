@@ -120,7 +120,8 @@ python scripts/synthetic_annotation.py prepare
 
 Columns of `synthetic_gate.csv`:
 
-- `real`: annotator A's real cases.
+- `real`: real cases under the final labels: the resolved shared labels (#11) over annotator
+  A's labels.
 - `synthetic_confirmed`: synthetic positives that B labelled with the intended class.
 - `real_plus_synthetic` and `gate`: the new gate.
 - `synthetic_share`: the synthetic fraction of the total.
@@ -129,5 +130,18 @@ Columns of `synthetic_gate.csv`:
 
 The command also prints how often B agrees with A on the 90 real decoys.
 
-Real counts are A's labels before the resolution round (#11). Re-run `gate` after resolution;
-if a class falls below 50, it needs more synthetic items and another blind round.
+After the resolution round (#11), the gate uses the final labels:
+
+| Misconception | Real | Synthetic | Total |
+|---|---:|---:|---:|
+| Int vs float division | 43 | 8 | 51 |
+| Indentation scope | 34 | 18 | 52 |
+| Global vs local | 23 | 34 | 57 |
+| `self` confusion | 17 | 42 | 59 |
+| Identity vs equality | 2 | 60 | 62 |
+| Mutable default | 0 | 63 | 63 |
+| Variable aliasing | 0 | 63 | 63 |
+
+All seven classes still meet the gate. Int vs float division (51) and indentation scope (52)
+have the least margin: one or two real labels changing would put them below 50. If a class
+falls below 50, it needs more synthetic items and another blind round.
