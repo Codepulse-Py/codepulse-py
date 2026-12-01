@@ -1,0 +1,1669 @@
+{
+  "baseline": "A (rule-only AST detectors, persistent flags)",
+  "generated": "2026-12-01T11:16:16+00:00",
+  "truth": "resolved shared labels (#11) + annotator A elsewhere; real data only",
+  "cv_2021": {
+    "rounds": [
+      {
+        "test_fold": 0,
+        "tune_fold": 1,
+        "test": {
+          "items": 81,
+          "per_class": {
+            "identity_literal": {
+              "support": 1.0,
+              "predicted": 1.0,
+              "tp": 1.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "fp_rate": 0.0
+            },
+            "indentation_scope": {
+              "support": 2.0,
+              "predicted": 38.0,
+              "tp": 2.0,
+              "fp": 36.0,
+              "fn": 0.0,
+              "precision": 0.05263157894736842,
+              "recall": 1.0,
+              "f1": 0.1,
+              "fp_rate": 0.0013009070212842838
+            },
+            "global_local": {
+              "support": 2.0,
+              "predicted": 10.0,
+              "tp": 2.0,
+              "fp": 8.0,
+              "fn": 0.0,
+              "precision": 0.2,
+              "recall": 1.0,
+              "f1": 0.33333333333333337,
+              "fp_rate": 0.0002890904491742853
+            },
+            "self_confusion": {
+              "support": 2.0,
+              "predicted": 5.0,
+              "tp": 2.0,
+              "fp": 3.0,
+              "fn": 0.0,
+              "precision": 0.4,
+              "recall": 1.0,
+              "f1": 0.5714285714285715,
+              "fp_rate": 0.00010840891844035698
+            },
+            "int_division": {
+              "support": 2.0,
+              "predicted": 7.0,
+              "tp": 2.0,
+              "fp": 5.0,
+              "fn": 0.0,
+              "precision": 0.2857142857142857,
+              "recall": 1.0,
+              "f1": 0.4444444444444445,
+              "fp_rate": 0.0001806815307339283
+            }
+          },
+          "macro_f1": 0.48984126984126986,
+          "per_class_unweighted": {
+            "identity_literal": {
+              "support": 1.0,
+              "predicted": 1.0,
+              "tp": 1.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "fp_rate": 0.0
+            },
+            "indentation_scope": {
+              "support": 2.0,
+              "predicted": 38.0,
+              "tp": 2.0,
+              "fp": 36.0,
+              "fn": 0.0,
+              "precision": 0.05263157894736842,
+              "recall": 1.0,
+              "f1": 0.1,
+              "fp_rate": 0.45569620253164556
+            },
+            "global_local": {
+              "support": 2.0,
+              "predicted": 10.0,
+              "tp": 2.0,
+              "fp": 8.0,
+              "fn": 0.0,
+              "precision": 0.2,
+              "recall": 1.0,
+              "f1": 0.33333333333333337,
+              "fp_rate": 0.10126582278481013
+            },
+            "self_confusion": {
+              "support": 2.0,
+              "predicted": 5.0,
+              "tp": 2.0,
+              "fp": 3.0,
+              "fn": 0.0,
+              "precision": 0.4,
+              "recall": 1.0,
+              "f1": 0.5714285714285715,
+              "fp_rate": 0.0379746835443038
+            },
+            "int_division": {
+              "support": 2.0,
+              "predicted": 7.0,
+              "tp": 2.0,
+              "fp": 5.0,
+              "fn": 0.0,
+              "precision": 0.2857142857142857,
+              "recall": 1.0,
+              "f1": 0.4444444444444445,
+              "fp_rate": 0.06329113924050633
+            }
+          },
+          "unflagged": {
+            "sampled": 20,
+            "labelled_misconception": 0,
+            "eligible_windows": 27614,
+            "miss_rate_upper_95": 0.13910834066826516
+          }
+        },
+        "validation": {
+          "items": 68,
+          "per_class": {
+            "identity_literal": {
+              "support": 0.0,
+              "predicted": 2.0,
+              "tp": 0.0,
+              "fp": 2.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 6.242197253433211e-05
+            },
+            "indentation_scope": {
+              "support": 1.0,
+              "predicted": 20.0,
+              "tp": 1.0,
+              "fp": 19.0,
+              "fn": 0.0,
+              "precision": 0.05,
+              "recall": 1.0,
+              "f1": 0.09523809523809523,
+              "fp_rate": 0.0005930272480414497
+            },
+            "global_local": {
+              "support": 5.0,
+              "predicted": 12.0,
+              "tp": 5.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.4166666666666667,
+              "recall": 1.0,
+              "f1": 0.5882352941176471,
+              "fp_rate": 0.0002185110035898237
+            },
+            "self_confusion": {
+              "support": 5.0,
+              "predicted": 5.0,
+              "tp": 5.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "fp_rate": 0.0
+            },
+            "int_division": {
+              "support": 5.0,
+              "predicted": 9.0,
+              "tp": 5.0,
+              "fp": 4.0,
+              "fn": 0.0,
+              "precision": 0.5555555555555556,
+              "recall": 1.0,
+              "f1": 0.7142857142857143,
+              "fp_rate": 0.0001248634306227564
+            }
+          },
+          "macro_f1": 0.4795518207282913,
+          "per_class_unweighted": {
+            "identity_literal": {
+              "support": 0.0,
+              "predicted": 2.0,
+              "tp": 0.0,
+              "fp": 2.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.029411764705882353
+            },
+            "indentation_scope": {
+              "support": 1.0,
+              "predicted": 20.0,
+              "tp": 1.0,
+              "fp": 19.0,
+              "fn": 0.0,
+              "precision": 0.05,
+              "recall": 1.0,
+              "f1": 0.09523809523809523,
+              "fp_rate": 0.2835820895522388
+            },
+            "global_local": {
+              "support": 5.0,
+              "predicted": 12.0,
+              "tp": 5.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.4166666666666667,
+              "recall": 1.0,
+              "f1": 0.5882352941176471,
+              "fp_rate": 0.1111111111111111
+            },
+            "self_confusion": {
+              "support": 5.0,
+              "predicted": 5.0,
+              "tp": 5.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "fp_rate": 0.0
+            },
+            "int_division": {
+              "support": 5.0,
+              "predicted": 9.0,
+              "tp": 5.0,
+              "fp": 4.0,
+              "fn": 0.0,
+              "precision": 0.5555555555555556,
+              "recall": 1.0,
+              "f1": 0.7142857142857143,
+              "fp_rate": 0.06349206349206349
+            }
+          },
+          "unflagged": {
+            "sampled": 20,
+            "labelled_misconception": 0,
+            "eligible_windows": 31992,
+            "miss_rate_upper_95": 0.13910834066826516
+          }
+        }
+      },
+      {
+        "test_fold": 1,
+        "tune_fold": 2,
+        "test": {
+          "items": 68,
+          "per_class": {
+            "identity_literal": {
+              "support": 0.0,
+              "predicted": 2.0,
+              "tp": 0.0,
+              "fp": 2.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 6.242197253433211e-05
+            },
+            "indentation_scope": {
+              "support": 1.0,
+              "predicted": 20.0,
+              "tp": 1.0,
+              "fp": 19.0,
+              "fn": 0.0,
+              "precision": 0.05,
+              "recall": 1.0,
+              "f1": 0.09523809523809523,
+              "fp_rate": 0.0005930272480414497
+            },
+            "global_local": {
+              "support": 5.0,
+              "predicted": 12.0,
+              "tp": 5.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.4166666666666667,
+              "recall": 1.0,
+              "f1": 0.5882352941176471,
+              "fp_rate": 0.0002185110035898237
+            },
+            "self_confusion": {
+              "support": 5.0,
+              "predicted": 5.0,
+              "tp": 5.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "fp_rate": 0.0
+            },
+            "int_division": {
+              "support": 5.0,
+              "predicted": 9.0,
+              "tp": 5.0,
+              "fp": 4.0,
+              "fn": 0.0,
+              "precision": 0.5555555555555556,
+              "recall": 1.0,
+              "f1": 0.7142857142857143,
+              "fp_rate": 0.0001248634306227564
+            }
+          },
+          "macro_f1": 0.4795518207282913,
+          "per_class_unweighted": {
+            "identity_literal": {
+              "support": 0.0,
+              "predicted": 2.0,
+              "tp": 0.0,
+              "fp": 2.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.029411764705882353
+            },
+            "indentation_scope": {
+              "support": 1.0,
+              "predicted": 20.0,
+              "tp": 1.0,
+              "fp": 19.0,
+              "fn": 0.0,
+              "precision": 0.05,
+              "recall": 1.0,
+              "f1": 0.09523809523809523,
+              "fp_rate": 0.2835820895522388
+            },
+            "global_local": {
+              "support": 5.0,
+              "predicted": 12.0,
+              "tp": 5.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.4166666666666667,
+              "recall": 1.0,
+              "f1": 0.5882352941176471,
+              "fp_rate": 0.1111111111111111
+            },
+            "self_confusion": {
+              "support": 5.0,
+              "predicted": 5.0,
+              "tp": 5.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "fp_rate": 0.0
+            },
+            "int_division": {
+              "support": 5.0,
+              "predicted": 9.0,
+              "tp": 5.0,
+              "fp": 4.0,
+              "fn": 0.0,
+              "precision": 0.5555555555555556,
+              "recall": 1.0,
+              "f1": 0.7142857142857143,
+              "fp_rate": 0.06349206349206349
+            }
+          },
+          "unflagged": {
+            "sampled": 20,
+            "labelled_misconception": 0,
+            "eligible_windows": 31992,
+            "miss_rate_upper_95": 0.13910834066826516
+          }
+        },
+        "validation": {
+          "items": 76,
+          "per_class": {
+            "identity_literal": {
+              "support": 1.0,
+              "predicted": 1.0,
+              "tp": 1.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "fp_rate": 0.0
+            },
+            "indentation_scope": {
+              "support": 1.0,
+              "predicted": 33.0,
+              "tp": 1.0,
+              "fp": 32.0,
+              "fn": 0.0,
+              "precision": 0.030303030303030304,
+              "recall": 1.0,
+              "f1": 0.05882352941176471,
+              "fp_rate": 0.0012300595810109552
+            },
+            "global_local": {
+              "support": 0.0,
+              "predicted": 7.0,
+              "tp": 0.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.0002690651906519065
+            },
+            "self_confusion": {
+              "support": 5.0,
+              "predicted": 7.0,
+              "tp": 5.0,
+              "fp": 2.0,
+              "fn": 0.0,
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1": 0.8333333333333333,
+              "fp_rate": 7.689054630733152e-05
+            },
+            "int_division": {
+              "support": 4.0,
+              "predicted": 8.0,
+              "tp": 4.0,
+              "fp": 4.0,
+              "fn": 0.0,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "fp_rate": 0.00015377518068583732
+            }
+          },
+          "macro_f1": 0.5117647058823529,
+          "per_class_unweighted": {
+            "identity_literal": {
+              "support": 1.0,
+              "predicted": 1.0,
+              "tp": 1.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "fp_rate": 0.0
+            },
+            "indentation_scope": {
+              "support": 1.0,
+              "predicted": 33.0,
+              "tp": 1.0,
+              "fp": 32.0,
+              "fn": 0.0,
+              "precision": 0.030303030303030304,
+              "recall": 1.0,
+              "f1": 0.05882352941176471,
+              "fp_rate": 0.4266666666666667
+            },
+            "global_local": {
+              "support": 0.0,
+              "predicted": 7.0,
+              "tp": 0.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.09210526315789473
+            },
+            "self_confusion": {
+              "support": 5.0,
+              "predicted": 7.0,
+              "tp": 5.0,
+              "fp": 2.0,
+              "fn": 0.0,
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1": 0.8333333333333333,
+              "fp_rate": 0.028169014084507043
+            },
+            "int_division": {
+              "support": 4.0,
+              "predicted": 8.0,
+              "tp": 4.0,
+              "fp": 4.0,
+              "fn": 0.0,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "fp_rate": 0.05555555555555555
+            }
+          },
+          "unflagged": {
+            "sampled": 20,
+            "labelled_misconception": 0,
+            "eligible_windows": 25960,
+            "miss_rate_upper_95": 0.13910834066826516
+          }
+        }
+      },
+      {
+        "test_fold": 2,
+        "tune_fold": 3,
+        "test": {
+          "items": 76,
+          "per_class": {
+            "identity_literal": {
+              "support": 1.0,
+              "predicted": 1.0,
+              "tp": 1.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "fp_rate": 0.0
+            },
+            "indentation_scope": {
+              "support": 1.0,
+              "predicted": 33.0,
+              "tp": 1.0,
+              "fp": 32.0,
+              "fn": 0.0,
+              "precision": 0.030303030303030304,
+              "recall": 1.0,
+              "f1": 0.05882352941176471,
+              "fp_rate": 0.0012300595810109552
+            },
+            "global_local": {
+              "support": 0.0,
+              "predicted": 7.0,
+              "tp": 0.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.0002690651906519065
+            },
+            "self_confusion": {
+              "support": 5.0,
+              "predicted": 7.0,
+              "tp": 5.0,
+              "fp": 2.0,
+              "fn": 0.0,
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1": 0.8333333333333333,
+              "fp_rate": 7.689054630733152e-05
+            },
+            "int_division": {
+              "support": 4.0,
+              "predicted": 8.0,
+              "tp": 4.0,
+              "fp": 4.0,
+              "fn": 0.0,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "fp_rate": 0.00015377518068583732
+            }
+          },
+          "macro_f1": 0.5117647058823529,
+          "per_class_unweighted": {
+            "identity_literal": {
+              "support": 1.0,
+              "predicted": 1.0,
+              "tp": 1.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "fp_rate": 0.0
+            },
+            "indentation_scope": {
+              "support": 1.0,
+              "predicted": 33.0,
+              "tp": 1.0,
+              "fp": 32.0,
+              "fn": 0.0,
+              "precision": 0.030303030303030304,
+              "recall": 1.0,
+              "f1": 0.05882352941176471,
+              "fp_rate": 0.4266666666666667
+            },
+            "global_local": {
+              "support": 0.0,
+              "predicted": 7.0,
+              "tp": 0.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.09210526315789473
+            },
+            "self_confusion": {
+              "support": 5.0,
+              "predicted": 7.0,
+              "tp": 5.0,
+              "fp": 2.0,
+              "fn": 0.0,
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1": 0.8333333333333333,
+              "fp_rate": 0.028169014084507043
+            },
+            "int_division": {
+              "support": 4.0,
+              "predicted": 8.0,
+              "tp": 4.0,
+              "fp": 4.0,
+              "fn": 0.0,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "fp_rate": 0.05555555555555555
+            }
+          },
+          "unflagged": {
+            "sampled": 20,
+            "labelled_misconception": 0,
+            "eligible_windows": 25960,
+            "miss_rate_upper_95": 0.13910834066826516
+          }
+        },
+        "validation": {
+          "items": 72,
+          "per_class": {
+            "indentation_scope": {
+              "support": 2.0,
+              "predicted": 28.0,
+              "tp": 2.0,
+              "fp": 26.0,
+              "fn": 0.0,
+              "precision": 0.07142857142857142,
+              "recall": 1.0,
+              "f1": 0.13333333333333333,
+              "fp_rate": 0.0009322672021227004
+            },
+            "global_local": {
+              "support": 0.0,
+              "predicted": 9.0,
+              "tp": 0.0,
+              "fp": 9.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.0003226847370119392
+            },
+            "self_confusion": {
+              "support": 2.0,
+              "predicted": 6.0,
+              "tp": 2.0,
+              "fp": 4.0,
+              "fn": 0.0,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "f1": 0.5,
+              "fp_rate": 0.00014342572340349236
+            },
+            "int_division": {
+              "support": 4.0,
+              "predicted": 9.0,
+              "tp": 4.0,
+              "fp": 5.0,
+              "fn": 0.0,
+              "precision": 0.4444444444444444,
+              "recall": 1.0,
+              "f1": 0.6153846153846153,
+              "fp_rate": 0.00017929501201276572
+            }
+          },
+          "macro_f1": 0.3121794871794872,
+          "per_class_unweighted": {
+            "indentation_scope": {
+              "support": 2.0,
+              "predicted": 28.0,
+              "tp": 2.0,
+              "fp": 26.0,
+              "fn": 0.0,
+              "precision": 0.07142857142857142,
+              "recall": 1.0,
+              "f1": 0.13333333333333333,
+              "fp_rate": 0.37142857142857144
+            },
+            "global_local": {
+              "support": 0.0,
+              "predicted": 9.0,
+              "tp": 0.0,
+              "fp": 9.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.125
+            },
+            "self_confusion": {
+              "support": 2.0,
+              "predicted": 6.0,
+              "tp": 2.0,
+              "fp": 4.0,
+              "fn": 0.0,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "f1": 0.5,
+              "fp_rate": 0.05714285714285714
+            },
+            "int_division": {
+              "support": 4.0,
+              "predicted": 9.0,
+              "tp": 4.0,
+              "fp": 5.0,
+              "fn": 0.0,
+              "precision": 0.4444444444444444,
+              "recall": 1.0,
+              "f1": 0.6153846153846153,
+              "fp_rate": 0.07352941176470588
+            }
+          },
+          "unflagged": {
+            "sampled": 20,
+            "labelled_misconception": 0,
+            "eligible_windows": 27839,
+            "miss_rate_upper_95": 0.13910834066826516
+          }
+        }
+      },
+      {
+        "test_fold": 3,
+        "tune_fold": 4,
+        "test": {
+          "items": 72,
+          "per_class": {
+            "indentation_scope": {
+              "support": 2.0,
+              "predicted": 28.0,
+              "tp": 2.0,
+              "fp": 26.0,
+              "fn": 0.0,
+              "precision": 0.07142857142857142,
+              "recall": 1.0,
+              "f1": 0.13333333333333333,
+              "fp_rate": 0.0009322672021227004
+            },
+            "global_local": {
+              "support": 0.0,
+              "predicted": 9.0,
+              "tp": 0.0,
+              "fp": 9.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.0003226847370119392
+            },
+            "self_confusion": {
+              "support": 2.0,
+              "predicted": 6.0,
+              "tp": 2.0,
+              "fp": 4.0,
+              "fn": 0.0,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "f1": 0.5,
+              "fp_rate": 0.00014342572340349236
+            },
+            "int_division": {
+              "support": 4.0,
+              "predicted": 9.0,
+              "tp": 4.0,
+              "fp": 5.0,
+              "fn": 0.0,
+              "precision": 0.4444444444444444,
+              "recall": 1.0,
+              "f1": 0.6153846153846153,
+              "fp_rate": 0.00017929501201276572
+            }
+          },
+          "macro_f1": 0.3121794871794872,
+          "per_class_unweighted": {
+            "indentation_scope": {
+              "support": 2.0,
+              "predicted": 28.0,
+              "tp": 2.0,
+              "fp": 26.0,
+              "fn": 0.0,
+              "precision": 0.07142857142857142,
+              "recall": 1.0,
+              "f1": 0.13333333333333333,
+              "fp_rate": 0.37142857142857144
+            },
+            "global_local": {
+              "support": 0.0,
+              "predicted": 9.0,
+              "tp": 0.0,
+              "fp": 9.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.125
+            },
+            "self_confusion": {
+              "support": 2.0,
+              "predicted": 6.0,
+              "tp": 2.0,
+              "fp": 4.0,
+              "fn": 0.0,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "f1": 0.5,
+              "fp_rate": 0.05714285714285714
+            },
+            "int_division": {
+              "support": 4.0,
+              "predicted": 9.0,
+              "tp": 4.0,
+              "fp": 5.0,
+              "fn": 0.0,
+              "precision": 0.4444444444444444,
+              "recall": 1.0,
+              "f1": 0.6153846153846153,
+              "fp_rate": 0.07352941176470588
+            }
+          },
+          "unflagged": {
+            "sampled": 20,
+            "labelled_misconception": 0,
+            "eligible_windows": 27839,
+            "miss_rate_upper_95": 0.13910834066826516
+          }
+        },
+        "validation": {
+          "items": 71,
+          "per_class": {
+            "indentation_scope": {
+              "support": 5.0,
+              "predicted": 28.0,
+              "tp": 5.0,
+              "fp": 23.0,
+              "fn": 0.0,
+              "precision": 0.17857142857142858,
+              "recall": 1.0,
+              "f1": 0.30303030303030304,
+              "fp_rate": 0.0009781822821417943
+            },
+            "global_local": {
+              "support": 0.0,
+              "predicted": 7.0,
+              "tp": 0.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.00029764435751339406
+            },
+            "self_confusion": {
+              "support": 3.0,
+              "predicted": 6.0,
+              "tp": 3.0,
+              "fp": 3.0,
+              "fn": 0.0,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "fp_rate": 0.00012757814161173722
+            },
+            "int_division": {
+              "support": 3.0,
+              "predicted": 10.0,
+              "tp": 3.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.3,
+              "recall": 1.0,
+              "f1": 0.4615384615384615,
+              "fp_rate": 0.00029768233042738685
+            }
+          },
+          "macro_f1": 0.3578088578088578,
+          "per_class_unweighted": {
+            "indentation_scope": {
+              "support": 5.0,
+              "predicted": 28.0,
+              "tp": 5.0,
+              "fp": 23.0,
+              "fn": 0.0,
+              "precision": 0.17857142857142858,
+              "recall": 1.0,
+              "f1": 0.30303030303030304,
+              "fp_rate": 0.3484848484848485
+            },
+            "global_local": {
+              "support": 0.0,
+              "predicted": 7.0,
+              "tp": 0.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.09859154929577464
+            },
+            "self_confusion": {
+              "support": 3.0,
+              "predicted": 6.0,
+              "tp": 3.0,
+              "fp": 3.0,
+              "fn": 0.0,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "fp_rate": 0.04411764705882353
+            },
+            "int_division": {
+              "support": 3.0,
+              "predicted": 10.0,
+              "tp": 3.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.3,
+              "recall": 1.0,
+              "f1": 0.4615384615384615,
+              "fp_rate": 0.10294117647058823
+            }
+          },
+          "unflagged": {
+            "sampled": 20,
+            "labelled_misconception": 0,
+            "eligible_windows": 23467,
+            "miss_rate_upper_95": 0.13910834066826516
+          }
+        }
+      },
+      {
+        "test_fold": 4,
+        "tune_fold": 0,
+        "test": {
+          "items": 71,
+          "per_class": {
+            "indentation_scope": {
+              "support": 5.0,
+              "predicted": 28.0,
+              "tp": 5.0,
+              "fp": 23.0,
+              "fn": 0.0,
+              "precision": 0.17857142857142858,
+              "recall": 1.0,
+              "f1": 0.30303030303030304,
+              "fp_rate": 0.0009781822821417943
+            },
+            "global_local": {
+              "support": 0.0,
+              "predicted": 7.0,
+              "tp": 0.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.00029764435751339406
+            },
+            "self_confusion": {
+              "support": 3.0,
+              "predicted": 6.0,
+              "tp": 3.0,
+              "fp": 3.0,
+              "fn": 0.0,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "fp_rate": 0.00012757814161173722
+            },
+            "int_division": {
+              "support": 3.0,
+              "predicted": 10.0,
+              "tp": 3.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.3,
+              "recall": 1.0,
+              "f1": 0.4615384615384615,
+              "fp_rate": 0.00029768233042738685
+            }
+          },
+          "macro_f1": 0.3578088578088578,
+          "per_class_unweighted": {
+            "indentation_scope": {
+              "support": 5.0,
+              "predicted": 28.0,
+              "tp": 5.0,
+              "fp": 23.0,
+              "fn": 0.0,
+              "precision": 0.17857142857142858,
+              "recall": 1.0,
+              "f1": 0.30303030303030304,
+              "fp_rate": 0.3484848484848485
+            },
+            "global_local": {
+              "support": 0.0,
+              "predicted": 7.0,
+              "tp": 0.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "fp_rate": 0.09859154929577464
+            },
+            "self_confusion": {
+              "support": 3.0,
+              "predicted": 6.0,
+              "tp": 3.0,
+              "fp": 3.0,
+              "fn": 0.0,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "fp_rate": 0.04411764705882353
+            },
+            "int_division": {
+              "support": 3.0,
+              "predicted": 10.0,
+              "tp": 3.0,
+              "fp": 7.0,
+              "fn": 0.0,
+              "precision": 0.3,
+              "recall": 1.0,
+              "f1": 0.4615384615384615,
+              "fp_rate": 0.10294117647058823
+            }
+          },
+          "unflagged": {
+            "sampled": 20,
+            "labelled_misconception": 0,
+            "eligible_windows": 23467,
+            "miss_rate_upper_95": 0.13910834066826516
+          }
+        },
+        "validation": {
+          "items": 81,
+          "per_class": {
+            "identity_literal": {
+              "support": 1.0,
+              "predicted": 1.0,
+              "tp": 1.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "fp_rate": 0.0
+            },
+            "indentation_scope": {
+              "support": 2.0,
+              "predicted": 38.0,
+              "tp": 2.0,
+              "fp": 36.0,
+              "fn": 0.0,
+              "precision": 0.05263157894736842,
+              "recall": 1.0,
+              "f1": 0.1,
+              "fp_rate": 0.0013009070212842838
+            },
+            "global_local": {
+              "support": 2.0,
+              "predicted": 10.0,
+              "tp": 2.0,
+              "fp": 8.0,
+              "fn": 0.0,
+              "precision": 0.2,
+              "recall": 1.0,
+              "f1": 0.33333333333333337,
+              "fp_rate": 0.0002890904491742853
+            },
+            "self_confusion": {
+              "support": 2.0,
+              "predicted": 5.0,
+              "tp": 2.0,
+              "fp": 3.0,
+              "fn": 0.0,
+              "precision": 0.4,
+              "recall": 1.0,
+              "f1": 0.5714285714285715,
+              "fp_rate": 0.00010840891844035698
+            },
+            "int_division": {
+              "support": 2.0,
+              "predicted": 7.0,
+              "tp": 2.0,
+              "fp": 5.0,
+              "fn": 0.0,
+              "precision": 0.2857142857142857,
+              "recall": 1.0,
+              "f1": 0.4444444444444445,
+              "fp_rate": 0.0001806815307339283
+            }
+          },
+          "macro_f1": 0.48984126984126986,
+          "per_class_unweighted": {
+            "identity_literal": {
+              "support": 1.0,
+              "predicted": 1.0,
+              "tp": 1.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "fp_rate": 0.0
+            },
+            "indentation_scope": {
+              "support": 2.0,
+              "predicted": 38.0,
+              "tp": 2.0,
+              "fp": 36.0,
+              "fn": 0.0,
+              "precision": 0.05263157894736842,
+              "recall": 1.0,
+              "f1": 0.1,
+              "fp_rate": 0.45569620253164556
+            },
+            "global_local": {
+              "support": 2.0,
+              "predicted": 10.0,
+              "tp": 2.0,
+              "fp": 8.0,
+              "fn": 0.0,
+              "precision": 0.2,
+              "recall": 1.0,
+              "f1": 0.33333333333333337,
+              "fp_rate": 0.10126582278481013
+            },
+            "self_confusion": {
+              "support": 2.0,
+              "predicted": 5.0,
+              "tp": 2.0,
+              "fp": 3.0,
+              "fn": 0.0,
+              "precision": 0.4,
+              "recall": 1.0,
+              "f1": 0.5714285714285715,
+              "fp_rate": 0.0379746835443038
+            },
+            "int_division": {
+              "support": 2.0,
+              "predicted": 7.0,
+              "tp": 2.0,
+              "fp": 5.0,
+              "fn": 0.0,
+              "precision": 0.2857142857142857,
+              "recall": 1.0,
+              "f1": 0.4444444444444445,
+              "fp_rate": 0.06329113924050633
+            }
+          },
+          "unflagged": {
+            "sampled": 20,
+            "labelled_misconception": 0,
+            "eligible_windows": 27614,
+            "miss_rate_upper_95": 0.13910834066826516
+          }
+        }
+      }
+    ],
+    "summary": {
+      "test": {
+        "per_class": {
+          "identity_literal": {
+            "precision": {
+              "mean": 0.6666666666666666,
+              "sd": 0.5773502691896258,
+              "folds": 3
+            },
+            "recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "folds": 2
+            },
+            "f1": {
+              "mean": 0.6666666666666666,
+              "sd": 0.5773502691896258,
+              "folds": 3
+            },
+            "fp_rate": {
+              "mean": 2.0807324178110702e-05,
+              "sd": 3.603934264604407e-05,
+              "folds": 3
+            }
+          },
+          "indentation_scope": {
+            "precision": {
+              "mean": 0.07658692185007974,
+              "sd": 0.058843796771740696,
+              "folds": 5
+            },
+            "recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "folds": 5
+            },
+            "f1": {
+              "mean": 0.13808505220269926,
+              "sd": 0.0959143322454228,
+              "folds": 5
+            },
+            "fp_rate": {
+              "mean": 0.0010068886669202365,
+              "sd": 0.0002801453833150611,
+              "folds": 5
+            }
+          },
+          "global_local": {
+            "precision": {
+              "mean": 0.12333333333333334,
+              "sd": 0.18544241394268166,
+              "folds": 5
+            },
+            "recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "folds": 2
+            },
+            "f1": {
+              "mean": 0.1843137254901961,
+              "sd": 0.2679897970709002,
+              "folds": 5
+            },
+            "fp_rate": {
+              "mean": 0.0002793991475882698,
+              "sd": 3.909797951600427e-05,
+              "folds": 5
+            }
+          },
+          "self_confusion": {
+            "precision": {
+              "mean": 0.5895238095238096,
+              "sd": 0.27093522416180954,
+              "folds": 5
+            },
+            "recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "folds": 5
+            },
+            "f1": {
+              "mean": 0.7142857142857142,
+              "sd": 0.20273079007055236,
+              "folds": 5
+            },
+            "fp_rate": {
+              "mean": 9.126066595258361e-05,
+              "sd": 5.672130179487722e-05,
+              "folds": 5
+            }
+          },
+          "int_division": {
+            "precision": {
+              "mean": 0.41714285714285715,
+              "sd": 0.12017141532085192,
+              "folds": 5
+            },
+            "recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "folds": 5
+            },
+            "f1": {
+              "mean": 0.5804639804639804,
+              "sd": 0.12165854216365968,
+              "folds": 5
+            },
+            "fp_rate": {
+              "mean": 0.0001872594968965349,
+              "sd": 6.579204614127412e-05,
+              "folds": 5
+            }
+          }
+        },
+        "macro_f1": {
+          "mean": 0.43022922828805177,
+          "sd": 0.08918351748759715,
+          "folds": 5
+        }
+      },
+      "validation": {
+        "per_class": {
+          "identity_literal": {
+            "precision": {
+              "mean": 0.6666666666666666,
+              "sd": 0.5773502691896258,
+              "folds": 3
+            },
+            "recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "folds": 2
+            },
+            "f1": {
+              "mean": 0.6666666666666666,
+              "sd": 0.5773502691896258,
+              "folds": 3
+            },
+            "fp_rate": {
+              "mean": 2.0807324178110702e-05,
+              "sd": 3.603934264604407e-05,
+              "folds": 3
+            }
+          },
+          "indentation_scope": {
+            "precision": {
+              "mean": 0.07658692185007974,
+              "sd": 0.058843796771740696,
+              "folds": 5
+            },
+            "recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "folds": 5
+            },
+            "f1": {
+              "mean": 0.13808505220269926,
+              "sd": 0.0959143322454228,
+              "folds": 5
+            },
+            "fp_rate": {
+              "mean": 0.0010068886669202365,
+              "sd": 0.0002801453833150611,
+              "folds": 5
+            }
+          },
+          "global_local": {
+            "precision": {
+              "mean": 0.12333333333333334,
+              "sd": 0.18544241394268166,
+              "folds": 5
+            },
+            "recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "folds": 2
+            },
+            "f1": {
+              "mean": 0.1843137254901961,
+              "sd": 0.2679897970709002,
+              "folds": 5
+            },
+            "fp_rate": {
+              "mean": 0.0002793991475882698,
+              "sd": 3.909797951600427e-05,
+              "folds": 5
+            }
+          },
+          "self_confusion": {
+            "precision": {
+              "mean": 0.5895238095238096,
+              "sd": 0.27093522416180954,
+              "folds": 5
+            },
+            "recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "folds": 5
+            },
+            "f1": {
+              "mean": 0.7142857142857142,
+              "sd": 0.20273079007055236,
+              "folds": 5
+            },
+            "fp_rate": {
+              "mean": 9.126066595258361e-05,
+              "sd": 5.672130179487722e-05,
+              "folds": 5
+            }
+          },
+          "int_division": {
+            "precision": {
+              "mean": 0.41714285714285715,
+              "sd": 0.12017141532085192,
+              "folds": 5
+            },
+            "recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "folds": 5
+            },
+            "f1": {
+              "mean": 0.5804639804639804,
+              "sd": 0.12165854216365968,
+              "folds": 5
+            },
+            "fp_rate": {
+              "mean": 0.0001872594968965349,
+              "sd": 6.579204614127412e-05,
+              "folds": 5
+            }
+          }
+        },
+        "macro_f1": {
+          "mean": 0.43022922828805177,
+          "sd": 0.08918351748759715,
+          "folds": 5
+        }
+      }
+    },
+    "pooled_2021": {
+      "items": 368,
+      "per_class": {
+        "identity_literal": {
+          "support": 2.0,
+          "predicted": 4.0,
+          "tp": 2.0,
+          "fp": 2.0,
+          "fn": 0.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fp_rate": 1.4583849844681995e-05
+        },
+        "indentation_scope": {
+          "support": 11.0,
+          "predicted": 147.0,
+          "tp": 11.0,
+          "fp": 136.0,
+          "fn": 0.0,
+          "precision": 0.07482993197278912,
+          "recall": 1.0,
+          "f1": 0.13924050632911392,
+          "fp_rate": 0.0009917668764448072
+        },
+        "global_local": {
+          "support": 7.0,
+          "predicted": 45.0,
+          "tp": 7.0,
+          "fp": 38.0,
+          "fn": 0.0,
+          "precision": 0.15555555555555556,
+          "recall": 1.0,
+          "f1": 0.2692307692307693,
+          "fp_rate": 0.0002771032501294363
+        },
+        "self_confusion": {
+          "support": 17.0,
+          "predicted": 29.0,
+          "tp": 17.0,
+          "fp": 12.0,
+          "fn": 0.0,
+          "precision": 0.5862068965517241,
+          "recall": 1.0,
+          "f1": 0.7391304347826086,
+          "fp_rate": 8.75126711055038e-05
+        },
+        "int_division": {
+          "support": 18.0,
+          "predicted": 43.0,
+          "tp": 18.0,
+          "fp": 25.0,
+          "fn": 0.0,
+          "precision": 0.4186046511627907,
+          "recall": 1.0,
+          "f1": 0.5901639344262295,
+          "fp_rate": 0.0001823193944078995
+        }
+      },
+      "macro_f1": 0.4808864622870776,
+      "per_class_unweighted": {
+        "identity_literal": {
+          "support": 2.0,
+          "predicted": 4.0,
+          "tp": 2.0,
+          "fp": 2.0,
+          "fn": 0.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fp_rate": 0.00546448087431694
+        },
+        "indentation_scope": {
+          "support": 11.0,
+          "predicted": 147.0,
+          "tp": 11.0,
+          "fp": 136.0,
+          "fn": 0.0,
+          "precision": 0.07482993197278912,
+          "recall": 1.0,
+          "f1": 0.13924050632911392,
+          "fp_rate": 0.38095238095238093
+        },
+        "global_local": {
+          "support": 7.0,
+          "predicted": 45.0,
+          "tp": 7.0,
+          "fp": 38.0,
+          "fn": 0.0,
+          "precision": 0.15555555555555556,
+          "recall": 1.0,
+          "f1": 0.2692307692307693,
+          "fp_rate": 0.10526315789473684
+        },
+        "self_confusion": {
+          "support": 17.0,
+          "predicted": 29.0,
+          "tp": 17.0,
+          "fp": 12.0,
+          "fn": 0.0,
+          "precision": 0.5862068965517241,
+          "recall": 1.0,
+          "f1": 0.7391304347826086,
+          "fp_rate": 0.03418803418803419
+        },
+        "int_division": {
+          "support": 18.0,
+          "predicted": 43.0,
+          "tp": 18.0,
+          "fp": 25.0,
+          "fn": 0.0,
+          "precision": 0.4186046511627907,
+          "recall": 1.0,
+          "f1": 0.5901639344262295,
+          "fp_rate": 0.07142857142857142
+        }
+      },
+      "unflagged": {
+        "sampled": 100,
+        "labelled_misconception": 0,
+        "eligible_windows": 136872,
+        "miss_rate_upper_95": 0.029513049607039932
+      }
+    }
+  },
+  "held_out_2019": {
+    "items": 230,
+    "per_class": {
+      "mutable_default": {
+        "support": 0.0,
+        "predicted": 4.0,
+        "tp": 0.0,
+        "fp": 4.0,
+        "fn": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "fp_rate": 7.64251377563109e-06
+      },
+      "identity_literal": {
+        "support": 0.0,
+        "predicted": 1.0,
+        "tp": 0.0,
+        "fp": 1.0,
+        "fn": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "fp_rate": 1.9106284439077723e-06
+      },
+      "indentation_scope": {
+        "support": 10481.16,
+        "predicted": 72.0,
+        "tp": 15.0,
+        "fp": 57.0,
+        "fn": 10466.16,
+        "precision": 0.20833333333333334,
+        "recall": 0.0014311393013750387,
+        "f1": 0.002842750417884312,
+        "fp_rate": 0.00011113237573879646
+      },
+      "global_local": {
+        "support": 16.0,
+        "predicted": 44.0,
+        "tp": 16.0,
+        "fp": 28.0,
+        "fn": 0.0,
+        "precision": 0.36363636363636365,
+        "recall": 1.0,
+        "f1": 0.5333333333333333,
+        "fp_rate": 5.3499231903884866e-05
+      },
+      "int_division": {
+        "support": 25.0,
+        "predicted": 59.0,
+        "tp": 25.0,
+        "fp": 34.0,
+        "fn": 0.0,
+        "precision": 0.423728813559322,
+        "recall": 1.0,
+        "f1": 0.5952380952380952,
+        "fp_rate": 6.496447016697787e-05
+      }
+    },
+    "macro_f1": 0.22628283579786257,
+    "per_class_unweighted": {
+      "mutable_default": {
+        "support": 0.0,
+        "predicted": 4.0,
+        "tp": 0.0,
+        "fp": 4.0,
+        "fn": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "fp_rate": 0.017391304347826087
+      },
+      "identity_literal": {
+        "support": 0.0,
+        "predicted": 1.0,
+        "tp": 0.0,
+        "fp": 1.0,
+        "fn": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "fp_rate": 0.004347826086956522
+      },
+      "indentation_scope": {
+        "support": 18.0,
+        "predicted": 72.0,
+        "tp": 15.0,
+        "fp": 57.0,
+        "fn": 3.0,
+        "precision": 0.20833333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.33333333333333337,
+        "fp_rate": 0.2753623188405797
+      },
+      "global_local": {
+        "support": 16.0,
+        "predicted": 44.0,
+        "tp": 16.0,
+        "fp": 28.0,
+        "fn": 0.0,
+        "precision": 0.36363636363636365,
+        "recall": 1.0,
+        "f1": 0.5333333333333333,
+        "fp_rate": 0.1308411214953271
+      },
+      "int_division": {
+        "support": 25.0,
+        "predicted": 59.0,
+        "tp": 25.0,
+        "fp": 34.0,
+        "fn": 0.0,
+        "precision": 0.423728813559322,
+        "recall": 1.0,
+        "f1": 0.5952380952380952,
+        "fp_rate": 0.16585365853658537
+      }
+    },
+    "unflagged": {
+      "sampled": 50,
+      "labelled_misconception": 1,
+      "eligible_windows": 523208,
+      "miss_rate_upper_95": null
+    }
+  }
+}
