@@ -85,5 +85,59 @@
         "kappa": 0.815
       }
     ]
+  },
+  "after": {
+    "items": 123,
+    "agreement": 0.992,
+    "kappa": 0.979,
+    "disagreements": 1,
+    "per_class": [
+      {
+        "label": "indentation_scope",
+        "a": 9,
+        "b": 10,
+        "both": 9,
+        "kappa": 0.943
+      },
+      {
+        "label": "global_local",
+        "a": 8,
+        "b": 8,
+        "both": 8,
+        "kappa": 1.0
+      },
+      {
+        "label": "self_confusion",
+        "a": 3,
+        "b": 3,
+        "both": 3,
+        "kappa": 1.0
+      },
+      {
+        "label": "int_division",
+        "a": 7,
+        "b": 7,
+        "both": 7,
+        "kappa": 1.0
+      },
+      {
+        "label": "NONE",
+        "a": 96,
+        "b": 95,
+        "both": 95,
+        "kappa": 0.977
+      }
+    ]
+  },
+  "discussion": {
+    "disputed": 12,
+    "changed_by": {
+      "A": 8,
+      "B": 3
+    }
+  },
+  "adjudication": {
+    "items": 1,
+    "decided": 0
   }
 }

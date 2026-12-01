@@ -1,0 +1,2 @@
+item_id,a_label,a_note,b_label,b_note,final_label,reason
+I0431,NONE,"Kept: the rewritten break is still unreachable, but the one run shows no reaction, so the evidence of a wrong expectation is missing.",indentation_scope,"Kept: the student wrote if number > 1895: break indented inside if 357 < number < 1895: right after continue and ran the program, showing an expectation that the block belongs one level out.",,
