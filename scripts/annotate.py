@@ -11,6 +11,12 @@ AI annotators (method change, see docs/annotation.md):
     python scripts/annotate.py packet --annotator B --shared  # shared subset only
     python scripts/annotate.py ingest --annotator A --model NAME OUT.jsonl ...
 
+Unflagged extension sample (U0001..., estimates the detectors' misses):
+
+    python scripts/annotate.py prepare-ext
+    python scripts/annotate.py packet --set ext --annotator A
+    python scripts/annotate.py packet --set ext --annotator B --shared --batch-size 40
+
 ``prepare`` writes data/labels/sample.csv (item metadata, committed) and
 data/interim/annotation/items.jsonl (code and traces from the dataset,
 git-ignored). Labels are written to data/labels/annotations_<annotator>.csv.
@@ -37,7 +43,7 @@ from annotation.codebook import CODEBOOK, NONE  # noqa: E402
 from annotation.content import session_content  # noqa: E402
 from annotation.packet import ingest as ingest_jsonl  # noqa: E402
 from annotation.packet import prompt_sha256, write_packets  # noqa: E402
-from annotation.sample import build_sample  # noqa: E402
+from annotation.sample import build_extension, build_sample  # noqa: E402
 from features.run_outcomes import load_run_outcomes  # noqa: E402
 from features.windows import RunOutcome  # noqa: E402
 from replay.progsnap import iter_sessions, load_main_table  # noqa: E402
@@ -50,14 +56,8 @@ GATE = 50
 SOURCES = {"2021": ROOT / "data" / "raw" / "2021", "2019": ROOT / "data" / "raw" / "2019"}
 
 
-def prepare() -> int:
-    warnings.simplefilter("ignore")
-    episodes = {c: pd.read_parquet(INTERIM / "rq1" / c / "episodes.parquet") for c in SOURCES}
-    windows = {c: pd.read_parquet(INTERIM / "features" / c / "windows.parquet") for c in SOURCES}
-    sample = build_sample(episodes, windows)
-    LABELS.mkdir(parents=True, exist_ok=True)
-    sample.to_csv(SAMPLE, index=False)
-
+def build_content(sample: pd.DataFrame) -> list[dict]:
+    """Code and traces for every item in ``sample``, read from the raw dataset."""
     content = []
     for cohort, source in SOURCES.items():
         items = sample[sample.cohort == cohort]
@@ -73,6 +73,18 @@ def prepare() -> int:
         for s, a, events in iter_sessions(df):
             here = items[(items.subject == s) & (items.assignment == a)]
             content += session_content(here, events, runs.get((s, a), {}))
+    return content
+
+
+def prepare() -> int:
+    warnings.simplefilter("ignore")
+    episodes = {c: pd.read_parquet(INTERIM / "rq1" / c / "episodes.parquet") for c in SOURCES}
+    windows = {c: pd.read_parquet(INTERIM / "features" / c / "windows.parquet") for c in SOURCES}
+    sample = build_sample(episodes, windows)
+    LABELS.mkdir(parents=True, exist_ok=True)
+    sample.to_csv(SAMPLE, index=False)
+
+    content = build_content(sample)
     shared = dict(zip(sample.item_id, sample.shared, strict=True))
     rank = {i: n for n, i in enumerate(sample.item_id)}
     content.sort(key=lambda c: rank[c["item_id"]])
@@ -83,6 +95,30 @@ def prepare() -> int:
     counts = sample.groupby(["kind", "cohort"]).size().to_dict()
     print(f"{len(sample)} items ({int(sample.shared.sum())} shared): {counts}")
     print(f"wrote {SAMPLE} and {ITEMS}")
+    return 0
+
+
+EXT_SAMPLE = LABELS / "sample_ext.csv"
+EXT_ITEMS = INTERIM / "annotation" / "items_ext.jsonl"
+
+
+def prepare_ext() -> int:
+    """The unflagged extension sample (U0001...) and its item content."""
+    warnings.simplefilter("ignore")
+    episodes = {c: pd.read_parquet(INTERIM / "rq1" / c / "episodes.parquet") for c in SOURCES}
+    windows = {c: pd.read_parquet(INTERIM / "features" / c / "windows.parquet") for c in SOURCES}
+    main = pd.read_csv(SAMPLE, keep_default_na=False)
+    sample = build_extension(episodes, windows, main)
+    sample.to_csv(EXT_SAMPLE, index=False)
+    content = build_content(sample)
+    shared = dict(zip(sample.item_id, sample.shared, strict=True))
+    rank = {i: n for n, i in enumerate(sample.item_id)}
+    content.sort(key=lambda c: rank[c["item_id"]])
+    with EXT_ITEMS.open("w") as f:
+        for c in content:
+            f.write(json.dumps(c | {"shared": bool(shared[c["item_id"]])}) + "\n")
+    counts = sample.groupby(["cohort", "stratum"]).size().to_dict()
+    print(f"{len(sample)} extension items ({int(sample.shared.sum())} shared): {counts}")
     return 0
 
 
@@ -134,32 +170,38 @@ def export(annotator: str) -> int:
     return 0
 
 
-def _items(shared: bool) -> list[dict]:
-    items = [json.loads(x) for x in ITEMS.read_text().splitlines() if x.strip()]
+def _items(shared: bool, which: str = "main") -> list[dict]:
+    path = EXT_ITEMS if which == "ext" else ITEMS
+    items = [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
     return [i for i in items if i["shared"]] if shared else items
 
 
-def packet(annotator: str, shared: bool, batch_size: int) -> int:
+def _prefix(which: str) -> str:
+    return "ext_" if which == "ext" else ""
+
+
+def packet(annotator: str, shared: bool, batch_size: int, which: str = "main") -> int:
     """Packets for an AI annotator: shared instructions + rendered items, no other labels."""
-    out = INTERIM / "annotation" / "packets" / annotator
-    paths = write_packets(_items(shared), out, annotator, batch_size)
+    out = INTERIM / "annotation" / "packets" / f"{_prefix(which)}{annotator}"
+    paths = write_packets(_items(shared, which), out, annotator, batch_size)
     print(f"{len(paths)} packet(s) for annotator {annotator} in {out}")
     return 0
 
 
-def ingest(annotator: str, model: str, shared: bool, paths: list[Path]) -> int:
+def ingest(annotator: str, model: str, shared: bool, paths: list[Path], which: str = "main") -> int:
     """Validate an AI annotator's JSON Lines output and record who produced it."""
-    expected = [i["item_id"] for i in _items(shared)]
-    out = LABELS / f"annotations_{annotator}.csv"
+    expected = [i["item_id"] for i in _items(shared, which)]
+    out = LABELS / f"annotations_{_prefix(which)}{annotator}.csv"
     result = ingest_jsonl(paths, expected, annotator, out)
     registry_path = LABELS / "annotators.json"
     registry = json.loads(registry_path.read_text()) if registry_path.exists() else {}
-    registry[annotator] = {
+    registry[f"{_prefix(which)}{annotator}"] = {
         "kind": "AI model (not a person)",
         "model": model,
         "instructions": "annotation/ai_prompt.md",
         "instructions_sha256": prompt_sha256(),
-        "items": "shared subset" if shared else "all",
+        "items": ("shared subset" if shared else "all")
+        + (" (unflagged extension)" if which == "ext" else ""),
         "labelled": result["labelled"],
     }
     registry_path.write_text(json.dumps(registry, indent=2) + "\n")
@@ -171,6 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("prepare")
+    sub.add_parser("prepare-ext")
     s = sub.add_parser("serve")
     s.add_argument("--annotator", required=True)
     s.add_argument(
@@ -183,18 +226,22 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--annotator", required=True)
     p.add_argument("--shared", action="store_true")
     p.add_argument("--batch-size", type=int, default=25)
+    p.add_argument("--set", dest="which", choices=["main", "ext"], default="main")
     g = sub.add_parser("ingest")
     g.add_argument("--annotator", required=True)
     g.add_argument("--model", required=True, help="the model's exact name and version")
     g.add_argument("--shared", action="store_true")
+    g.add_argument("--set", dest="which", choices=["main", "ext"], default="main")
     g.add_argument("paths", type=Path, nargs="+")
     args = parser.parse_args(argv)
     if args.command == "prepare":
         return prepare()
+    if args.command == "prepare-ext":
+        return prepare_ext()
     if args.command == "packet":
-        return packet(args.annotator, args.shared, args.batch_size)
+        return packet(args.annotator, args.shared, args.batch_size, args.which)
     if args.command == "ingest":
-        return ingest(args.annotator, args.model, args.shared, args.paths)
+        return ingest(args.annotator, args.model, args.shared, args.paths, args.which)
     if args.command == "serve":
         return serve(args.annotator, args.shared, args.port)
     return export(args.annotator)

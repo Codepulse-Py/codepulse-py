@@ -2,7 +2,7 @@ import pandas as pd
 import pytest
 
 from evaluation.baseline_rules import cross_validated, evaluation_frame, truth_labels
-from evaluation.metrics import macro_f1, mean_sd, per_class, zero_event_upper
+from evaluation.metrics import macro_f1, mean_sd, per_class, rate_ci, zero_event_upper
 
 
 def test_per_class_counts_weights_and_rates():
@@ -84,3 +84,9 @@ def test_frame_weights_unflagged_and_marks_cover():
     assert s_test["int_division"]["precision"]["mean"] == 1.0
     assert s_test["global_local"]["precision"]["mean"] == 0.0
     assert res["rounds"][0]["tune_fold"] == 1
+
+
+def test_rate_ci_is_exact_and_brackets_the_rate():
+    lo, hi = rate_ci(2, 350)
+    assert lo == pytest.approx(0.000693, abs=1e-5) and hi == pytest.approx(0.02049, abs=1e-4)
+    assert rate_ci(0, 400)[0] == 0.0 and rate_ci(0, 0) == (0.0, 1.0)

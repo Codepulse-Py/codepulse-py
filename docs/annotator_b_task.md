@@ -98,3 +98,25 @@ Part 2 and the three packet files.
   `data/labels/`.
 - **Recorded.** Each label file is tagged with the model that produced it. This is disclosed as
   agreement between two AI models, not between people (see `docs/annotation.md`).
+
+## Unflagged extension (120 shared items)
+
+The same task and the same message, for the shared items of the unflagged extension. These
+are random moments with no detector flag, so most should be NONE. Neon is not told this.
+
+1. Build the packets:
+   ```bash
+   python scripts/annotate.py packet --set ext --annotator B --shared --batch-size 40
+   ```
+   This writes `data/interim/annotation/packets/ext_B/batch_01.md` … `batch_03.md`.
+2. Start a new Neon conversation. Paste the Part 2 message, but change "three batches of 41
+   items" to "three batches of 40 items". Send the batches one at a time.
+3. Save the replies unedited as `out_01.jsonl` … `out_03.jsonl` in
+   `data/interim/annotation/packets/ext_B/`.
+4. Ingest:
+   ```bash
+   python scripts/annotate.py ingest --set ext --annotator B --shared \
+       --model "Gemini Neon <version>" data/interim/annotation/packets/ext_B/out_*.jsonl
+   ```
+   Expect 120 labelled, 0 missing and 0 problems.
+5. Commit `data/labels/annotations_ext_B.csv` and `data/labels/annotators.json`.

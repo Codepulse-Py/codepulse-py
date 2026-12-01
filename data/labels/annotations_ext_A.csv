@@ -1,0 +1,601 @@
+item_id,label,note,annotator,labelled_at
+U0001,NONE,Arithmetic edits to a pay calculation; run succeeds.,A,2026-12-01T11:40:20+00:00
+U0002,NONE,Turtle begin_fill argument errors (TypeError) unrelated to the codebook.,A,2026-12-01T11:40:20+00:00
+U0003,NONE,Changing a constant; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0004,NONE,Repeated runs while changing loop sizes; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0005,NONE,Invalid assignment target edits; outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0006,NONE,Drafting a call; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0007,NONE,Augmented assignment inside an expression; syntax confusion outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0008,NONE,input() wrapped around a returned object; TypeError unrelated to the codebook.,A,2026-12-01T11:40:20+00:00
+U0009,NONE,Changing a loop count; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0010,NONE,Writing comments; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0011,NONE,Pasted code being split into lines.,A,2026-12-01T11:40:20+00:00
+U0012,NONE,Argument errors in a selection function; outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0013,NONE,Output formatting; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0014,NONE,Constructor argument order; TypeError outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0015,NONE,Tuning a stopping threshold; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0016,NONE,Removing placeholder comments; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0017,NONE,A turtle turn moved out of a loop once after a stopped run; single indentation fix.,A,2026-12-01T11:40:20+00:00
+U0018,NONE,Moving an initialisation comment and line; no run.,A,2026-12-01T11:40:20+00:00
+U0019,NONE,Turtle speed call; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0020,NONE,Switches between == False and is False; comparison with False is not the identity misconception.,A,2026-12-01T11:40:20+00:00
+U0021,NONE,Typing or in conditions; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0022,NONE,Print formatting; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0023,NONE,Modulo expression for turn order; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0024,NONE,Pasted pattern code being re-indented; no run.,A,2026-12-01T11:40:20+00:00
+U0025,NONE,Docstring edits; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0026,NONE,Turtle drawing; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0027,NONE,Reordering input lines; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0028,NONE,Drafting random positions; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0029,NONE,Drafting input unpacking; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0030,NONE,Docstring writing; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0031,NONE,Docstring writing; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0032,NONE,Changing a constant; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0033,NONE,Writing a print; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0034,NONE,Rounding and printing percentages; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0035,NONE,Changing test strings across runs; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0036,NONE,Writing comments; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0037,NONE,Loop range step; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0038,NONE,Increment expression; error unrelated to the codebook.,A,2026-12-01T11:40:20+00:00
+U0039,NONE,Imports; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0040,NONE,"int() appears in a range expression after an earlier TypeError, but the window does not show which expression failed.",A,2026-12-01T11:40:20+00:00
+U0041,NONE,String concatenation; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0042,NONE,Time formatting; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0043,NONE,Pasted docstring; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0044,NONE,Adding a print; runs succeed.,A,2026-12-01T11:40:20+00:00
+U0045,NONE,Deleting a line; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0046,NONE,Method vs function call for shuffle; outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0047,NONE,Comments; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0048,NONE,str() of a time value; TypeError outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0049,NONE,Drafting a condition; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0050,NONE,Deleting a line; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0051,NONE,Output formatting; run succeeds.,A,2026-12-01T11:40:20+00:00
+U0052,NONE,Random ranges; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0053,NONE,Variable rename; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0054,NONE,Mapping menu input to names; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0055,NONE,print syntax; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0056,NONE,Drafting a binary search; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0057,NONE,Float arithmetic on a radius; float intended.,A,2026-12-01T11:40:20+00:00
+U0058,NONE,Initialising counters; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0059,NONE,Drafting a comparison; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0060,NONE,Drafting output; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0061,NONE,Comments; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0062,NONE,Changing a constant; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0063,NONE,Drafting method headers; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0064,NONE,Turtle fill calls; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0065,NONE,format() with an int width; TypeError outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0066,NONE,Removing eval; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0067,NONE,Deleting comments; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0068,NONE,Adding a counter; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0069,NONE,Comments; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0070,NONE,format() parentheses; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0071,NONE,String case experiments; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0072,NONE,Typed __self.word and corrected to self.__word within seconds; a one-off slip.,A,2026-12-01T11:40:20+00:00
+U0073,NONE,Rounding; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0074,NONE,Default arguments; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0075,NONE,Block indented into a branch once after errors; single indentation fix.,A,2026-12-01T11:40:20+00:00
+U0076,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0077,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0078,NONE,A list operation raises TypeError after a / was typed elsewhere; the window does not tie the error to integer division.,A,2026-12-01T11:40:20+00:00
+U0079,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0080,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0081,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0082,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0083,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0084,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0085,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0086,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0087,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0088,NONE,Repeated TypeError runs from a call; outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0089,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0090,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0091,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0092,NONE,Removing a stray not; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0093,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0094,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0095,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0096,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0097,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0098,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0099,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0100,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0101,NONE,Return-value unpacking edits; error unrelated to the codebook.,A,2026-12-01T11:40:20+00:00
+U0102,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0103,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0104,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0105,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0106,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0107,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0108,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0109,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0110,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0111,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0112,NONE,Commenting out a block and adding a print; runs succeed.,A,2026-12-01T11:40:20+00:00
+U0113,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0114,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0115,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0116,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0117,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0118,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0119,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0120,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0121,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0122,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0123,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0124,NONE,len() of a string and str() in a format spec; TypeErrors outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0125,NONE,print/end argument edits; TypeError outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0126,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0127,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0128,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0129,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0130,NONE,"Writes low + high // 2 with floor division; precedence slip, not int-vs-float division.",A,2026-12-01T11:40:20+00:00
+U0131,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0132,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0133,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0134,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0135,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0136,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0137,NONE,Loop body dedented and code pasted while restructuring; the later error is not tied to block membership.,A,2026-12-01T11:40:20+00:00
+U0138,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0139,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0140,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0141,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0142,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0143,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0144,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0145,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0146,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0147,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0148,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0149,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0150,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0151,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0152,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0153,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0154,NONE,"isSmile and self.isSmile() alternated within seconds while drafting, without a run; a slip.",A,2026-12-01T11:40:20+00:00
+U0155,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0156,NONE,Outer loop re-wrapped around the inner loop without a run; ordinary restructuring.,A,2026-12-01T11:40:20+00:00
+U0157,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0158,NONE,"Variable renaming errors (NameError, ValueError); outside the codebook.",A,2026-12-01T11:40:20+00:00
+U0159,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0160,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0161,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0162,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0163,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0164,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0165,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0166,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0167,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0168,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0169,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0170,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0171,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0172,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0173,NONE,round() argument placement errors; TypeError outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0174,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0175,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0176,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0177,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0178,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0179,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0180,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0181,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0182,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0183,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0184,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0185,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0186,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0187,NONE,Rewriting a distance formula with math.pow; syntax errors outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0188,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0189,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0190,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0191,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0192,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0193,NONE,** 1/2 precedence slip after a math import error; outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0194,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0195,NONE,Counters moved from module level into the function with a stopped run; no scope error or reaction shown.,A,2026-12-01T11:40:20+00:00
+U0196,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0197,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0198,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0199,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0200,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0201,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0202,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0203,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0204,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0205,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0206,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0207,NONE,len() of an int; error outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0208,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0209,NONE,int() around a float computation for a spacing value written deliberately; no error or trial.,A,2026-12-01T11:40:20+00:00
+U0210,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0211,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0212,NONE,"An if block is dedented once, the run is stopped, and the block is deleted; no trial of block membership.",A,2026-12-01T11:40:20+00:00
+U0213,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0214,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0215,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0216,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0217,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0218,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0219,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0220,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0221,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0222,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0223,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0224,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0225,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0226,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0227,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0228,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0229,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0230,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0231,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0232,NONE,str + Orbian concatenation; TypeError outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0233,NONE,eval() added and removed around comparisons; TypeErrors outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0234,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0235,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0236,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0237,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0238,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0239,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0240,NONE,"A format line moved into and out of a loop while drafting, with no run between moves.",A,2026-12-01T11:40:20+00:00
+U0241,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0242,NONE,"Restructuring a function header and indentation; one error, no trial of block membership.",A,2026-12-01T11:40:20+00:00
+U0243,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0244,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0245,NONE,Commenting code in and out across runs; nothing relevant.,A,2026-12-01T11:40:20+00:00
+U0246,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0247,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0248,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0249,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0250,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0251,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0252,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0253,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0254,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0255,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0256,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0257,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0258,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0259,NONE,Assignment used for comparison in conditions; SyntaxError outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0260,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0261,NONE,Restructuring a loop body after paste; no run.,A,2026-12-01T11:40:20+00:00
+U0262,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0263,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0264,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0265,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0266,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0267,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0268,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0269,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0270,NONE,List comprehension filter; ValueError outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0271,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0272,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0273,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0274,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0275,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0276,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0277,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0278,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0279,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0280,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0281,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0282,NONE,"Default argument count=count removed; runs succeed, no scope error.",A,2026-12-01T11:40:20+00:00
+U0283,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0284,NONE,Writes Face.__smile inside a method while drafting; no run or alternation.,A,2026-12-01T11:40:20+00:00
+U0285,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0286,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0287,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0288,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0289,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0290,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0291,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0292,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0293,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0294,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0295,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0296,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0297,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0298,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0299,NONE,An earlier UnboundLocalError in another file is fixed by renaming before the window; the edits here are constants.,A,2026-12-01T11:40:20+00:00
+U0300,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0301,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0302,NONE,Indexing a list for max/min; TypeError from a misspelled list name.,A,2026-12-01T11:40:20+00:00
+U0303,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0304,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0305,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0306,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0307,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0308,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0309,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0310,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0311,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0312,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0313,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0314,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0315,NONE,"if/break moved earlier within the same loop level; position, not block membership.",A,2026-12-01T11:40:20+00:00
+U0316,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0317,NONE,eval() added and removed around input; errors outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0318,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0319,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0320,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0321,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0322,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0323,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0324,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0325,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0326,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0327,NONE,Uses // correctly for half the list; no misconception.,A,2026-12-01T11:40:20+00:00
+U0328,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0329,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0330,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0331,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0332,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0333,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0334,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0335,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0336,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0337,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0338,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0339,NONE,eval() around a value; TypeError outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0340,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0341,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0342,NONE,Uncommenting and re-indenting code into a loop; no run after the move.,A,2026-12-01T11:40:20+00:00
+U0343,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0344,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0345,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0346,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0347,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0348,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0349,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0350,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0351,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0352,NONE,Recursive call causes RecursionError; outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0353,NONE,"A loop header is removed and its body dedented; run succeeds, ordinary restructuring.",A,2026-12-01T11:40:20+00:00
+U0354,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0355,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0356,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0357,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0358,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0359,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0360,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0361,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0362,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0363,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0364,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0365,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0366,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0367,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0368,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0369,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0370,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0371,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0372,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0373,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0374,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0375,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0376,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0377,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0378,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0379,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0380,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0381,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0382,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0383,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0384,NONE,Writing a percentage print; SyntaxError from parentheses.,A,2026-12-01T11:40:20+00:00
+U0385,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0386,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0387,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0388,NONE,Halving a turtle distance removed; float intended.,A,2026-12-01T11:40:20+00:00
+U0389,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0390,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0391,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0392,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0393,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0394,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0395,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0396,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0397,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0398,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0399,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0400,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0401,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0402,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0403,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0404,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0405,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0406,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0407,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0408,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0409,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0410,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0411,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0412,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0413,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0414,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0415,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0416,NONE,Misspelled random call; NameError outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0417,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0418,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0419,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0420,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0421,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0422,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0423,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0424,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0425,NONE,"int(i/2) replaced by a square root bound while drafting; already int-wrapped, no error or trial.",A,2026-12-01T11:40:20+00:00
+U0426,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0427,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0428,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0429,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0430,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0431,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0432,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0433,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0434,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0435,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0436,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0437,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0438,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0439,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0440,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0441,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0442,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0443,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0444,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0445,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0446,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0447,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0448,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0449,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0450,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0451,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0452,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0453,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0454,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0455,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0456,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0457,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0458,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0459,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0460,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0461,NONE,for-loop syntax fix and tab touch-ups; runs succeed.,A,2026-12-01T11:40:20+00:00
+U0462,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0463,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0464,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0465,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0466,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0467,NONE,"int vs float for input conversion swapped across runs; SyntaxErrors elsewhere, and no division involved.",A,2026-12-01T11:40:20+00:00
+U0468,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0469,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0470,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0471,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0472,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0473,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0474,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0475,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0476,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0477,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0478,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0479,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0480,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0481,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0482,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0483,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0484,NONE,Print lines indented under a branch while drafting; no run.,A,2026-12-01T11:40:20+00:00
+U0485,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0486,NONE,"else/break added to a loop; runs succeed, loop control.",A,2026-12-01T11:40:20+00:00
+U0487,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0488,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0489,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0490,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0491,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0492,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0493,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0494,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0495,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0496,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0497,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0498,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0499,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0500,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0501,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0502,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0503,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0504,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0505,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0506,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0507,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0508,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0509,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0510,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0511,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0512,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0513,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0514,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0515,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0516,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0517,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0518,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0519,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0520,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0521,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0522,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0523,NONE,Quote and colon SyntaxErrors fixed across runs; outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0524,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0525,NONE,Uses /= as a not-equals operator while drafting; syntax confusion outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0526,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0527,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0528,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0529,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0530,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0531,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0532,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0533,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0534,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0535,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0536,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0537,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0538,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0539,NONE,Deleting redundant branches; no run.,A,2026-12-01T11:40:20+00:00
+U0540,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0541,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0542,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0543,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0544,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0545,indentation_scope,"The if testing the perfect-number sum is indented one level deeper, run (SyntaxError), then dedented and run again: block membership tried across runs.",A,2026-12-01T11:40:20+00:00
+U0546,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0547,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0548,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0549,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0550,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0551,NONE,Deleted variables cause a NameError; outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0552,NONE,str(int(...)) wrapping of coordinates; no division involved.,A,2026-12-01T11:40:20+00:00
+U0553,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0554,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0555,NONE,A block indented into a function in bulk; no run in window.,A,2026-12-01T11:40:20+00:00
+U0556,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0557,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0558,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0559,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0560,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0561,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0562,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0563,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0564,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0565,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0566,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0567,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0568,NONE,Branch lines nested with tabs while building an if/else; one successful run.,A,2026-12-01T11:40:20+00:00
+U0569,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0570,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0571,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0572,NONE,Nested loops restructured with tabs; run succeeds.,A,2026-12-01T11:40:20+00:00
+U0573,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0574,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0575,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0576,NONE,Pseudocode lines indented with tabs; no run.,A,2026-12-01T11:40:20+00:00
+U0577,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0578,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0579,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0580,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0581,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0582,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0583,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0584,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0585,NONE,Assignment used for comparison; SyntaxError outside the codebook.,A,2026-12-01T11:40:20+00:00
+U0586,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0587,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0588,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0589,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0590,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0591,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0592,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0593,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0594,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0595,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0596,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0597,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0598,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0599,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
+U0600,NONE,Routine edits with no codebook misconception structure or evidence in the window.,A,2026-12-01T11:40:20+00:00
