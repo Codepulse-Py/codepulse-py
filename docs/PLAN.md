@@ -59,6 +59,7 @@ v2 §6.6 is now §3.2.1, and v2 §7 is now §3.2.3–3.2.4.
 | The NONE class is built from flagged slips plus random unflagged windows. A random unflagged sample estimates the detectors' missed cases. | #10 |
 | κ is reported before and after resolution, with a shared subset of at least 20%. | #11 |
 | **Method change (Dec 2026):** both annotators are AI models (A: `claude-opus-5-5`, all items; B: Gemini Neon, 123 shared items). The labels are reported as model labels, and κ as agreement between two models. A blind human spot-check of 50 shared items is recommended, and supervisor approval should be recorded. See `docs/annotation.md`. | #10, #11, #41 |
+| **Gate change (Dec 2026, supervisor):** a class meets the gate with real + blind-confirmed synthetic cases ≥ 50, always reported separately with each class's synthetic share. The synthetic items are AI-written and checked by annotator B mixed with real decoys. Evaluation stays on real data. See `docs/synthetic_annotation.md`. | #8, #10 |
 | Detection phases: earliness is measured for the pre-run misconceptions (aliasing, identity, indentation, int/float division). For the post-run ones (mutable default, global/local, `self`), p95 time-to-flag must be ≤ 11 s. | #27 |
 | Statistical testing: a bootstrap CI over students for fusion − B3, and McNemar's test against each baseline. | #28 |
 | Run events confirmed in both cohorts (#2), so RUNNING and execution features are used in training. | #5, #7 |
