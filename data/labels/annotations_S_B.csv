@@ -1,0 +1,450 @@
+item_id,label,note,annotator,labelled_at
+X0001,aliasing,"Assigned original = scores, ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0002,mutable_default,"Called countLetters() with mutable default counts={}, ran twice with an extra call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0003,global_local,"Hit UnboundLocalError on count += 1 inside checkNumber(), added local count = 0 instead of global count, and briefly printed count to inspect why it stayed wrong.",B,2026-12-01T10:12:27+00:00
+X0004,global_local,"Hit UnboundLocalError on score = score + 1 inside playRound(), then repeatedly added and removed local score = 0 across runs instead of declaring global score.",B,2026-12-01T10:12:27+00:00
+X0005,NONE,Deleted count += 1 inside binarySearchRecursive() without running the program or encountering UnboundLocalError in this window.,B,2026-12-01T10:12:27+00:00
+X0006,global_local,"Hit UnboundLocalError on wins = wins + 1 inside playRound(), then repeatedly added and removed local wins = 0 across runs instead of declaring global wins.",B,2026-12-01T10:12:27+00:00
+X0007,aliasing,"Assigned oldHand = hand, ran after hand.sort(), alternated between sorted(hand) and hand.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0008,int_division,"Used number / 2 + 1 inside range(), hit TypeError on run, and wrapped the division with int() by trial (hitting SyntaxError once) until it ran cleanly.",B,2026-12-01T10:12:27+00:00
+X0009,NONE,Immediately replaced newFamily = famList with list(famList) within 1.5 seconds before running the code.,B,2026-12-01T10:12:27+00:00
+X0010,identity_literal,"Used found is 7, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0011,identity_literal,"Used total is 500, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0012,NONE,Rewrote the for loop header below return without running the program or showing behavioural evidence of indentation-scope confusion.,B,2026-12-01T10:12:27+00:00
+X0013,identity_literal,"Used total is 500, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0014,NONE,"Added global wins immediately before running the program, with no error or struggle.",B,2026-12-01T10:12:27+00:00
+X0015,NONE,"Merged two consecutive return lines into a single tuple return before running the code, with no indentation-scope misconception.",B,2026-12-01T10:12:27+00:00
+X0016,identity_literal,"Used found is 1000, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0017,aliasing,"Assigned backup = numList, ran after numList.sort(), alternated between sorted(numList) and numList.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0018,identity_literal,"Used choice is ""switch"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0019,NONE,Replaced continue with break in the inner loop and ran twice without editing indentation or showing indentation-scope confusion.,B,2026-12-01T10:12:27+00:00
+X0020,NONE,"Hit a string concatenation TypeError in print(), which is not one of the seven codebook misconceptions.",B,2026-12-01T10:12:27+00:00
+X0021,aliasing,"Assigned original = scores, ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0022,self_confusion,"Called Orbian.drawFace() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.drawFace().",B,2026-12-01T10:12:27+00:00
+X0023,NONE,Routine string format-specifier edits followed by a clean run with no misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0024,identity_literal,"Used count is 500, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0025,identity_literal,"Used again is ""yes"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0026,self_confusion,"Called Face.drawFace() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.drawFace().",B,2026-12-01T10:12:27+00:00
+X0027,indentation_scope,"Placed found += 1 after break, unindented and re-indented it across three runs, and finally moved it above break inside the if block.",B,2026-12-01T10:12:27+00:00
+X0028,NONE,Unindented return total out of the for loop within one second before running the program.,B,2026-12-01T10:12:27+00:00
+X0029,global_local,"Hit UnboundLocalError on iterations += 1 inside isPerfect(), added local iterations = 0 instead of global iterations, and briefly printed iterations to investigate.",B,2026-12-01T10:12:27+00:00
+X0030,aliasing,"Assigned oldHand = hand, ran after hand.sort(), alternated between sorted(hand) and hand.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0031,NONE,Routine attribute and turtle coordinate edits followed by a clean run with no misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0032,NONE,The student only edited drawRectangle() and never ran the code or edited the division inside range().,B,2026-12-01T10:12:27+00:00
+X0033,mutable_default,"Ran addScore() with default scores=[], added another call to inspect accumulated values, tried resetting scores = [] inside the body, and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0034,identity_literal,"Used count is 1000, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0035,NONE,Corrected counts={} to counts=None with counts = {} within seconds before ever running the program.,B,2026-12-01T10:12:27+00:00
+X0036,identity_literal,"Used answer is ""y"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0037,identity_literal,"Used total is 1000, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0038,NONE,"Fixed print parentheses after SyntaxErrors and then deleted the entire block of functions, with no indentation-scope misconception shown.",B,2026-12-01T10:12:27+00:00
+X0039,global_local,"Hit UnboundLocalError on balance = balance + 1 inside playRound(), then repeatedly added and removed local balance = 0 across runs instead of declaring global balance.",B,2026-12-01T10:12:27+00:00
+X0040,identity_literal,"Used answer is ""y"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0041,self_confusion,"Called Orbian.speak() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.speak().",B,2026-12-01T10:12:27+00:00
+X0042,identity_literal,"Used count is 7, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0043,NONE,"Added global count immediately before running the program, with no error or struggle.",B,2026-12-01T10:12:27+00:00
+X0044,NONE,Immediately changed / to // within two seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0045,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0046,NONE,"The student was drafting __drawMouth() with no runs, errors, or repeated adding and removing of self in this window.",B,2026-12-01T10:12:27+00:00
+X0047,identity_literal,"Used mode is ""quit"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0048,aliasing,"Ran after playerHand.append(""Cy""), added print(deck) to inspect the aliased list, tried reassigning deck, and finally changed to list(deck).",B,2026-12-01T10:12:27+00:00
+X0049,NONE,Routine initialization placement inside a while loop followed by a clean run with no misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0050,NONE,Typed selected_door assignment inside door_choice() and started the next function without running the code or encountering UnboundLocalError.,B,2026-12-01T10:12:27+00:00
+X0051,self_confusion,"Omitted self in def getWord(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0052,self_confusion,"Called Face.drawFace() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.drawFace().",B,2026-12-01T10:12:27+00:00
+X0053,NONE,Only edited the condition on line 63 without running the program or showing any struggle with global-vs-local scope.,B,2026-12-01T10:12:27+00:00
+X0054,NONE,Routine test edits to a single integer variable with no misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0055,aliasing,"Assigned oldHand = hand, ran after hand.sort(), alternated between sorted(hand) and hand.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0056,aliasing,"Ran after copyList.append(""Cy""), printed userList to inspect it, tried reassigning userList, and finally switched to list(userList).",B,2026-12-01T10:12:27+00:00
+X0057,NONE,Fixed total is 1000 to total == 1000 within 1.4 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0058,identity_literal,"Used mode is ""quit"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0059,aliasing,"Assigned original = scores, ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0060,identity_literal,"Used total is 1000, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0061,NONE,Immediately replaced newFamily = famList with list(famList) within 1.5 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0062,NONE,Routine completion of a stub method body with no runs or misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0063,aliasing,"Ran after playerHand.append(""Cy""), printed deck to inspect it, tried reassigning deck, and finally switched to list(deck).",B,2026-12-01T10:12:27+00:00
+X0064,identity_literal,"Used found is 7, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0065,NONE,Pasted the function definitions and added blank lines without running the code or encountering UnboundLocalError.,B,2026-12-01T10:12:27+00:00
+X0066,global_local,"Hit UnboundLocalError on wins = wins + 1 inside playRound(), then repeatedly added and removed local wins = 0 across runs instead of declaring global wins.",B,2026-12-01T10:12:27+00:00
+X0067,aliasing,"Assigned oldHand = hand, ran after hand.sort(), alternated between sorted(hand) and hand.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0068,mutable_default,"Ran addItem() with mutable default cart=[], added a third call to inspect accumulated values, tried resetting cart = [], and finally switched to cart=None.",B,2026-12-01T10:12:27+00:00
+X0069,global_local,"Hit UnboundLocalError on calls += 1 inside checkNumber(), added local calls = 0 instead of global calls, and briefly printed calls to investigate.",B,2026-12-01T10:12:27+00:00
+X0070,global_local,"Hit UnboundLocalError on loopCount += 1 inside isPerfect(), added local loopCount = 0 instead of global loopCount, and briefly printed loopCount to investigate.",B,2026-12-01T10:12:27+00:00
+X0071,int_division,Wrote i/2+1 as the upper bound of range() expecting an integer (as noted in the design comment) and hit TypeError immediately on run.,B,2026-12-01T10:12:27+00:00
+X0072,aliasing,"Assigned original = scores, ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0073,self_confusion,"Omitted self in def getSize(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0074,identity_literal,"Used found is 1000, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0075,identity_literal,"Used again is ""yes"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0076,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0077,mutable_default,"Ran addScore() with mutable default scores=[], added a third call to inspect accumulated values, tried resetting scores = [], and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0078,aliasing,"Ran after playerHand.append(""Cy""), printed deck to inspect it, tried reassigning deck, and finally switched to list(deck).",B,2026-12-01T10:12:27+00:00
+X0079,NONE,Routine replacement of placeholder stubs in getter methods with no runs or misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0080,mutable_default,"Ran addCard() with mutable default hand=[], added a third call to inspect accumulated values, tried resetting hand = [], and finally switched to hand=None.",B,2026-12-01T10:12:27+00:00
+X0081,aliasing,"Ran after newFamily.append(""Cy""), printed famList to inspect it, tried reassigning famList, and finally switched to list(famList).",B,2026-12-01T10:12:27+00:00
+X0082,aliasing,"Ran after newFamily.append(""Cy""), printed famList to inspect it, tried reassigning famList, and finally switched to list(famList).",B,2026-12-01T10:12:27+00:00
+X0083,mutable_default,"Ran addScore() with mutable default scores=[], added a third call to inspect accumulated values, tried resetting scores = [], and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0084,NONE,"Fixed print syntax and an AttributeError on random.range() while keeping a deliberate test break in the while loop, showing no indentation-scope misconception.",B,2026-12-01T10:12:27+00:00
+X0085,NONE,Corrected counts={} to counts=None with counts = {} within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0086,identity_literal,"Used found is 7, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0087,int_division,"Used i/2 inside range(), immediately hit TypeError on run once the SyntaxError was fixed, and then toggled unrelated indentation instead of fixing the division.",B,2026-12-01T10:12:27+00:00
+X0088,indentation_scope,"Ran with return total inside the for loop, adjusted its indentation across multiple runs (hitting IndentationError), and finally dedented it outside the loop.",B,2026-12-01T10:12:27+00:00
+X0089,aliasing,"Ran after newFamily.append(""Cy""), printed famList to inspect it, tried reassigning famList, and finally switched to list(famList).",B,2026-12-01T10:12:27+00:00
+X0090,aliasing,"Assigned oldHand = hand, ran after hand.sort(), alternated between sorted(hand) and hand.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0091,int_division,"Used candidate / 2 + 1 inside range(), hit TypeError on run, and wrapped the division with int() by trial until it ran cleanly.",B,2026-12-01T10:12:27+00:00
+X0092,indentation_scope,"Ran with return total inside the for loop, adjusted its indentation across multiple runs (hitting IndentationError), and finally dedented it outside the loop.",B,2026-12-01T10:12:27+00:00
+X0093,identity_literal,"Used count is 1000, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0094,indentation_scope,"Ran with return total inside the for loop, adjusted its indentation across multiple runs (hitting IndentationError), and finally dedented it outside the loop.",B,2026-12-01T10:12:27+00:00
+X0095,self_confusion,"Omitted self in def getName(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0096,self_confusion,"Removed and re-added self in __drawHead() across NameError and TypeError runs, and changed face.draw_face(face) to face.draw_face(self).",B,2026-12-01T10:12:27+00:00
+X0097,NONE,Immediately replaced playerHand = deck with list(deck) within two seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0098,NONE,Corrected counts={} to counts=None with counts = {} within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0099,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0100,mutable_default,"Ran addScore() with mutable default scores=[], added a third call to inspect accumulated values, tried resetting scores = [], and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0101,aliasing,"Ran after playerHand.append(""Cy""), printed deck to inspect it, tried reassigning deck, and finally switched to list(deck).",B,2026-12-01T10:12:27+00:00
+X0102,NONE,Immediately replaced copyList = userList with list(userList) within two seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0103,aliasing,"Assigned original = scores, ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0104,mutable_default,"Ran addCard() with mutable default hand=[], added a third call to inspect accumulated values, tried resetting hand = [], and finally switched to hand=None.",B,2026-12-01T10:12:27+00:00
+X0105,NONE,"Added global wins immediately before running the program, with no error or struggle.",B,2026-12-01T10:12:27+00:00
+X0106,self_confusion,"Omitted self in def getColor(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0107,NONE,Corrected counts={} to counts=None with counts = {} within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0108,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0109,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0110,mutable_default,"Ran addScore() with mutable default scores=[], added a third call to inspect accumulated values, tried resetting scores = [], and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0111,self_confusion,"Omitted self in def getColor(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0112,mutable_default,"Ran addCard() with mutable default hand=[], added a third call to inspect accumulated values, tried resetting hand = [], and finally switched to hand=None.",B,2026-12-01T10:12:27+00:00
+X0113,identity_literal,"Used found is 500, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0114,identity_literal,"Used mode is ""quit"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0115,NONE,Routine method parameter and formula edits with no runs or misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0116,identity_literal,"Used mode is ""quit"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0117,aliasing,"Assigned original = scores, ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0118,NONE,Corrected cart=[] to cart=None with an if cart is None check within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0119,identity_literal,"Used choice is ""switch"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0120,aliasing,"Ran after playerHand.append(""Cy""), printed deck to inspect it, tried reassigning deck, and finally switched to list(deck).",B,2026-12-01T10:12:27+00:00
+X0121,NONE,Detector false positive: break was only temporarily unguarded for 3 seconds while the student commented out both the if line and the break line.,B,2026-12-01T10:12:27+00:00
+X0122,global_local,"Hit UnboundLocalError on score = score + 1 inside playRound(), then repeatedly added and removed local score = 0 across runs instead of declaring global score.",B,2026-12-01T10:12:27+00:00
+X0123,global_local,"Hit UnboundLocalError on wins = wins + 1 inside playRound(), then repeatedly added and removed local wins = 0 across runs instead of declaring global wins.",B,2026-12-01T10:12:27+00:00
+X0124,NONE,Immediately replaced playerHand = deck with list(deck) within 1.5 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0125,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0126,aliasing,"Assigned backup = numList, ran after numList.sort(), alternated between sorted(numList) and numList.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0127,self_confusion,"Omitted self in def getSize(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0128,NONE,Immediately added .copy() to backup = numList within 1.1 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0129,NONE,Finished typing the loop header with an incomplete return inside and made no further edits or runs in this window.,B,2026-12-01T10:12:27+00:00
+X0130,identity_literal,"Used count is 500, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0131,identity_literal,"Used again is ""yes"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0132,mutable_default,"Ran addCard() with mutable default hand=[], added a third call to inspect accumulated values, tried resetting hand = [], and finally switched to hand=None.",B,2026-12-01T10:12:27+00:00
+X0133,aliasing,"Ran after copyList.append(""Cy""), printed userList to inspect it, tried reassigning userList, and finally switched to list(userList).",B,2026-12-01T10:12:27+00:00
+X0134,int_division,"Used num / 2 + 1 inside range(), hit TypeError on run, tried wrapping with int() (SyntaxError), and finally switched to //.",B,2026-12-01T10:12:27+00:00
+X0135,mutable_default,"Ran addScore() with mutable default scores=[], added a third call to inspect accumulated values, tried resetting scores = [], and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0136,aliasing,"Ran after playerHand.append(""Cy""), printed deck to inspect it, tried reassigning deck, and finally switched to list(deck).",B,2026-12-01T10:12:27+00:00
+X0137,indentation_scope,"Ran with return total inside the for loop, adjusted its indentation across multiple runs (hitting IndentationError), and finally dedented it outside the loop.",B,2026-12-01T10:12:27+00:00
+X0138,global_local,"Hit UnboundLocalError on total = total + 1 inside playRound(), then repeatedly added and removed local total = 0 across runs instead of declaring global total.",B,2026-12-01T10:12:27+00:00
+X0139,NONE,Immediately added .copy() to original = scores within 1.1 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0140,NONE,"Fixed choice is ""switch"" to == within one second before running the program.",B,2026-12-01T10:12:27+00:00
+X0141,NONE,"Fixed choice is ""switch"" to == within one second before running the program.",B,2026-12-01T10:12:27+00:00
+X0142,NONE,Fixed total is 7 to == within 1.3 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0143,aliasing,"Assigned backup = numList, ran after numList.sort(), alternated between sorted(numList) and numList.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0144,NONE,Fixed total is 1000 to == within one second before running the program.,B,2026-12-01T10:12:27+00:00
+X0145,aliasing,"Ran after copyList.append(""Cy""), printed userList to inspect it, tried reassigning userList, and finally switched to list(userList).",B,2026-12-01T10:12:27+00:00
+X0146,NONE,Routine comment movement and turtle distance edit with no misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0147,mutable_default,"Ran addScore() with mutable default scores=[], added a third call to inspect accumulated values, tried resetting scores = [], and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0148,self_confusion,"Omitted self in def getColor(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0149,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0150,NONE,"Fixed choice is ""switch"" to == within 1.1 seconds before running the program.",B,2026-12-01T10:12:27+00:00
+X0151,indentation_scope,"Ran with return total inside the for loop, adjusted its indentation across multiple runs (hitting IndentationError), and finally dedented it outside the loop.",B,2026-12-01T10:12:27+00:00
+X0152,NONE,Typed break above the if check and ran once without any further edits or reaction showing indentation-scope confusion.,B,2026-12-01T10:12:27+00:00
+X0153,NONE,"Moved the print statement from below return in findMaxValue() up into main() without running the code, showing routine refactoring.",B,2026-12-01T10:12:27+00:00
+X0154,aliasing,"Assigned original = scores, ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0155,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0156,identity_literal,"Used mode is ""quit"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0157,aliasing,"Assigned original = scores, ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0158,NONE,"Unindented the module-level loop after deleting def main() while montyHall() was commented out, with no global-vs-local scope struggle.",B,2026-12-01T10:12:27+00:00
+X0159,self_confusion,"Omitted self in def getColor(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0160,self_confusion,"Called Orbian.speak() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.speak().",B,2026-12-01T10:12:27+00:00
+X0161,NONE,"Inserted break at the top of the if block, ran and stopped the program, then deleted break; this reflects break placement rather than indentation scope.",B,2026-12-01T10:12:27+00:00
+X0162,int_division,"Passed gap2 = (gap/2) into range(gap2), hit TypeError on run, and wrapped gap2 with int(gap2) to fix it.",B,2026-12-01T10:12:27+00:00
+X0163,int_division,"Changed number // 2 to number / 2 inside range(), ran the program, and switched back to // on the next edit.",B,2026-12-01T10:12:27+00:00
+X0164,identity_literal,"Used found is 7, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0165,int_division,"Used len(hand) / 2 as a list index, hit TypeError on run, tried //, then switched back to / wrapped in int().",B,2026-12-01T10:12:27+00:00
+X0166,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0167,self_confusion,"Called Blobber.getVolume() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.getVolume().",B,2026-12-01T10:12:27+00:00
+X0168,global_local,"Hit UnboundLocalError on wins = wins + 1 inside playRound(), then repeatedly added and removed local wins = 0 across runs instead of declaring global wins.",B,2026-12-01T10:12:27+00:00
+X0169,NONE,Deleted count parameters and typed count += 1 without running the program or encountering UnboundLocalError in this window.,B,2026-12-01T10:12:27+00:00
+X0170,mutable_default,"Ran addItem() with mutable default cart=[], added a third call to inspect accumulated values, tried resetting cart = [], and finally switched to cart=None.",B,2026-12-01T10:12:27+00:00
+X0171,indentation_scope,"Ran with return total inside the for loop, adjusted its indentation across multiple runs (hitting IndentationError), and finally dedented it outside the loop.",B,2026-12-01T10:12:27+00:00
+X0172,NONE,Pasted three input lines into drawRectangle() and deleted them 3 seconds later without running the program.,B,2026-12-01T10:12:27+00:00
+X0173,NONE,Bulk-indented existing code into a new def game(): function without running the program or encountering UnboundLocalError.,B,2026-12-01T10:12:27+00:00
+X0174,NONE,"Fixed the indentation of lines 20-29 before running the program cleanly, with no indentation-scope misconception.",B,2026-12-01T10:12:27+00:00
+X0175,NONE,Typed count += 1 and return count inside binarySearch2() without running the code or encountering UnboundLocalError.,B,2026-12-01T10:12:27+00:00
+X0176,self_confusion,"Omitted self in def getWord(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0177,indentation_scope,"Adjusted the tab indentation of break across three runs (removing 3 tabs, adding 1 tab, then adding 2 tabs) while trying to place break in the intended block.",B,2026-12-01T10:12:27+00:00
+X0178,aliasing,"Ran after newFamily.append(""Cy""), printed famList to inspect it, tried reassigning famList, and finally switched to list(famList).",B,2026-12-01T10:12:27+00:00
+X0179,identity_literal,"Used answer is ""y"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0180,aliasing,"Assigned original = scores, ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0181,indentation_scope,"Ran with return total inside the for loop, adjusted its indentation across multiple runs (hitting IndentationError), and finally dedented it outside the loop.",B,2026-12-01T10:12:27+00:00
+X0182,NONE,Adjusted spacing across lines 17-23 without running the program or showing behavioural evidence of an indentation-scope misconception.,B,2026-12-01T10:12:27+00:00
+X0183,NONE,Immediately replaced newFamily = famList with list(famList) within 1.6 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0184,NONE,"Fixed mode is ""quit"" to == within one second before running the program.",B,2026-12-01T10:12:27+00:00
+X0185,NONE,Added self to def getWord() within 1.8 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0186,self_confusion,"Omitted self in def getSize(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0187,aliasing,"Ran after newFamily.append(""Cy""), printed famList to inspect it, tried reassigning famList, and finally switched to list(famList).",B,2026-12-01T10:12:27+00:00
+X0188,self_confusion,"Called Face.speak() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.speak().",B,2026-12-01T10:12:27+00:00
+X0189,global_local,"Hit UnboundLocalError on calls += 1 inside checkNumber(), added local calls = 0 instead of global calls, and briefly printed calls to investigate.",B,2026-12-01T10:12:27+00:00
+X0190,mutable_default,"Ran addItem() with mutable default cart=[], added a third call to inspect accumulated values, tried resetting cart = [], and finally switched to cart=None.",B,2026-12-01T10:12:27+00:00
+X0191,aliasing,"Assigned backup = numList, ran after numList.sort(), alternated between sorted(numList) and numList.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0192,int_division,"Used len(hand) / 2 as a list index, hit TypeError on run, tried //, then switched back to / wrapped in int().",B,2026-12-01T10:12:27+00:00
+X0193,aliasing,"Ran after newFamily.append(""Cy""), printed famList to inspect it, tried reassigning famList, and finally switched to list(famList).",B,2026-12-01T10:12:27+00:00
+X0194,indentation_scope,"Placed flukyCount += 1 after break, unindented and re-indented it across three runs, and finally moved it above break inside the if block.",B,2026-12-01T10:12:27+00:00
+X0195,global_local,"Hit UnboundLocalError on total = total + 1 inside playRound(), then repeatedly added and removed local total = 0 across runs instead of declaring global total.",B,2026-12-01T10:12:27+00:00
+X0196,aliasing,"Assigned backup = numList, ran after numList.sort(), alternated between sorted(numList) and numList.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0197,identity_literal,"Used again is ""yes"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0198,global_local,"Hit UnboundLocalError on iterations += 1 inside binarySearch(), added local iterations = 0 instead of global iterations, and briefly printed iterations to investigate.",B,2026-12-01T10:12:27+00:00
+X0199,aliasing,"Ran after copyList.append(""Cy""), printed userList to inspect it, tried reassigning userList, and finally switched to list(userList).",B,2026-12-01T10:12:27+00:00
+X0200,identity_literal,"Used mode is ""quit"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0201,NONE,Corrected counts={} to counts=None with counts = {} within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0202,NONE,Immediately replaced Orbian.getVolume() with pet.getVolume() within 2.2 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0203,mutable_default,"Ran addItem() with mutable default cart=[], added a third call to inspect accumulated values, tried resetting cart = [], and finally switched to cart=None.",B,2026-12-01T10:12:27+00:00
+X0204,NONE,"Added a temporary break inside the while loop, ran once, and deleted it without any indentation-scope confusion.",B,2026-12-01T10:12:27+00:00
+X0205,self_confusion,"Called Face.drawFace() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.drawFace().",B,2026-12-01T10:12:27+00:00
+X0206,int_division,"Used (num / 2 + 1) inside range(), hit an error on run after fixing surrounding syntax, and then wrapped it with int(num / 2 + 1).",B,2026-12-01T10:12:27+00:00
+X0207,self_confusion,"Omitted self in def getSize(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0208,global_local,"Hit UnboundLocalError on balance = balance + 1 inside playRound(), then repeatedly added and removed local balance = 0 across runs instead of declaring global balance.",B,2026-12-01T10:12:27+00:00
+X0209,aliasing,"Assigned original = scores, ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0210,self_confusion,"Called Face.drawFace() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.drawFace().",B,2026-12-01T10:12:27+00:00
+X0211,NONE,Immediately moved found += 1 above break within two seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0212,identity_literal,"Used again is ""yes"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0213,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0214,mutable_default,"Ran addScore() with mutable default scores=[], added a third call to inspect accumulated values, tried resetting scores = [], and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0215,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0216,NONE,Unindented lines 15-20 after deleting def PrimeCheck(Number): with no runs or behavioural evidence of an indentation-scope misconception.,B,2026-12-01T10:12:27+00:00
+X0217,NONE,"Consistently used myBlobber as the first parameter name in __init__() with no runs, errors, or toggling of self.",B,2026-12-01T10:12:27+00:00
+X0218,global_local,"Hit UnboundLocalError on iterations += 1 inside isPerfect(), added local iterations = 0 instead of global iterations, and briefly printed iterations to investigate.",B,2026-12-01T10:12:27+00:00
+X0219,NONE,Deleted an invalid if line and hit an unrelated TypeError with no evidence of any of the seven misconceptions.,B,2026-12-01T10:12:27+00:00
+X0220,self_confusion,"Called Orbian.speak() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.speak().",B,2026-12-01T10:12:27+00:00
+X0221,NONE,Immediately replaced newFamily = famList with list(famList) within 1.3 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0222,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0223,self_confusion,"Omitted self in def getSize(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0224,self_confusion,"Called Face.getVolume() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.getVolume().",B,2026-12-01T10:12:27+00:00
+X0225,indentation_scope,"Placed found += 1 after break, unindented and re-indented it across three runs, and finally moved it above break inside the if block.",B,2026-12-01T10:12:27+00:00
+X0226,aliasing,"Ran after newFamily.append(""Cy""), printed famList to inspect it, tried reassigning famList, and finally switched to list(famList).",B,2026-12-01T10:12:27+00:00
+X0227,self_confusion,"Omitted self in def getSize(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0228,NONE,Routine loop control edits and cleanup with no misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0229,global_local,"Hit UnboundLocalError on iterations += 1 inside isPerfect(), added local iterations = 0 instead of global iterations, and briefly printed iterations to investigate.",B,2026-12-01T10:12:27+00:00
+X0230,identity_literal,"Used total is 7, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0231,self_confusion,"Called Face.getVolume() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.getVolume().",B,2026-12-01T10:12:27+00:00
+X0232,NONE,"Added global total immediately before running the program, with no error or struggle.",B,2026-12-01T10:12:27+00:00
+X0233,self_confusion,"Called Orbian.getVolume() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.getVolume().",B,2026-12-01T10:12:27+00:00
+X0234,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0235,NONE,Routine list expression edits followed by a clean run with no misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0236,identity_literal,"Used mode is ""quit"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0237,global_local,"Hit UnboundLocalError on total = total + 1 inside playRound(), then repeatedly added and removed local total = 0 across runs instead of declaring global total.",B,2026-12-01T10:12:27+00:00
+X0238,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0239,NONE,Detector false positive: break was only unguarded for 5 seconds while the student commented out both the if line and the break line.,B,2026-12-01T10:12:27+00:00
+X0240,mutable_default,"Ran addCard() with mutable default hand=[], added a third call to inspect accumulated values, tried resetting hand = [], and finally switched to hand=None.",B,2026-12-01T10:12:27+00:00
+X0241,aliasing,"Ran after copyList.append(""Cy""), printed userList to inspect it, tried reassigning userList, and finally switched to list(userList).",B,2026-12-01T10:12:27+00:00
+X0242,global_local,"Hit UnboundLocalError on iterations += 1 inside binarySearch(), added local iterations = 0 instead of global iterations, and briefly printed iterations to investigate.",B,2026-12-01T10:12:27+00:00
+X0243,identity_literal,"Used count is 500, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0244,mutable_default,"Ran addItem() with mutable default cart=[], added a third call to inspect accumulated values, tried resetting cart = [], and finally switched to cart=None.",B,2026-12-01T10:12:27+00:00
+X0245,NONE,"Fixed a string concatenation TypeError with str(loops), which is not one of the seven codebook misconceptions.",B,2026-12-01T10:12:27+00:00
+X0246,NONE,Moved done = True below return in the same branch with no subsequent indentation edits or reaction showing an indentation-scope misconception.,B,2026-12-01T10:12:27+00:00
+X0247,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0248,indentation_scope,"Placed found += 1 after break, unindented and re-indented it across three runs, and finally moved it above break inside the if block.",B,2026-12-01T10:12:27+00:00
+X0249,global_local,Added count += 1 inside aggienacci() without declaring global count and immediately triggered an error on run.,B,2026-12-01T10:12:27+00:00
+X0250,mutable_default,"Ran addItem() with mutable default cart=[], added a third call to inspect accumulated values, tried resetting cart = [], and finally switched to cart=None.",B,2026-12-01T10:12:27+00:00
+X0251,NONE,Corrected counts={} to counts=None with counts = {} within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0252,self_confusion,"Omitted self in def getWord(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0253,NONE,Finished typing return list1[len(list1)] inside the while loop and commented out minValue() without running the code or reacting to the early return.,B,2026-12-01T10:12:27+00:00
+X0254,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0255,NONE,Added self to def getSize() within 1.7 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0256,NONE,Routine incomplete attribute-access editing with no runs or misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0257,aliasing,"Assigned oldHand = hand, ran after hand.sort(), alternated between sorted(hand) and hand.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0258,aliasing,"Ran after playerHand.append(""Cy""), printed deck to inspect it, tried reassigning deck, and finally switched to list(deck).",B,2026-12-01T10:12:27+00:00
+X0259,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0260,NONE,The student only edited drawMouth() and draw_face() without running the code or interacting with the flagged Face.draw_face() calls.,B,2026-12-01T10:12:27+00:00
+X0261,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0262,NONE,Typed and deleted count =+ 1 inside main() without running the program or encountering UnboundLocalError.,B,2026-12-01T10:12:27+00:00
+X0263,NONE,Immediately replaced Blobber.getVolume() with pet.getVolume() within 2.4 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0264,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0265,self_confusion,"Called Orbian.getVolume() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.getVolume().",B,2026-12-01T10:12:27+00:00
+X0266,NONE,Immediately added .copy() to backup = numList within 1.4 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0267,indentation_scope,"Placed count += 1 after break, unindented and re-indented it across three runs, and finally moved it above break inside the if block.",B,2026-12-01T10:12:27+00:00
+X0268,NONE,Only converted spaces to tabs after an IndentationError and never edited num/2 or hit a TypeError from float division.,B,2026-12-01T10:12:27+00:00
+X0269,identity_literal,"Used answer is ""y"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0270,NONE,"Fixed mode is ""quit"" to == within one second before running the program.",B,2026-12-01T10:12:27+00:00
+X0271,identity_literal,"Used total is 7, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0272,NONE,Detector false positive: lines 12-17 were only temporarily unindented out of isPefect() while the student tabbed them back into the function.,B,2026-12-01T10:12:27+00:00
+X0273,NONE,Immediately added .copy() to backup = numList within 1.5 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0274,aliasing,"Assigned original = scores, ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0275,NONE,"Fixed again is ""yes"" to == within 1.1 seconds before running the program.",B,2026-12-01T10:12:27+00:00
+X0276,global_local,"Hit UnboundLocalError on balance = balance + 1 inside playRound(), then repeatedly added and removed local balance = 0 across runs instead of declaring global balance.",B,2026-12-01T10:12:27+00:00
+X0277,NONE,Immediately changed num / 2 to num // 2 within 1.6 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0278,NONE,Made a single unindentation of line 120 after adding break with no program runs or behavioural evidence of indentation-scope confusion.,B,2026-12-01T10:12:27+00:00
+X0279,NONE,Routine typing of a distance formula with no runs or misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0280,NONE,Immediately added .copy() to oldHand = hand within 1.2 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0281,NONE,Corrected cart=[] to cart=None with an if cart is None check within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0282,NONE,Corrected scores=[] to scores=None with an if scores is None check within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0283,NONE,Immediately replaced Blobber.getVolume() with pet.getVolume() within 1.9 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0284,NONE,Immediately added .copy() to original = scores within one second before running the program.,B,2026-12-01T10:12:27+00:00
+X0285,int_division,Used N/2 + 1 inside range() and hit TypeError on two consecutive runs after defining N = 1.,B,2026-12-01T10:12:27+00:00
+X0286,global_local,"Hit UnboundLocalError on balance = balance + 1 inside playRound(), then repeatedly added and removed local balance = 0 across runs instead of declaring global balance.",B,2026-12-01T10:12:27+00:00
+X0287,mutable_default,"Ran addCard() with mutable default hand=[], added a third call to inspect accumulated values, tried resetting hand = [], and finally switched to hand=None.",B,2026-12-01T10:12:27+00:00
+X0288,self_confusion,"Called Orbian.speak() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.speak().",B,2026-12-01T10:12:27+00:00
+X0289,NONE,"Typed break inside the for loop and ran once without error, with no further edits or reaction showing indentation-scope confusion.",B,2026-12-01T10:12:27+00:00
+X0290,mutable_default,"Ran addScore() with mutable default scores=[], added a third call to inspect accumulated values, tried resetting scores = [], and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0291,NONE,Typed len(famList)/2 inside range() and continued editing above it without running the program or encountering TypeError.,B,2026-12-01T10:12:27+00:00
+X0292,NONE,Corrected cart=[] to cart=None with an if cart is None check within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0293,aliasing,"Assigned oldHand = hand, ran after hand.sort(), alternated between sorted(hand) and hand.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0294,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0295,NONE,Corrected counts={} to counts=None with counts = {} within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0296,NONE,Routine typing of print and input statements with no runs or misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0297,self_confusion,"Omitted self in def getSize(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0298,NONE,Routine comma restoration in format() calls followed by clean runs with no misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0299,self_confusion,"Called Blobber.getVolume() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.getVolume().",B,2026-12-01T10:12:27+00:00
+X0300,global_local,"Hit UnboundLocalError on count += 1 inside isPerfect(), added local count = 0 instead of global count, and briefly printed count to investigate.",B,2026-12-01T10:12:27+00:00
+X0301,NONE,Fixed total is 1000 to == within 1.4 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0302,NONE,Typed / 2 inside range() and made no further edits or program runs in this window.,B,2026-12-01T10:12:27+00:00
+X0303,global_local,"Hit UnboundLocalError on wins = wins + 1 inside playRound(), then repeatedly added and removed local wins = 0 across runs instead of declaring global wins.",B,2026-12-01T10:12:27+00:00
+X0304,indentation_scope,"Ran with return total inside the for loop, adjusted its indentation across multiple runs (hitting IndentationError), and finally dedented it outside the loop.",B,2026-12-01T10:12:27+00:00
+X0305,aliasing,"Assigned backup = numList, ran after numList.sort(), alternated between sorted(numList) and numList.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0306,self_confusion,"Omitted self in def getSize(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0307,NONE,Fixed found is 7 to == within 1.4 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0308,NONE,Corrected counts={} to counts=None with counts = {} within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0309,aliasing,"Ran after newFamily.append(""Cy""), printed famList to inspect it, tried reassigning famList, and finally switched to list(famList).",B,2026-12-01T10:12:27+00:00
+X0310,NONE,Immediately added .copy() to oldHand = hand within 1.4 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0311,aliasing,"Assigned backup = numList, ran after numList.sort(), alternated between sorted(numList) and numList.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0312,identity_literal,"Used total is 7, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0313,identity_literal,"Used total is 7, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0314,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0315,aliasing,"Ran after copyList.append(""Cy""), printed userList to inspect it, tried reassigning userList, and finally switched to list(userList).",B,2026-12-01T10:12:27+00:00
+X0316,aliasing,"Ran after newFamily.append(""Cy""), printed famList to inspect it, tried reassigning famList, and finally switched to list(famList).",B,2026-12-01T10:12:27+00:00
+X0317,int_division,"Used len(numList) / 2 as a list index, hit TypeError on run, tried //, then switched back to / wrapped in int().",B,2026-12-01T10:12:27+00:00
+X0318,mutable_default,"Ran addItem() with mutable default cart=[], added a third call to inspect accumulated values, tried resetting cart = [], and finally switched to cart=None.",B,2026-12-01T10:12:27+00:00
+X0319,global_local,"Hit UnboundLocalError on calls += 1 inside isPerfect(), added local calls = 0 instead of global calls, and briefly printed calls to investigate.",B,2026-12-01T10:12:27+00:00
+X0320,aliasing,"Ran after playerHand.append(""Cy""), printed deck to inspect it, tried reassigning deck, and finally switched to list(deck).",B,2026-12-01T10:12:27+00:00
+X0321,self_confusion,"Called Face.speak() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.speak().",B,2026-12-01T10:12:27+00:00
+X0322,identity_literal,"Used found is 7, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0323,mutable_default,"Ran addScore() with mutable default scores=[], added a third call to inspect accumulated values, tried resetting scores = [], and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0324,NONE,Fixed total is 1000 to == within 1.2 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0325,identity_literal,"Used total is 1000, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0326,NONE,"Added global calls immediately before running the program, with no error or struggle.",B,2026-12-01T10:12:27+00:00
+X0327,identity_literal,"Used mode is ""quit"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0328,NONE,Immediately added .copy() to oldHand = hand within one second before running the program.,B,2026-12-01T10:12:27+00:00
+X0329,NONE,"Added global wins immediately before running the program, with no error or struggle.",B,2026-12-01T10:12:27+00:00
+X0330,NONE,Typed count += 1 inside binarySearch2() and deleted it 23 seconds later without ever running the program.,B,2026-12-01T10:12:27+00:00
+X0331,NONE,Routine drafting of a for loop over string indices with no runs or misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0332,indentation_scope,"Unindented the for loop and return sum to column 0 outside sumMultiple() after an IndentationError, then adjusted inner tabs and ran three times expecting them to belong to the function.",B,2026-12-01T10:12:27+00:00
+X0333,identity_literal,"Used count is 1000, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0334,int_division,"Used candidate / 2 + 1 inside range(), hit TypeError on run, tried wrapping with int() (SyntaxError), and finally switched to //.",B,2026-12-01T10:12:27+00:00
+X0335,NONE,Added self to def getSize() within 1.4 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0336,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0337,NONE,Immediately moved count += 1 above break within 1.8 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0338,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0339,NONE,Routine method call edits in menu branches with no runs or misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0340,identity_literal,"Used count is 1000, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0341,NONE,"Fixed mode is ""quit"" to == within 1.2 seconds before running the program.",B,2026-12-01T10:12:27+00:00
+X0342,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0343,self_confusion,"Omitted self in def getSize(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0344,global_local,"Hit UnboundLocalError on count += 1 inside binarySearch(), added local count = 0 instead of global count, and briefly printed count to investigate.",B,2026-12-01T10:12:27+00:00
+X0345,aliasing,"Ran after playerHand.append(""Cy""), printed deck to inspect it, tried reassigning deck, and finally switched to list(deck).",B,2026-12-01T10:12:27+00:00
+X0346,self_confusion,"Omitted self in def getWord(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0347,NONE,Unindented return total out of the for loop within 1.6 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0348,global_local,"Hit UnboundLocalError on calls += 1 inside isPerfect(), added local calls = 0 instead of global calls, and briefly printed calls to investigate.",B,2026-12-01T10:12:27+00:00
+X0349,NONE,Added self to def getSize() within 1.5 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0350,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0351,aliasing,"Ran after copyList.append(""Cy""), printed userList to inspect it, tried reassigning userList, and finally switched to list(userList).",B,2026-12-01T10:12:27+00:00
+X0352,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0353,indentation_scope,"Placed found += 1 after break, unindented and re-indented it across three runs, and finally moved it above break inside the if block.",B,2026-12-01T10:12:27+00:00
+X0354,NONE,Typed a / 2 + inside range() and ran once without a TypeError or any division operator changes in this window.,B,2026-12-01T10:12:27+00:00
+X0355,NONE,"Typed start=""n"" inside monty() and stopped two runs with no edits or reaction showing global-vs-local scope confusion.",B,2026-12-01T10:12:27+00:00
+X0356,NONE,"Added global count immediately before running the program, with no error or struggle.",B,2026-12-01T10:12:27+00:00
+X0357,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0358,mutable_default,"Ran addScore() with mutable default scores=[], added a third call to inspect accumulated values, tried resetting scores = [], and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0359,mutable_default,"Ran addScore() with mutable default scores=[], added a third call to inspect accumulated values, tried resetting scores = [], and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0360,global_local,"Hit UnboundLocalError on total = total + 1 inside playRound(), then repeatedly added and removed local total = 0 across runs instead of declaring global total.",B,2026-12-01T10:12:27+00:00
+X0361,NONE,Routine string message editing with no runs or misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0362,mutable_default,"Ran addItem() with mutable default cart=[], added a third call to inspect accumulated values, tried resetting cart = [], and finally switched to cart=None.",B,2026-12-01T10:12:27+00:00
+X0363,NONE,Immediately replaced copyList = userList with list(userList) within 1.8 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0364,NONE,Routine typing of a file header comment with no misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0365,indentation_scope,"Placed count += 1 after break, unindented and re-indented it across three runs, and finally moved it above break inside the if block.",B,2026-12-01T10:12:27+00:00
+X0366,indentation_scope,"Unindented the for loop and return sum out of sumMultiple() to column 0 after an IndentationError, then ran four times while keeping them outside the function.",B,2026-12-01T10:12:27+00:00
+X0367,global_local,"Hit UnboundLocalError on count += 1 inside binarySearch(), added local count = 0 instead of global count, and briefly printed count to investigate.",B,2026-12-01T10:12:27+00:00
+X0368,aliasing,"Assigned oldHand = hand, ran after hand.sort(), alternated between sorted(hand) and hand.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0369,NONE,Routine comment editing with no runs or misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0370,NONE,Routine editing of a round() expression in a string message with no runs or misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0371,identity_literal,"Used total is 500, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0372,NONE,Added print(count) and ran twice without error or any UnboundLocalError reaction in this window.,B,2026-12-01T10:12:27+00:00
+X0373,identity_literal,"Used choice is ""switch"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0374,self_confusion,"Called Face.drawFace() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.drawFace().",B,2026-12-01T10:12:27+00:00
+X0375,aliasing,"Assigned backup = numList, ran after numList.sort(), alternated between sorted(numList) and numList.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0376,identity_literal,"Used again is ""yes"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0377,self_confusion,"Omitted self in def getName(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0378,NONE,Immediately replaced Blobber.speak() with pet.speak() within 2.1 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0379,aliasing,"Ran after copyList.append(""Cy""), printed userList to inspect it, tried reassigning userList, and finally switched to list(userList).",B,2026-12-01T10:12:27+00:00
+X0380,NONE,Typed num/2+1 inside range() and continued writing the rest of the file without running the program or encountering TypeError.,B,2026-12-01T10:12:27+00:00
+X0381,int_division,"Used len(scores) / 2 as a list index, hit TypeError on run, tried //, then switched back to / wrapped in int().",B,2026-12-01T10:12:27+00:00
+X0382,identity_literal,"Used choice is ""switch"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0383,int_division,"Typed i / 2 inside range(), hit an error on run, and switched the operator to // to run cleanly.",B,2026-12-01T10:12:27+00:00
+X0384,identity_literal,"Used answer is ""y"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0385,mutable_default,"Ran addScore() with mutable default scores=[], added a third call to inspect accumulated values, tried resetting scores = [], and finally switched to scores=None.",B,2026-12-01T10:12:27+00:00
+X0386,identity_literal,"Used mode is ""quit"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0387,global_local,"Hit UnboundLocalError on wins = wins + 1 inside playRound(), then repeatedly added and removed local wins = 0 across runs instead of declaring global wins.",B,2026-12-01T10:12:27+00:00
+X0388,aliasing,"Ran after newFamily.append(""Cy""), printed famList to inspect it, tried reassigning famList, and finally switched to list(famList).",B,2026-12-01T10:12:27+00:00
+X0389,global_local,"Hit UnboundLocalError on loopCount += 1 inside isPerfect(), added local loopCount = 0 instead of global loopCount, and briefly printed loopCount to investigate.",B,2026-12-01T10:12:27+00:00
+X0390,mutable_default,"Ran addItem() with mutable default cart=[], added a third call to inspect accumulated values, tried resetting cart = [], and finally switched to cart=None.",B,2026-12-01T10:12:27+00:00
+X0391,aliasing,"Assigned backup = numList, ran after numList.sort(), alternated between sorted(numList) and numList.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0392,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0393,identity_literal,"Used choice is ""switch"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0394,aliasing,"Assigned oldHand = hand, ran after hand.sort(), alternated between sorted(hand) and hand.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0395,self_confusion,"Omitted self in def getName(), hit TypeError, tried passing self at the call site (TypeError), then removed it and added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0396,global_local,"Hit UnboundLocalError on calls += 1 inside checkNumber(), added local calls = 0 instead of global calls, and briefly printed calls to investigate.",B,2026-12-01T10:12:27+00:00
+X0397,NONE,Added print(i) below break and changed > to >= without any indentation edits or reaction showing an indentation-scope misconception.,B,2026-12-01T10:12:27+00:00
+X0398,mutable_default,"Ran addItem() with mutable default cart=[], added a third call to inspect accumulated values, tried resetting cart = [], and finally switched to cart=None.",B,2026-12-01T10:12:27+00:00
+X0399,NONE,"The return statement was at column 0 while the student was still adding the def header above it, with no runs or indentation-scope confusion.",B,2026-12-01T10:12:27+00:00
+X0400,mutable_default,"Ran countLetters() with mutable default counts={}, added a third call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0401,NONE,Routine format-width adjustment and comment addition with no misconception indicators.,B,2026-12-01T10:12:27+00:00
+X0402,self_confusion,"Called Orbian.getVolume() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.getVolume().",B,2026-12-01T10:12:27+00:00
+X0403,NONE,Corrected scores=[] to scores=None with an if scores is None check within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0404,identity_literal,"Used count is 7, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0405,mutable_default,"Ran addCard() with mutable default hand=[], added a third call to inspect accumulated values, tried resetting hand = [], and finally switched to hand=None.",B,2026-12-01T10:12:27+00:00
+X0406,NONE,Corrected scores=[] to scores=None with an if scores is None check within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0407,NONE,Immediately replaced Orbian.getVolume() with pet.getVolume() within 2.2 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0408,NONE,Added self to def getSize() within 1.4 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0409,indentation_scope,"Placed count += 1 after break, unindented and re-indented it across three runs, and finally moved it above break inside the if block.",B,2026-12-01T10:12:27+00:00
+X0410,int_division,"Typed (i/2) inside range(), hit TypeError on run, and wrapped it with int(i/2).",B,2026-12-01T10:12:27+00:00
+X0411,identity_literal,"Used found is 1000, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0412,NONE,"Typed count += 1, briefly added and removed a count parameter, and deleted count += 1 without running the program.",B,2026-12-01T10:12:27+00:00
+X0413,identity_literal,"Used found is 1000, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0414,NONE,Typed 360 / count inside range() and indented lines 55-57 without running the program or encountering an error.,B,2026-12-01T10:12:27+00:00
+X0415,identity_literal,"Used choice is ""switch"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0416,NONE,Deleted global count mid-edit with no program runs or scope-error reaction.,B,2026-12-01T10:12:27+00:00
+X0417,indentation_scope,"Placed found += 1 after break, unindented and re-indented it across three runs, and finally moved it above break.",B,2026-12-01T10:12:27+00:00
+X0418,aliasing,"Ran after newFamily.append(""Cy""), printed famList to inspect it, tried reassigning famList, and finally switched to list(famList).",B,2026-12-01T10:12:27+00:00
+X0419,mutable_default,"Ran addCard() with mutable default hand=[], added a third call to inspect accumulated values, tried resetting hand = [], and finally switched to hand=None.",B,2026-12-01T10:12:27+00:00
+X0420,mutable_default,"Ran countLetters() with mutable default counts={}, added a ""kiwi"" call to inspect accumulated values, then switched to counts=None with counts = {}.",B,2026-12-01T10:12:27+00:00
+X0421,identity_literal,"Used total is 500, stopped the run, tried is not across another run, and finally switched to ==.",B,2026-12-01T10:12:27+00:00
+X0422,global_local,"Hit UnboundLocalError on balance = balance + 1, then repeatedly added and removed local balance = 0 across runs instead of declaring global balance.",B,2026-12-01T10:12:27+00:00
+X0423,aliasing,"Ran after hand.sort(), alternated between sorted(hand) and hand.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0424,aliasing,"Ran after playerHand.append(""Cy""), printed deck to inspect it, tried reassigning deck, and finally switched to list(deck).",B,2026-12-01T10:12:27+00:00
+X0425,indentation_scope,"Bulk-indented lines 41-47 after continue under else:, hit errors on two runs, unindented lines 41-47, and re-indented lines 30-38 back into the loop.",B,2026-12-01T10:12:27+00:00
+X0426,aliasing,"Ran after newFamily.append(""Cy""), printed famList to inspect it, tried reassigning famList, and finally switched to list(famList).",B,2026-12-01T10:12:27+00:00
+X0427,global_local,"Hit UnboundLocalError on loopCount += 1, added local loopCount = 0 instead of global loopCount, and briefly printed loopCount to investigate.",B,2026-12-01T10:12:27+00:00
+X0428,self_confusion,"Omitted self in def getColor(), hit TypeError, tried passing self at the call site (TypeError), then added self to the method definition.",B,2026-12-01T10:12:27+00:00
+X0429,NONE,"Fixed choice is ""switch"" to == within 0.8 seconds before running the program.",B,2026-12-01T10:12:27+00:00
+X0430,identity_literal,"Used again is ""yes"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0431,aliasing,"Ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0432,NONE,Added message = 0 at line 39 and ran cleanly without calling main() or encountering any scope error.,B,2026-12-01T10:12:27+00:00
+X0433,identity_literal,"Used again is ""yes"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0434,aliasing,"Ran after playerHand.append(""Cy""), printed deck to inspect it, tried reassigning deck, and finally switched to list(deck).",B,2026-12-01T10:12:27+00:00
+X0435,identity_literal,"Used again is ""yes"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0436,NONE,Fixed count is 7 to == within 1.2 seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0437,identity_literal,"Used again is ""yes"" and alternated between is and == across four program runs by trial.",B,2026-12-01T10:12:27+00:00
+X0438,NONE,"Changed if player > 3 to while, deleted else:, and ran cleanly with a deliberate single-pass break at the end of while True:.",B,2026-12-01T10:12:27+00:00
+X0439,self_confusion,"Called Orbian.getVolume() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.getVolume().",B,2026-12-01T10:12:27+00:00
+X0440,indentation_scope,"Ran with return total inside the for loop, adjusted indentation across runs (IndentationError), and finally dedented it outside the for loop.",B,2026-12-01T10:12:27+00:00
+X0441,NONE,Added global loopCount immediately before running the program.,B,2026-12-01T10:12:27+00:00
+X0442,aliasing,"Ran after scores.sort(), alternated between sorted(scores) and scores.sort() across runs, and finally added .copy().",B,2026-12-01T10:12:27+00:00
+X0443,self_confusion,"Called Face.speak() on the class, hit TypeError, tried passing self (NameError) and pet (TypeError) as arguments, and finally called pet.speak().",B,2026-12-01T10:12:27+00:00
+X0444,mutable_default,"Ran addItem() with mutable default cart=[], added a third call to inspect accumulated values, tried resetting cart = [], and finally switched to cart=None.",B,2026-12-01T10:12:27+00:00
+X0445,NONE,"Routine typing of a print(""Welcome to the ..."") statement with no misconception indicators.",B,2026-12-01T10:12:27+00:00
+X0446,int_division,"Used num / 2 inside range(), hit TypeError on run, removed parentheses, and hit TypeError a second time.",B,2026-12-01T10:12:27+00:00
+X0447,NONE,Corrected scores=[] to scores=None with an if scores is None check within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0448,NONE,Corrected scores=[] to scores=None with an if scores is None check within seconds before running the program.,B,2026-12-01T10:12:27+00:00
+X0449,NONE,Typed count += 1 and started adding a count parameter to binarySearchRecursiveFunTime() with no program runs.,B,2026-12-01T10:12:27+00:00

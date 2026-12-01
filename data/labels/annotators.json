@@ -6,5 +6,21 @@
     "instructions_sha256": "a1130014770c75f02e6483a07c4099d013de65a69cbfcb7ba20568253a018b76",
     "items": "all",
     "labelled": 598
+  },
+  "B": {
+    "kind": "AI model (not a person)",
+    "model": "Gemini Neon",
+    "instructions": "annotation/ai_prompt.md",
+    "instructions_sha256": "a1130014770c75f02e6483a07c4099d013de65a69cbfcb7ba20568253a018b76",
+    "items": "shared subset",
+    "labelled": 123
+  },
+  "S_B": {
+    "kind": "AI model (not a person)",
+    "model": "Gemini Neon",
+    "instructions": "annotation/ai_prompt_synthetic.md",
+    "instructions_sha256": "74442c9a06aa81ccb16ee4b653210d3ac3821bdc61d28a8e859ea0ed7d30a937",
+    "items": "synthetic task (synthetic items + real decoys, blind)",
+    "labelled": 449
   }
 }

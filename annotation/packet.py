@@ -25,8 +25,8 @@ PROMPT = Path(__file__).with_name("ai_prompt.md")
 CONTEXT = 12
 
 
-def prompt_sha256() -> str:
-    return hashlib.sha256(PROMPT.read_bytes()).hexdigest()
+def prompt_sha256(prompt: Path = PROMPT) -> str:
+    return hashlib.sha256(prompt.read_bytes()).hexdigest()
 
 
 def _windowed(code: str, focus: set[int], marked: set[int]) -> str:
@@ -49,7 +49,7 @@ def _windowed(code: str, focus: set[int], marked: set[int]) -> str:
     return "\n".join(out)
 
 
-def render(item: dict) -> str:
+def render(item: dict, show_cohort: bool = True) -> str:
     flagged = {ln for f in item["flagged"] for ln in range(f["line"], f["end_line"] + 1)}
     edited = {s["line"] for s in item["trace"] if s["line"] and s["file"] == item["file"]}
     head = (
@@ -74,22 +74,31 @@ def render(item: dict) -> str:
         for s in item["trace"]
     ) or "(no edits or runs)"  # fmt: skip
     return (
-        f"## Item {item['item_id']}\n\n{head}\nFile: {item['file']} ({item['cohort']} cohort)\n\n"
+        f"## Item {item['item_id']}\n\n{head}\nFile: {item['file']}"
+        + (f" ({item['cohort']} cohort)" if show_cohort else "")
+        + "\n\n"
         f"### Code at this moment (>> = flagged line)\n```\n{marked}\n```\n\n"
         f"### What changed in the next 30 s\n```diff\n{diff}\n```\n\n"
         f"### Edits and runs (0 s = this moment)\n```\n{trace}\n```\n"
     )
 
 
-def write_packets(items: list[dict], out_dir: Path, annotator: str, batch_size: int) -> list[Path]:
+def write_packets(
+    items: list[dict],
+    out_dir: Path,
+    annotator: str,
+    batch_size: int,
+    show_cohort: bool = True,
+    prompt: Path = PROMPT,
+) -> list[Path]:
     """Batches of rendered items, each headed by the shared instructions."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    instructions = PROMPT.read_text()
+    instructions = prompt.read_text()
     paths = []
     for b, start in enumerate(range(0, len(items), batch_size), start=1):
         chunk = items[start : start + batch_size]
         ids = ", ".join(i["item_id"] for i in chunk)
-        body = "\n---\n\n".join(render(i) for i in chunk)
+        body = "\n---\n\n".join(render(i, show_cohort) for i in chunk)
         path = out_dir / f"batch_{b:02d}.md"
         header = f"# Items (batch {b}, annotator {annotator})\n\nItem ids: {ids}"
         path.write_text(f"{instructions}\n\n{header}\n\n{body}")

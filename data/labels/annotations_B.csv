@@ -1,0 +1,124 @@
+item_id,label,note,annotator,labelled_at
+I0002,NONE,"Detector false positive: the student omitted quotes around the string ""This is 3"" and added them after a NameError.",B,2026-12-01T08:42:37+00:00
+I0005,NONE,The mutable default parameter is just being defined and is never mutated or called with accumulated-state behaviour in this window.,B,2026-12-01T08:42:37+00:00
+I0009,NONE,Routine editing of a function signature with integer default arguments and no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0011,NONE,Random keyboard mashing and partial deletion on a loop line with no misconception shown.,B,2026-12-01T08:42:37+00:00
+I0032,global_local,"After hitting UnboundLocalError on right += 1, the student re-initialized local right = 0 inside change() and keep() instead of declaring global right, leaving the module-level right unchanged.",B,2026-12-01T08:42:37+00:00
+I0041,NONE,Routine editing of a loop bound and a print statement with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0044,NONE,The student is still drafting and rearranging the loop with no program runs or behavioural evidence of an indentation-scope misconception.,B,2026-12-01T08:42:37+00:00
+I0045,int_division,"Typed (count + 1) / 2 in range(), hit TypeError, retried without spaces as /2 for a second TypeError, and then removed the division.",B,2026-12-01T08:42:37+00:00
+I0048,NONE,The student dedented break out of the if block once and ran the program with no further edits or reaction showing an indentation-scope misconception.,B,2026-12-01T08:42:37+00:00
+I0049,NONE,The student typed i/2 inside range() and continued editing without running the program or showing any trial-and-error with division operators.,B,2026-12-01T08:42:37+00:00
+I0053,NONE,"The student edited __add__ and hit a TypeError on run, with no further edits or evidence of any of the seven misconceptions.",B,2026-12-01T08:42:37+00:00
+I0058,NONE,Detector false positive: the student mistyped 'is' for 'if' while writing a conditional expression and fixed it to 'if' right after.,B,2026-12-01T08:42:37+00:00
+I0059,NONE,"The student wrote return statements at module level outside a function and edited their values, with no evidence of an indentation-scope misconception.",B,2026-12-01T08:42:37+00:00
+I0060,NONE,"The bare division only appeared briefly while replacing round() with .ceil/.floor after importing math.ceil and math.floor, showing the student already expected a float.",B,2026-12-01T08:42:37+00:00
+I0067,NONE,Routine editing of a class definition and method with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0069,NONE,Routine editing of turtle drawing calls with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0072,NONE,The unreachable code appeared transiently while refactoring a deleted while loop and the student deleted the earlier return without running the code.,B,2026-12-01T08:42:37+00:00
+I0074,self_confusion,"Called Face.changeMouth() on the class instead of the face instance, then added and deleted self inside the call before starting another Face. call.",B,2026-12-01T08:42:37+00:00
+I0075,global_local,"Added count2 += 1 inside divSum() to track iterations for a module-level print(count2) without declaring global count2, immediately raising UnboundLocalError on run.",B,2026-12-01T08:42:37+00:00
+I0078,NONE,"Routine pasting, renaming, and trimming of an input-checking function with no misconception indicators.",B,2026-12-01T08:42:37+00:00
+I0084,NONE,Detector false positive: the pattern appeared briefly while the student was deleting the count parameter and count += 1 from binarySearch2.,B,2026-12-01T08:42:37+00:00
+I0089,NONE,"The student deliberately dedented break out of the if block and then replaced it with continue at the same level, pointing to break/continue confusion rather than indentation scope.",B,2026-12-01T08:42:37+00:00
+I0096,NONE,Routine syntax cleanup of string concatenation operators and parentheses with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0102,indentation_scope,"The student re-indented break to 3 tabs (outside the if block), ran the program, then indented it to 4 tabs and ran again while trying to place break in the intended block.",B,2026-12-01T08:42:37+00:00
+I0110,global_local,"Moved countFactor = 0 out of factorSum() to module level while keeping countFactor += 1 inside the function without global, immediately triggering an error on run.",B,2026-12-01T08:42:37+00:00
+I0111,NONE,"The student just finished typing return ""Card not in deck."" inside the while loop and never ran the code or reacted to the early return in this window.",B,2026-12-01T08:42:37+00:00
+I0117,indentation_scope,"Indented the summary print statements into the while loop, ran the program, then unindented both pairs of print statements out of their while loops and ran again.",B,2026-12-01T08:42:37+00:00
+I0128,NONE,"After a SyntaxError, the student only fixed printi to print(i) and never edited or reacted to the return statement inside the loop.",B,2026-12-01T08:42:37+00:00
+I0130,NONE,Routine deletion of unused lines and test runs with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0131,NONE,Routine deletion of a single method call with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0134,NONE,"The student struggled with private attribute name mangling (__) and AttributeError, which is not one of the seven codebook misconceptions.",B,2026-12-01T08:42:37+00:00
+I0139,NONE,The student omitted self while drafting the method header and added it once within seconds without any error or repeated toggling.,B,2026-12-01T08:42:37+00:00
+I0146,NONE,Routine editing of turtle rotation calls with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0149,NONE,"The student typed count += 1 and moved the function definitions above main(), but never ran the program or showed a reaction to UnboundLocalError in this window.",B,2026-12-01T08:42:37+00:00
+I0152,NONE,Detector false positive during editing: the student deliberately renamed the first parameter from self to blobber and updated every reference in the method consistently without errors.,B,2026-12-01T08:42:37+00:00
+I0154,NONE,"The entire file was pasted in one action and ran without error, with no edits showing an indentation-scope misconception.",B,2026-12-01T08:42:37+00:00
+I0157,NONE,Routine pasting and spacing edit with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0166,NONE,"Detector false positive: line 12 was only temporarily unindented while the student converted spaces to tabs to fix IndentationError/SyntaxError, not a global-vs-local scope issue.",B,2026-12-01T08:42:37+00:00
+I0170,NONE,Routine variable renaming and output formatting edits with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0174,NONE,Routine writing of a loop exit condition and timer statement with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0175,NONE,The student typed count += 1 and briefly toggled its casing to COUNT and back without running the program or encountering UnboundLocalError.,B,2026-12-01T08:42:37+00:00
+I0188,NONE,The student assigned width = startX inside drawAllRectangles() and continued editing without running the code or encountering UnboundLocalError.,B,2026-12-01T08:42:37+00:00
+I0192,NONE,The student typed loopCounter = loopCounter + 1 inside isPrime() and added a print statement without running the program or encountering UnboundLocalError.,B,2026-12-01T08:42:37+00:00
+I0196,NONE,Routine editing of a function parameter list with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0198,NONE,Routine loop-counter additions and interrupted test runs with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0203,NONE,A float percentage is clearly intended (matching 36.33) and the student never ran the code or showed trial-and-error with integer division.,B,2026-12-01T08:42:37+00:00
+I0204,self_confusion,"Removed self from draw_face() and replaced self calls with Face., hit TypeError on run, and then stripped self from drawHead() and drawEyes() as well.",B,2026-12-01T08:42:37+00:00
+I0207,int_division,"Hit TypeError with round(num / 2, 0) in range(), tried cap / 2 for a second TypeError, and finally switched to integer division num // 2.",B,2026-12-01T08:42:37+00:00
+I0215,NONE,"The student deleted the premature return on line 15 and indented line 20 once while drafting, without running the code or reacting to loop behaviour.",B,2026-12-01T08:42:37+00:00
+I0216,NONE,"Detector false positive: 1/2 is used as a 0.5 square-root exponent where a float is intended, and the student wrapped the square-root expression with int() once.",B,2026-12-01T08:42:37+00:00
+I0223,NONE,Routine commenting out of turtle drawing lines followed by a clean run with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0225,NONE,Routine drafting of an if/else branch comparing string lengths with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0232,NONE,"The student intentionally replaced sys.exit() with break in two single-pass while blocks used like if statements, with no indentation-scope misconception.",B,2026-12-01T08:42:37+00:00
+I0238,NONE,Routine comment edit followed by an AttributeError run with no evidence of any of the seven misconceptions.,B,2026-12-01T08:42:37+00:00
+I0246,int_division,"Typed (endNum / 2) inside range(), hit TypeError on run, and then removed the division.",B,2026-12-01T08:42:37+00:00
+I0247,NONE,Routine arithmetic edits to circle coordinates followed by a clean run with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0249,NONE,Routine adjustment of a range() step argument followed by a clean run with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0250,NONE,"The student deliberately unindented the turtle calls out of draw() and removed y. prefixes after errors, without showing an indentation-scope misconception.",B,2026-12-01T08:42:37+00:00
+I0266,global_local,Replaced count += 1 with a call to a shadowing count() helper and added a local count = 0 inside binarySearchRecursive() instead of declaring global count.,B,2026-12-01T08:42:37+00:00
+I0278,global_local,"Deleted local numInteration = 0 from perfectNumber() while keeping numInteration += 1 to update the module-level counter without global, raising UnboundLocalError on run.",B,2026-12-01T08:42:37+00:00
+I0281,NONE,Routine variable name fixes followed by a clean run with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0289,NONE,Routine indentation of an elif chain into a while loop with no runs or misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0292,int_division,"Used (1/2) * i + 1 inside range(), hit an error on run, and responded by moving the same float division expression into a topRange variable.",B,2026-12-01T08:42:37+00:00
+I0294,global_local,"Defined iterations = 0 at module level, incremented it inside sumMultiple() without global, and ran twice hitting UnboundLocalError both times.",B,2026-12-01T08:42:37+00:00
+I0298,NONE,The student just finished typing listSum = 0 and listSum += list1[i] without running the code or encountering UnboundLocalError in this window.,B,2026-12-01T08:42:37+00:00
+I0301,NONE,"The student immediately deleted the parentheses on Face.isHappy() to assign Face.isHappy = False and ran without error, showing no self confusion.",B,2026-12-01T08:42:37+00:00
+I0312,NONE,The student continued writing the loop body without running the code or editing the division in range().,B,2026-12-01T08:42:37+00:00
+I0320,NONE,The student typed /2 inside range() and made no further edits or program runs in this window.,B,2026-12-01T08:42:37+00:00
+I0339,NONE,The student was refactoring print statements into return statements and starting a def binarySearch() header with no runs or behavioural evidence of indentation-scope confusion.,B,2026-12-01T08:42:37+00:00
+I0340,NONE,Detector false positive: single '/' appeared transiently while deleting '//' to replace it with '%' across lines 73-74.,B,2026-12-01T08:42:37+00:00
+I0341,NONE,"The student typed Test.get_name() with no subsequent runs, errors, or edits showing self confusion in this window.",B,2026-12-01T08:42:37+00:00
+I0348,int_division,"Used /2 inside range(), hit TypeError on run, and switched the operator to //2 to fix it.",B,2026-12-01T08:42:37+00:00
+I0351,NONE,The student typed a/2 in range() and continued writing the loop body without running the code or reacting to float division.,B,2026-12-01T08:42:37+00:00
+I0354,NONE,"After typing continue, the student unindented the following if statement once before running and then ran without error.",B,2026-12-01T08:42:37+00:00
+I0355,NONE,"The student changed / to // before running the program, with no error or trial-and-error shown.",B,2026-12-01T08:42:37+00:00
+I0357,NONE,Detector false positive: line 52 was only at column 0 while the student was sequentially tab-indenting lines 42 through 52.,B,2026-12-01T08:42:37+00:00
+I0358,NONE,"Detector false positive: 1/2 is a 0.5 square-root exponent where a float is intended (alongside i // 2), and the only error was a SyntaxError from mismatched parentheses.",B,2026-12-01T08:42:37+00:00
+I0363,NONE,Detector false positive: lines 58-64 were only temporarily unindented out of isPerfect() while the student tabbed them back into the function body.,B,2026-12-01T08:42:37+00:00
+I0366,NONE,Routine variable initialization and comment edits with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0374,global_local,"Moved rowMsg = """" to module level after a NameError in main(), immediately hit UnboundLocalError inside pyramid(), and then moved rowMsg and print(rowMsg) back inside pyramid().",B,2026-12-01T08:42:37+00:00
+I0385,NONE,"The student intentionally indented userChoice into the else block, ran the program, and then deleted the preceding break so the input line would execute, reflecting break placement rather than indentation scope.",B,2026-12-01T08:42:37+00:00
+I0389,NONE,The student only typed an incomplete return statement inside the loop with no further edits or runs in this window.,B,2026-12-01T08:42:37+00:00
+I0411,NONE,"The student changed / to // before running the program, with no TypeError or trial-and-error shown.",B,2026-12-01T08:42:37+00:00
+I0426,NONE,"Detector false positive for global_local: percentWon was only briefly unindented out of change(), triggered a NameError on right, and was immediately re-indented back into change() and keep().",B,2026-12-01T08:42:37+00:00
+I0430,NONE,"The code was pasted in one block with only whitespace cleanup before a clean run, showing no behavioural evidence of global-vs-local scope confusion.",B,2026-12-01T08:42:37+00:00
+I0431,indentation_scope,"Replaced unreachable break with if number > 1895: break while keeping it indented inside if 357 < number < 1895: after continue, then ran the program expecting it to execute.",B,2026-12-01T08:42:37+00:00
+I0433,global_local,"Incremented module-level numIterations inside perfectNumber() without global, immediately hit UnboundLocalError on run, and responded by editing the variable name in the module-level print instead.",B,2026-12-01T08:42:37+00:00
+I0443,NONE,Routine print deletion and variable casing edits with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0447,NONE,The student is drafting pseudocode (including 'Set isPrime to False') and never ran the program or showed trial-and-error with division.,B,2026-12-01T08:42:37+00:00
+I0453,NONE,Routine typing of turtle drawing commands with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0457,NONE,Routine turtle drawing edits followed by clean runs with no misconception indicators.,B,2026-12-01T08:42:37+00:00
+I0460,NONE,"The student already wrote looper // 2, accidentally left a single '/' after deleting a mistyped backslash, and never ran the code in this window.",B,2026-12-01T08:42:37+00:00
+I0462,NONE,"The unreachable code appeared briefly when def info() was inserted at column 0 inside main(), and the student indented def info() into main() to restore the block structure.",B,2026-12-01T08:42:37+00:00
+I0464,NONE,The student typed num/2 and wrapped it as ((num/2) +1) inside range() without running the program or showing any division trial-and-error.,B,2026-12-01T08:42:37+00:00
+I0466,NONE,"The student moved a bare return statement from line 15 to line 13 within the same indentation level and then began deleting it, reflecting return-statement confusion rather than indentation scope.",B,2026-12-01T08:42:37+00:00
+I0471,NONE,The student typed return sum at module level without running the code or showing any behavioural evidence of an indentation-scope misconception.,B,2026-12-01T08:42:37+00:00
+I0477,NONE,"The student placed break at the end of the while loop, ran the program, and then deleted it cleanly without evidence of an indentation-scope misconception.",B,2026-12-01T08:42:37+00:00
+I0481,int_division,"Typed count / 2 inside range(), hit TypeError on run, and switched the operator to //.",B,2026-12-01T08:42:37+00:00
+I0483,indentation_scope,"Moved break across indentation levels out of the if block, ran the program, and then added and re-indented continue directly after break across multiple runs while trying to control loop scope.",B,2026-12-01T08:42:37+00:00
+I0488,NONE,The student was still drafting the loop with no program runs or behavioural evidence of an indentation-scope misconception.,B,2026-12-01T08:42:37+00:00
+I0490,int_division,"Typed (i / 2) inside range(), hit TypeError on run, and switched the operator to //.",B,2026-12-01T08:42:37+00:00
+I0491,NONE,The student bulk-indented lines 24-44 and immediately bulk-unindented them 11 seconds later without running the code.,B,2026-12-01T08:42:37+00:00
+I0492,NONE,"The student inserted continue before the if check, ran the program, and immediately deleted continue without any indentation-scope confusion.",B,2026-12-01T08:42:37+00:00
+I0500,indentation_scope,"Repeatedly changed the indentation of break between 12 spaces, 3 tabs, and 2 tabs across four runs (hitting IndentationError twice) while trying to align break with the intended if block.",B,2026-12-01T08:42:37+00:00
+I0503,NONE,The flagged loop was pasted in one block and deleted 24 seconds later without running the code.,B,2026-12-01T08:42:37+00:00
+I0505,NONE,"The student deleted print(return) after return before running, and the subsequent TypeError came from string/int concatenation rather than indentation scope.",B,2026-12-01T08:42:37+00:00
+I0506,NONE,The indented print(n) after return was left over from deleting an if header above it and was replaced 5 seconds later by a module-level if block.,B,2026-12-01T08:42:37+00:00
+I0508,NONE,"The student deliberately replaced game += 1 with break in all three branches of while game < 1:, showing intentional single-pass loop exits rather than an indentation-scope misconception.",B,2026-12-01T08:42:37+00:00
+I0523,indentation_scope,"Indented random.seed(sum) and the following if block into if sum==0: after continue, ran the program, and then unindented them back out and re-ran.",B,2026-12-01T08:42:37+00:00
+I0527,indentation_scope,"Placed else: break at column 0 in the middle of the for loop (splitting the loop body), hit an error on run, then moved else: break to 4-space indentation inside the loop before deleting it.",B,2026-12-01T08:42:37+00:00
+I0539,NONE,"The student moved continue to the top of the if block above width = startX and deleted the later continue and if-break, reflecting confusion over what continue does rather than indentation scope.",B,2026-12-01T08:42:37+00:00
+I0542,NONE,"The student intentionally replaced continue with break to stop an infinite while number == 25: loop and ran cleanly, with no indentation-scope misconception.",B,2026-12-01T08:42:37+00:00
+I0548,NONE,"The student typed break above print(""Not in hand"") and made no further edits or runs in this window.",B,2026-12-01T08:42:37+00:00
+I0556,indentation_scope,"Unindented return to column 0 outside maxValue(), ran the program and hit an error, and then re-indented return back into the function.",B,2026-12-01T08:42:37+00:00
+I0557,NONE,The student was editing the return line and deleted the following print(Orbian) without running the code or showing indentation-scope confusion.,B,2026-12-01T08:42:37+00:00
+I0568,NONE,"The student typed return rowMsg inside the while loop and ran once without error, with no subsequent edits or reaction showing indentation-scope confusion.",B,2026-12-01T08:42:37+00:00
+I0574,NONE,"The student added break at the end of the for loop, ran the program, and deleted break without moving it into another block or showing indentation-scope confusion.",B,2026-12-01T08:42:37+00:00
+I0582,NONE,"The student put print(output) after return output inside main(), ran the program, and then deleted print(output); this is return-statement control flow rather than indentation scope.",B,2026-12-01T08:42:37+00:00
+I0587,NONE,Detector false positive during editing: the two consecutive continue statements appeared for 9 seconds before the student inserted else: between them.,B,2026-12-01T08:42:37+00:00
+I0588,NONE,"The student typed return rowMsg inside the for loop and stopped the subsequent run, with no further edits showing indentation-scope confusion.",B,2026-12-01T08:42:37+00:00
+I0590,NONE,"The student wrote a loop below an existing stub return """" inside makeNumberPyramid() and ran once without further edits; this is unreachable code after return rather than indentation scope.",B,2026-12-01T08:42:37+00:00
+I0594,NONE,"The student added a second return countFactor right after return sum in the same block, hit an error on run, and deleted it; this is not an indentation-scope misconception.",B,2026-12-01T08:42:37+00:00
+I0596,NONE,"The student typed return i inside the loop, hit an unrelated AttributeError on run, and rewrote the loop header with no evidence of an indentation-scope misconception.",B,2026-12-01T08:42:37+00:00

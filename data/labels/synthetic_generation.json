@@ -1,0 +1,25 @@
+{
+  "generator": "claude-opus-5-5",
+  "seed": 1400,
+  "real_counts_from": "data/labels/annotations_A.csv",
+  "real_counts": {
+    "int_division": 44,
+    "indentation_scope": 36,
+    "global_local": 23,
+    "self_confusion": 17,
+    "identity_literal": 2,
+    "mutable_default": 0,
+    "aliasing": 0
+  },
+  "positives_requested": {
+    "int_division": 8,
+    "indentation_scope": 18,
+    "global_local": 34,
+    "self_confusion": 42,
+    "identity_literal": 60,
+    "mutable_default": 63,
+    "aliasing": 63
+  },
+  "items": 359,
+  "decoys": 90
+}
