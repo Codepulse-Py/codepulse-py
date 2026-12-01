@@ -22,5 +22,21 @@
     "instructions_sha256": "74442c9a06aa81ccb16ee4b653210d3ac3821bdc61d28a8e859ea0ed7d30a937",
     "items": "synthetic task (synthetic items + real decoys, blind)",
     "labelled": 449
+  },
+  "discussion_A": {
+    "kind": "AI model (not a person)",
+    "model": "claude-opus-5-5",
+    "instructions": "annotation/ai_prompt_discussion.md + annotation/ai_prompt.md",
+    "instructions_sha256": "b3353087abb7540d59232cb6f1d3b339790c624efe5ea24d3ed820a90a2a8686",
+    "items": "disputed shared items (resolution round)",
+    "labelled": 12
+  },
+  "discussion_B": {
+    "kind": "AI model (not a person)",
+    "model": "Gemini Neon",
+    "instructions": "annotation/ai_prompt_discussion.md + annotation/ai_prompt.md",
+    "instructions_sha256": "b3353087abb7540d59232cb6f1d3b339790c624efe5ea24d3ed820a90a2a8686",
+    "items": "disputed shared items (resolution round)",
+    "labelled": 12
   }
 }

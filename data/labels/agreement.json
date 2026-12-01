@@ -1,0 +1,150 @@
+{
+  "shared_items": 123,
+  "before": {
+    "items": 123,
+    "agreement": 0.902,
+    "kappa": 0.749,
+    "disagreements": 12,
+    "per_class": [
+      {
+        "label": "indentation_scope",
+        "a": 12,
+        "b": 8,
+        "both": 6,
+        "kappa": 0.566
+      },
+      {
+        "label": "global_local",
+        "a": 8,
+        "b": 8,
+        "both": 7,
+        "kappa": 0.866
+      },
+      {
+        "label": "self_confusion",
+        "a": 3,
+        "b": 2,
+        "both": 2,
+        "kappa": 0.796
+      },
+      {
+        "label": "int_division",
+        "a": 8,
+        "b": 7,
+        "both": 7,
+        "kappa": 0.929
+      },
+      {
+        "label": "NONE",
+        "a": 92,
+        "b": 98,
+        "both": 89,
+        "kappa": 0.723
+      }
+    ]
+  },
+  "real_decoys_supplementary": {
+    "items": 90,
+    "agreement": 0.944,
+    "kappa": 0.827,
+    "disagreements": 5,
+    "per_class": [
+      {
+        "label": "indentation_scope",
+        "a": 6,
+        "b": 4,
+        "both": 4,
+        "kappa": 0.789
+      },
+      {
+        "label": "global_local",
+        "a": 2,
+        "b": 1,
+        "both": 1,
+        "kappa": 0.662
+      },
+      {
+        "label": "self_confusion",
+        "a": 2,
+        "b": 1,
+        "both": 1,
+        "kappa": 0.662
+      },
+      {
+        "label": "int_division",
+        "a": 8,
+        "b": 9,
+        "both": 8,
+        "kappa": 0.935
+      },
+      {
+        "label": "NONE",
+        "a": 72,
+        "b": 75,
+        "both": 71,
+        "kappa": 0.815
+      }
+    ]
+  },
+  "after": {
+    "items": 123,
+    "agreement": 0.992,
+    "kappa": 0.979,
+    "disagreements": 1,
+    "per_class": [
+      {
+        "label": "indentation_scope",
+        "a": 9,
+        "b": 10,
+        "both": 9,
+        "kappa": 0.943
+      },
+      {
+        "label": "global_local",
+        "a": 8,
+        "b": 8,
+        "both": 8,
+        "kappa": 1.0
+      },
+      {
+        "label": "self_confusion",
+        "a": 3,
+        "b": 3,
+        "both": 3,
+        "kappa": 1.0
+      },
+      {
+        "label": "int_division",
+        "a": 7,
+        "b": 7,
+        "both": 7,
+        "kappa": 1.0
+      },
+      {
+        "label": "NONE",
+        "a": 96,
+        "b": 95,
+        "both": 95,
+        "kappa": 0.977
+      }
+    ]
+  },
+  "discussion": {
+    "disputed": 12,
+    "changed_by": {
+      "A": 8,
+      "B": 3
+    }
+  },
+  "adjudication": {
+    "items": 1,
+    "decided": 1
+  },
+  "final_label_counts": {
+    "NONE": 95,
+    "indentation_scope": 10,
+    "global_local": 8,
+    "int_division": 7,
+    "self_confusion": 3
+  }
+}
