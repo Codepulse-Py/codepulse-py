@@ -190,3 +190,27 @@ def test_export_reports_verified_counts(tmp_path, monkeypatch, capsys):
     assert "int_division" in out and "0.50" in out  # 1 of 2 candidates verified
     assert "1 of 1" in out  # the unflagged window was a missed misconception
     assert len(pd.read_csv(tmp_path / "verified.csv")) == 3
+
+
+def test_extension_is_disjoint_from_the_main_sample_and_uses_u_ids():
+    from annotation.sample import build_extension
+
+    windows = pd.DataFrame(
+        {
+            "subject": [f"S{i % 7}" for i in range(400)],
+            "assignment": "a1",
+            "window_end_ms": [i * 100_000 for i in range(400)],
+            "focus_file": "task0.py",
+            "n_edits": 3,
+            "flag_int_division": 0,
+        }
+    )
+    episodes = pd.DataFrame({"subject": ["S0"], "assignment": ["a1"], "start_ms": [0]})
+    existing = pd.DataFrame(
+        {"subject": ["S1"], "assignment": ["a1"], "anchor_ms": [100_000]}
+    )  # window 1 is already in the main sample
+    ext = build_extension({"2019": episodes}, {"2019": windows}, existing, {"2019": 50})
+    assert len(ext) == 50 and ext.item_id.str.match(r"U\d{4}$").all()
+    taken = set(zip(existing.subject, existing.anchor_ms, strict=True))
+    assert not taken & set(zip(ext.subject, ext.anchor_ms, strict=True))
+    assert ext.shared.sum() >= 10  # 20% shared with the second annotator

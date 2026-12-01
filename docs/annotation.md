@@ -132,6 +132,48 @@ Practical points:
 - **Detector false positives** are NONE. Examples: `print(This is 3)` (a string still being
   typed, matched as `is`); code the student is half-way through writing.
 
+## Unflagged extension (misses)
+
+The main sample has only 150 unflagged windows. That was too few to estimate how often the
+detectors miss a misconception: one 2019 window (I0117) stood for about 10,500 missed moments.
+The extension adds **600 more random unflagged windows**:
+
+- 300 for 2021, 60 per fold;
+- 300 for 2019.
+
+They have the same eligibility rule as the main sample, a different seed (1401), and no overlap
+with it. Their ids are U0001… and 120 of them (20%) are shared.
+
+```bash
+python scripts/annotate.py prepare-ext
+python scripts/annotate.py packet --set ext --annotator A
+python scripts/annotate.py packet --set ext --annotator B --shared --batch-size 40
+python scripts/annotate.py ingest --set ext --annotator A --model claude-opus-5-5 \
+    data/interim/annotation/packets/ext_A/out_*.jsonl
+```
+
+These write `data/labels/sample_ext.csv` and `data/labels/annotations_ext_<annotator>.csv`.
+
+**Annotator A labelled all 600** under the same instructions. One window is a misconception:
+U0545, 2019, indentation scope. The other 599 are NONE.
+
+How A labelled them: batches 1–5 were read item by item. For the rest, every item whose trace
+had any of the following was read in full:
+
+- a run error;
+- an edit touching `/`, `//`, `int(`, `is`, `==`, `self`, `global`, `break`, `return` or
+  `continue`;
+- a mutable default, `.append`, `.sort` or `.copy`;
+- two or more indentation edits.
+
+Items with none of these were labelled NONE. They cannot meet the codebook rule, which needs a
+behavioural indicator. This screening is part of the method and should be disclosed.
+
+**Annotator B (Gemini Neon)** labels the 120 shared extension items (`docs/annotator_b_task.md`).
+Disagreements are adjudicated by the author. The resolved labels go in
+`data/labels/resolved_ext_shared.csv`, with columns `item_id` and `label`. Baseline A uses
+them automatically once that file exists.
+
 ## Agreement (#11, #41)
 
 Results and the resolution round: `docs/agreement.md`. Before resolution, κ = 0.749 on the 123

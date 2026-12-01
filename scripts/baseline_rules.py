@@ -55,13 +55,23 @@ def _fmt(x: dict) -> str:
 
 def main() -> int:
     read = lambda n: pd.read_csv(LABELS / n, keep_default_na=False)  # noqa: E731
-    sample = read("sample.csv")
-    truth = truth_labels(sample, read("annotations_A.csv"), read("resolved_shared.csv"))
+    sample, a, resolved = read("sample.csv"), read("annotations_A.csv"), read("resolved_shared.csv")
+    # The unflagged extension (U0001...) adds random unflagged windows, so misses are
+    # estimated from both samples together. Its resolved labels are used once they exist.
+    if (LABELS / "sample_ext.csv").exists() and (LABELS / "annotations_ext_A.csv").exists():
+        sample = pd.concat([sample, read("sample_ext.csv")], ignore_index=True)
+        a = pd.concat([a, read("annotations_ext_A.csv")], ignore_index=True)
+        if (LABELS / "resolved_ext_shared.csv").exists():
+            resolved = pd.concat([resolved, read("resolved_ext_shared.csv")], ignore_index=True)
+    truth = truth_labels(sample, a, resolved)
     df = evaluation_frame(sample, truth, eligible_counts())
     result = {
         "baseline": "A (rule-only AST detectors, persistent flags)",
         "generated": datetime.now(UTC).isoformat(timespec="seconds"),
         "truth": "resolved shared labels (#11) + annotator A elsewhere; real data only",
+        "items": {
+            f"{k}/{c}": int(v) for (k, c), v in sample.groupby(["kind", "cohort"]).size().items()
+        },
         "cv_2021": cross_validated(df),
         "held_out_2019": held_out_2019(df),
     }

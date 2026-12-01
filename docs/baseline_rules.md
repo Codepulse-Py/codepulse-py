@@ -14,9 +14,11 @@ The code is in `evaluation/`.
 
 ## What is evaluated
 
-- **Items.** The labelled verification sample (#10):
+- **Items.** The labelled verification sample (#10) plus the unflagged extension:
   - every persistent candidate episode;
-  - 150 random unflagged windows (2021: 20 per fold; 2019: 50).
+  - random unflagged windows: 150 in the main sample plus 600 in the extension. That gives
+    400 for 2021 (80 per fold) and 350 for 2019. The extension (`docs/annotation.md`) was added
+    to measure the detectors' misses.
 
   **Real data only**: synthetic items (#88) are never evaluated.
 - **Ground truth.** The resolved labels for the 123 shared items (#11), and annotator A's labels
@@ -68,10 +70,13 @@ Mutable default and aliasing have no 2021 candidates and no 2021 positives, so t
 | Global vs local | 44 | 16 | 0.36 |
 | Int vs float division | 59 | 25 | 0.42 |
 
-One of the 50 sampled 2019 unflagged windows was labelled a misconception: **I0117**,
-indentation scope, after the resolution round. With the population weight, that single window
-stands for about 10,500 missed moments, so indentation recall in 2019 is 0.001. That estimate
-rests on **one** sampled window; treat it as a sign that misses exist, not as a measured rate.
+**Misses in 2019.** 2 of 350 sampled 2019 unflagged windows
+were labelled a misconception, both indentation scope: I0117 (main sample) and U0545
+(extension). Scaled to the 523,208 eligible windows, the miss rate is
+0.57% (exact 95% CI 0.07–2.05%). That is about
+362–10,720 missed windows, so 2019 indentation recall is very low
+(0.005). The windows overlap (30 s windows every 10 s), so missed *moments* are
+fewer than missed windows.
 
 ## How to read this
 
@@ -80,10 +85,11 @@ rests on **one** sampled window; treat it as a sign that misses exist, not as a 
   misconception. `self` confusion is the most precise, at about 0.59. This is what the
   behavioural features and the fusion model have to improve on.
 - **Recall of 1.00 in 2021 is an artefact, not a result.** Misses can only appear in unflagged
-  windows, and none of the 100 sampled 2021 windows was labelled a misconception. With 0 events
-  in 100 windows, the 95% upper bound on the miss rate is 3.0% of 136,872 eligible windows,
-  which allows thousands of missed moments. The sample cannot bound the detectors' recall. State
-  this wherever Baseline A's recall or F1 is quoted.
+  windows. None of the 400 sampled 2021 windows was labelled a misconception, so the
+  point estimate is 0. The exact 95% upper bound on the miss rate is 0.92%, up to about
+  1,256 of 136,872 eligible windows. That is much tighter than with
+  the original 100 windows (3.0%), but it still allows more missed windows than there are
+  verified positives. State this wherever Baseline A's recall or F1 is quoted.
 - **The FP rate is tiny because the denominator is every eligible window.** It mixes episodes
   (the flags) with windows (the population). Quote it as "false flags per eligible 30 s window".
 - **Small folds.** Each fold has 1–5 positives per class, hence the large standard deviations.
