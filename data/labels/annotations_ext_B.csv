@@ -1,0 +1,121 @@
+item_id,label,note,annotator,labelled_at
+U0005,NONE,Routine editing of an invalid assignment expression with int() and no runs or indicators of the seven misconceptions.,B,2026-12-01T11:52:11+00:00
+U0011,NONE,"Pasted print, seed, and randint statements and inserted newlines with no runs or misconception indicators.",B,2026-12-01T11:52:11+00:00
+U0016,NONE,"Added end="""" to a print call, stopped a run, and removed a commented pass placeholder.",B,2026-12-01T11:52:11+00:00
+U0021,NONE,"Typed boolean 'or' between string literals and stopped a run, which is not one of the seven misconceptions.",B,2026-12-01T11:52:11+00:00
+U0022,NONE,Routine formatting of a print statement and brief typing/deletion of 'for:' with no runs.,B,2026-12-01T11:52:11+00:00
+U0024,NONE,"Pasted loop code and replaced rotation with 360 / count for turtle.left(), where a float angle is intended.",B,2026-12-01T11:52:11+00:00
+U0027,NONE,Reordered height and width input statements and stopped two runs with no misconception indicators.,B,2026-12-01T11:52:11+00:00
+U0030,NONE,Edited a descriptive comment line with no code changes or runs.,B,2026-12-01T11:52:11+00:00
+U0038,NONE,"Typed y += width/4 for turtle coordinates where float arithmetic is intended, with no follow-up edits after a run error.",B,2026-12-01T11:52:11+00:00
+U0041,NONE,Routine typing of a string concatenation print statement with no runs.,B,2026-12-01T11:52:11+00:00
+U0045,NONE,Deleted a single unused Card instantiation line with no other edits or runs.,B,2026-12-01T11:52:11+00:00
+U0056,NONE,Added a comment and initialized low and high variables for binary search with no runs.,B,2026-12-01T11:52:11+00:00
+U0057,NONE,Edited a float radius calculation using / and ran cleanly with no misconception indicators.,B,2026-12-01T11:52:11+00:00
+U0060,NONE,"Typed a format() call on msg in main() after a clean run, with no misconception indicators.",B,2026-12-01T11:52:11+00:00
+U0074,NONE,"Added non-mutable default parameters x=startX, y=startY to drawAllRectangles() with no runs.",B,2026-12-01T11:52:11+00:00
+U0084,NONE,Deleted a single print(j) line with no other edits or runs.,B,2026-12-01T11:52:11+00:00
+U0089,NONE,Routine typing of random.randint() assignments inside a while loop with no runs.,B,2026-12-01T11:52:11+00:00
+U0094,NONE,Moved an if statement via cut-and-paste with no runs or indentation-scope reaction.,B,2026-12-01T11:52:11+00:00
+U0098,NONE,Typed and deleted incomplete turtle method names with no runs.,B,2026-12-01T11:52:11+00:00
+U0104,NONE,Typed range(len(famList)) in a for loop and stopped a run with no misconception indicators.,B,2026-12-01T11:52:11+00:00
+U0110,NONE,Adjusted a range() bound and started typing an if condition with no runs.,B,2026-12-01T11:52:11+00:00
+U0111,NONE,Deleted a starter docstring and started defining drawChessboard() with no runs.,B,2026-12-01T11:52:11+00:00
+U0112,NONE,"Added a debug print, commented out an if/elif/else block, and ran cleanly.",B,2026-12-01T11:52:11+00:00
+U0114,NONE,"Typed turtle.color(""red"") with no other edits or runs.",B,2026-12-01T11:52:11+00:00
+U0118,NONE,Replaced a while loop with a for loop over range(num + 1) with no runs.,B,2026-12-01T11:52:11+00:00
+U0122,NONE,Changed a range() argument from i-1 to -i across two clean runs with no misconception indicators.,B,2026-12-01T11:52:11+00:00
+U0124,NONE,"Initialized width = 0 and wrapped width in str() for string concatenation, then ran cleanly.",B,2026-12-01T11:52:11+00:00
+U0127,NONE,Typed tg.turtle.Turtle() with no runs or misconception indicators.,B,2026-12-01T11:52:11+00:00
+U0129,NONE,Edited a prompt string inside input/import with no runs.,B,2026-12-01T11:52:11+00:00
+U0130,NONE,Typed mid = low + high // 2 using integer division with no runs.,B,2026-12-01T11:52:11+00:00
+U0131,NONE,Replaced turtle.pu() with turtle.seth with no runs.,B,2026-12-01T11:52:11+00:00
+U0133,NONE,Typed an if playAgain condition with no runs or scope-error reaction.,B,2026-12-01T11:52:11+00:00
+U0139,NONE,Edited plain-English design notes inside a triple-quoted comment block.,B,2026-12-01T11:52:11+00:00
+U0150,NONE,Added orb1 as a second argument to selectOrbian() and ran cleanly.,B,2026-12-01T11:52:11+00:00
+U0155,NONE,Adjusted blank lines and ran scripts cleanly with no misconception indicators.,B,2026-12-01T11:52:11+00:00
+U0156,NONE,Briefly deleted and immediately restored a for loop header and its body indentation with no runs.,B,2026-12-01T11:52:11+00:00
+U0160,NONE,"Moved turtle.fillcolor(""black"") above an if/else and started typing turtle.goto() with no runs.",B,2026-12-01T11:52:11+00:00
+U0164,NONE,Assigned rowString = str() and typed an if condition with no runs.,B,2026-12-01T11:52:11+00:00
+U0167,NONE,Removed debug print statements with no runs or misconception indicators.,B,2026-12-01T11:52:11+00:00
+U0182,NONE,Typed count = 0 and 100000 and stopped a run with no misconception indicators.,B,2026-12-01T11:52:11+00:00
+U0183,NONE,Moved turtle.forward(offset) down a line and hit AttributeError on run with no further edits or misconception indicators.,B,2026-12-01T11:52:11+00:00
+U0184,NONE,Changed the while-loop threshold from 10 to 7 and ran cleanly.,B,2026-12-01T11:52:11+00:00
+U0187,NONE,"Hit SyntaxError and replaced ** 2 with math.pow(..., 2) with no indicators of the seven misconceptions.",B,2026-12-01T11:52:11+00:00
+U0190,NONE,"Wrapped i in str(i) inside a print statement, hit ValueError, and stopped a subsequent run.",B,2026-12-01T11:52:11+00:00
+U0191,NONE,"Typed a draw_rectangle(50, 100, 0) function call with no runs.",B,2026-12-01T11:52:11+00:00
+U0204,NONE,Edited string conversion for bottomRowLength with no runs or misconception indicators.,B,2026-12-01T11:52:11+00:00
+U0232,NONE,"Added a missing colon, wrapped i in str(i) after TypeError, and ran into ValueError.",B,2026-12-01T11:52:11+00:00
+U0234,NONE,"Moved s = (t - c) // 2 above the loop that uses s while drafting, with no runs.",B,2026-12-01T11:52:11+00:00
+U0249,NONE,"Edited print strings, stopped a run, and began changing check from True to ""yes"".",B,2026-12-01T11:52:11+00:00
+U0257,NONE,Moved total = 0 to line 10 while drafting loop code with no runs.,B,2026-12-01T11:52:11+00:00
+U0258,NONE,"Typed whichOne = randint(1,2) and an if/elif branch with no runs.",B,2026-12-01T11:52:11+00:00
+U0259,NONE,"Pasted print lines, hit SyntaxError, and changed = to == in if/elif conditions.",B,2026-12-01T11:52:11+00:00
+U0261,NONE,Moved seed lines out of the loop and dedented factors.append(i) once with no runs or scope-error reaction.,B,2026-12-01T11:52:11+00:00
+U0265,NONE,Edited test-case notes inside a triple-quoted comment block.,B,2026-12-01T11:52:11+00:00
+U0267,NONE,Typed a single explanatory comment line with no code changes or runs.,B,2026-12-01T11:52:11+00:00
+U0275,NONE,Replaced 180 / count with 36 in t.right() and stopped a run.,B,2026-12-01T11:52:11+00:00
+U0276,NONE,Typed and immediately deleted a single character 'i' with no runs.,B,2026-12-01T11:52:11+00:00
+U0279,NONE,Edited a comment and started typing def setRandomColor with no runs.,B,2026-12-01T11:52:11+00:00
+U0283,NONE,Typed tr.left(180) and changed it to tr.right(90) with no runs.,B,2026-12-01T11:52:11+00:00
+U0302,NONE,Changed max = i and min = i to list[i] (typo for list1[i]) and hit TypeError on run.,B,2026-12-01T11:52:11+00:00
+U0303,NONE,"Typed ""pink"" as an eyeColor string and stopped a run.",B,2026-12-01T11:52:11+00:00
+U0320,NONE,Typed turtle.left() with no other edits or runs.,B,2026-12-01T11:52:11+00:00
+U0323,NONE,Typed empty function definition headers with no runs.,B,2026-12-01T11:52:11+00:00
+U0326,NONE,Added and removed '* 2' on smallRecWidth across runs with no indicators of the seven misconceptions.,B,2026-12-01T11:52:11+00:00
+U0335,NONE,Pasted a max-finding loop and typed a list literal with a colon typo and no runs.,B,2026-12-01T11:52:11+00:00
+U0337,NONE,Updated a testing note inside a docstring and ran cleanly.,B,2026-12-01T11:52:11+00:00
+U0349,NONE,Replaced side ** 2 with math.power in an area formula where float division is intended.,B,2026-12-01T11:52:11+00:00
+U0352,NONE,"Added print, thinking(), and return hand, then hit RecursionError with no further edits.",B,2026-12-01T11:52:11+00:00
+U0354,NONE,Changed turtle.speed(5) to turtle.speed(0) with no runs.,B,2026-12-01T11:52:11+00:00
+U0362,NONE,Edited test inputs in a docstring comment and ran cleanly.,B,2026-12-01T11:52:11+00:00
+U0365,NONE,Added parentheses around y+(radius/2) for float turtle coordinates and ran cleanly.,B,2026-12-01T11:52:11+00:00
+U0369,NONE,Wrapped turtle.setpos arguments in parentheses with no runs.,B,2026-12-01T11:52:11+00:00
+U0371,NONE,Changed a format specifier from s to 2f and ran cleanly.,B,2026-12-01T11:52:11+00:00
+U0376,NONE,"Rewrote if(switch) as if choice = ""switch"" while drafting with no subsequent runs.",B,2026-12-01T11:52:11+00:00
+U0377,NONE,"Edited boolean operators in if conditions and ran cleanly, which is not one of the seven misconceptions.",B,2026-12-01T11:52:11+00:00
+U0378,NONE,Deleted a debug print(hoursWorked) line with no runs.,B,2026-12-01T11:52:11+00:00
+U0391,NONE,Edited plain-English design notes inside a docstring.,B,2026-12-01T11:52:11+00:00
+U0400,NONE,Added an if num == i: guard above a print statement with no runs.,B,2026-12-01T11:52:11+00:00
+U0401,NONE,Started typing payInfo = form with no runs.,B,2026-12-01T11:52:11+00:00
+U0403,NONE,Edited pseudocode inside a triple-quoted comment block.,B,2026-12-01T11:52:11+00:00
+U0405,NONE,Updated color names and edited tr.goto() coordinate expressions with no runs or misconception indicators.,B,2026-12-01T11:52:11+00:00
+U0428,NONE,Typed turtle drawing calls and started a new tr. statement with no runs.,B,2026-12-01T11:52:11+00:00
+U0429,NONE,"Started typing productCounter.append, deleted it, and began typing it under if factorSum == number with no runs.",B,2026-12-01T11:52:11+00:00
+U0430,NONE,Edited an elif comparison condition while drafting with no runs.,B,2026-12-01T11:52:11+00:00
+U0437,NONE,Deleted a stray text line and ran task0.py cleanly.,B,2026-12-01T11:52:11+00:00
+U0441,NONE,Ran task0.py cleanly and started typing a comment and elif branch.,B,2026-12-01T11:52:11+00:00
+U0450,NONE,Finished typing a formatted print statement and ran task0.py cleanly.,B,2026-12-01T11:52:11+00:00
+U0454,NONE,Fixed capitalization of doorPick across several lines and ran cleanly.,B,2026-12-01T11:52:11+00:00
+U0455,NONE,"Hit SyntaxError from = in an if condition and removed str() around input(), which is not one of the seven misconceptions.",B,2026-12-01T11:52:11+00:00
+U0458,NONE,Adjusted a turtle circle radius from 75 to 73 and ran cleanly.,B,2026-12-01T11:52:11+00:00
+U0462,NONE,Wrapped and unwrapped print() in float() around a clean run with no indicators of the seven misconceptions.,B,2026-12-01T11:52:11+00:00
+U0463,NONE,Edited a format string on line 56 and hit SyntaxError with no further edits.,B,2026-12-01T11:52:11+00:00
+U0464,NONE,Added t.penup() and ran task1.py cleanly.,B,2026-12-01T11:52:11+00:00
+U0474,NONE,Typed random.shuffle(st1) with no runs or misconception indicators.,B,2026-12-01T11:52:11+00:00
+U0475,NONE,Typed and deleted two variable assignments with no runs.,B,2026-12-01T11:52:11+00:00
+U0489,NONE,Edited testing notes inside a triple-quoted comment block.,B,2026-12-01T11:52:11+00:00
+U0491,NONE,Typed plain-English analysis notes inside a docstring.,B,2026-12-01T11:52:11+00:00
+U0492,NONE,Inserted blank lines with no code changes or runs.,B,2026-12-01T11:52:11+00:00
+U0498,NONE,Edited a for-loop target from perfect_number(n) to perfect_number with no runs.,B,2026-12-01T11:52:11+00:00
+U0500,NONE,Typed a header comment and opened a triple-quoted docstring.,B,2026-12-01T11:52:11+00:00
+U0507,NONE,Typed radius on line 31 with no other edits or runs.,B,2026-12-01T11:52:11+00:00
+U0509,NONE,Edited a descriptive header comment with no code changes or runs.,B,2026-12-01T11:52:11+00:00
+U0516,NONE,Typed the Euclidean distance formula using math.sqrt() with no runs.,B,2026-12-01T11:52:11+00:00
+U0517,NONE,Edited format() calls in a print statement with no runs.,B,2026-12-01T11:52:11+00:00
+U0531,NONE,Edited plain-English System Design notes inside a docstring.,B,2026-12-01T11:52:11+00:00
+U0532,NONE,Edited System Design notes inside a docstring.,B,2026-12-01T11:52:11+00:00
+U0537,NONE,Typed a print statement and started an elif branch with no runs.,B,2026-12-01T11:52:11+00:00
+U0543,NONE,Typed and deleted an incomplete input() line with no runs.,B,2026-12-01T11:52:11+00:00
+U0544,NONE,Typed an else branch and started a new if statement with no runs.,B,2026-12-01T11:52:11+00:00
+U0547,NONE,Typed int(input(...)) statements for circle parameters with no runs.,B,2026-12-01T11:52:11+00:00
+U0548,NONE,Typed an incomplete identifier startStop at line 1 with no runs.,B,2026-12-01T11:52:11+00:00
+U0552,NONE,Wrapped expressions in str(int(...)) while editing turtle coordinates with no runs.,B,2026-12-01T11:52:11+00:00
+U0560,NONE,Edited comment lines with no code changes or runs.,B,2026-12-01T11:52:11+00:00
+U0561,NONE,Inserted and deleted blank lines with no code changes or runs.,B,2026-12-01T11:52:11+00:00
+U0562,NONE,Typed center = int(input(...)) with no runs.,B,2026-12-01T11:52:11+00:00
+U0566,NONE,Edited string literals inside print statements with no runs.,B,2026-12-01T11:52:11+00:00
+U0567,NONE,Adjusted numeric y-coordinates in tr.goto() calls with no runs.,B,2026-12-01T11:52:11+00:00
+U0584,NONE,Inserted blank lines below a docstring with no code changes or runs.,B,2026-12-01T11:52:11+00:00
+U0585,NONE,Removed and re-added quotes around string literals while hitting SyntaxError on = in if conditions.,B,2026-12-01T11:52:11+00:00
+U0587,NONE,"Changed // to / for float monthlyInterestRate, fixed variable casing to numberOfYears, and ran cleanly.",B,2026-12-01T11:52:11+00:00

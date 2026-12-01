@@ -23,18 +23,23 @@ true class *was* flagged at the same moment (same session, ±30 s) by another
 item, is not counted as a miss. That moment's hit is already counted on the
 other item.
 
-**Recall.** Detector misses can only be seen in unflagged windows. No sampled
-unflagged window was labelled as a misconception, so the point estimate of
-misses there is 0. The 95% upper bound on the miss rate, from n sampled windows
-with 0 events, is reported alongside. With 100 windows it is too wide to bound
-recall usefully.
+**Recall.** Detector misses can only be seen in unflagged windows. Their rate is
+estimated from the sampled unflagged windows (main sample plus the unflagged
+extension sample), with an exact 95% interval, and scaled to the eligible windows.
 """
 
 from __future__ import annotations
 
 import pandas as pd
 
-from evaluation.metrics import MISCONCEPTIONS, macro_f1, mean_sd, per_class, zero_event_upper
+from evaluation.metrics import (
+    MISCONCEPTIONS,
+    macro_f1,
+    mean_sd,
+    per_class,
+    rate_ci,
+    zero_event_upper,
+)
 
 COVER_MS = 30_000
 K = 5
@@ -88,6 +93,7 @@ def _score(part: pd.DataFrame) -> dict:
     n_unflagged = int((part.kind == "unflagged").sum())
     missed = int(((part.kind == "unflagged") & (part.truth != "NONE")).sum())
     eligible = float(part.loc[part.kind == "unflagged", "weight"].sum())
+    lo, hi = rate_ci(missed, n_unflagged)
     return {
         "items": len(part),
         "per_class": rows,
@@ -98,6 +104,9 @@ def _score(part: pd.DataFrame) -> dict:
             "labelled_misconception": missed,
             "eligible_windows": round(eligible),
             "miss_rate_upper_95": zero_event_upper(n_unflagged) if missed == 0 else None,
+            "miss_rate": missed / n_unflagged if n_unflagged else None,
+            "miss_rate_ci_95": [lo, hi],
+            "missed_windows_ci_95": [round(lo * eligible), round(hi * eligible)],
         },
     }
 

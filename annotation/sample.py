@@ -143,3 +143,50 @@ def build_sample(
     ]
     items.insert(0, "item_id", [f"I{i:04d}" for i in range(1, len(items) + 1)])
     return items
+
+
+EXT_SEED = 1401
+EXT_UNFLAGGED = {"2021": 300, "2019": 300}
+
+
+def build_extension(
+    episodes: dict[str, pd.DataFrame],
+    windows: dict[str, pd.DataFrame],
+    existing: pd.DataFrame,
+    unflagged: dict[str, int] = EXT_UNFLAGGED,
+    seed: int = EXT_SEED,
+) -> pd.DataFrame:
+    """More random unflagged windows, disjoint from ``existing`` (the main sample).
+
+    Same eligibility and strata as the main sample (2021 per CV fold, 2019 as one
+    stratum), with a different seed. The detectors' miss rate is estimated from the
+    union of both samples. Ids are U0001..., to keep them apart from the main
+    sample's I0001....
+    """
+    rng = random.Random(seed)
+    taken = set(
+        zip(existing.subject, existing.assignment, existing.anchor_ms.astype(int), strict=True)
+    )
+    parts = []
+    for cohort in sorted(episodes):
+        if not unflagged.get(cohort):
+            continue
+        # oversample, then drop windows already in the main sample
+        pool = unflagged_items(windows[cohort], episodes[cohort], cohort,
+                               unflagged[cohort] + 200, rng)  # fmt: skip
+        keep = [
+            (s, a, int(t)) not in taken
+            for s, a, t in zip(pool.subject, pool.assignment, pool.anchor_ms, strict=True)
+        ]
+        pool = pool[keep]
+        per = max(1, unflagged[cohort] // pool.stratum.nunique())
+        parts.append(pool.groupby("stratum", group_keys=False).head(per))
+    items = interleave(pd.concat(parts, ignore_index=True), rng)
+    items["shared"] = shared_subset(items, SHARED_SHARE, rng)
+    folds = load_folds()
+    items["fold"] = [
+        fold_of(s, folds) if c == "2021" else ""
+        for s, c in zip(items.subject, items.cohort, strict=True)
+    ]
+    items.insert(0, "item_id", [f"U{i:04d}" for i in range(1, len(items) + 1)])
+    return items

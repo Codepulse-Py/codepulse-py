@@ -88,3 +88,15 @@ def mean_sd(values: Sequence[float | None]) -> dict:
 def zero_event_upper(n: int, confidence: float = 0.95) -> float:
     """Upper confidence bound on a rate when 0 events were seen in n trials."""
     return 1 - (1 - confidence) ** (1 / n) if n else 1.0
+
+
+def rate_ci(events: int, n: int, confidence: float = 0.95) -> tuple[float, float]:
+    """Clopper-Pearson (exact) confidence interval for a binomial rate."""
+    from scipy.stats import beta
+
+    if n == 0:
+        return 0.0, 1.0
+    alpha = 1 - confidence
+    lo = 0.0 if events == 0 else float(beta.ppf(alpha / 2, events, n - events + 1))
+    hi = 1.0 if events == n else float(beta.ppf(1 - alpha / 2, events + 1, n - events))
+    return lo, hi
