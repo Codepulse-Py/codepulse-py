@@ -74,30 +74,56 @@ but it is not the pre-registered shared subset.
 A's main point is that whitespace repair (I0166, I0363) and a single `break` placement
 (I0048, I0089) do not meet the rule.
 
-### Annotator B's discussion (to do)
+### Annotator B's discussion (done)
+
+`data/labels/discussion_B.csv`: B changed 3 of its 12 labels and kept 9.
+
+| Change | Items |
+|---|---|
+| To the other annotator's misconception | I0301 (`self`), I0426 (indentation), I0477 (indentation) |
+
+To repeat it:
 
 ```bash
 python scripts/agreement.py packet --annotator B
+python scripts/agreement.py ingest --annotator B --model "Gemini Neon <version>" \
+    data/interim/annotation/packets/discussion/B/out.jsonl
 ```
 
-This writes `data/interim/annotation/packets/discussion/B/discussion.md`.
+### After the discussion (shared items, n = 123)
 
-1. In a new Neon conversation (the same model), paste:
+| | Before | After |
+|---|---:|---:|
+| Raw agreement | 90.2% | 99.2% |
+| **Cohen's κ** | **0.749** | **0.979** |
+| Disagreements | 12 | 1 |
 
-   > You are annotator B. Follow the instructions at the top of this file exactly and reply
-   > with JSON Lines only.
+Per-class κ after the discussion:
 
-   Then send the file.
-2. Save the reply unedited as `data/interim/annotation/packets/discussion/B/out.jsonl`.
-3. Ingest it and run the report:
-   ```bash
-   python scripts/agreement.py ingest --annotator B --model "Gemini Neon <version>" \
-       data/interim/annotation/packets/discussion/B/out.jsonl
-   python scripts/agreement.py report
-   ```
-   This prints κ after, and writes `adjudication.csv` for any items still disputed.
-4. Fill in `final_label` and `reason` for each row of `adjudication.csv`, then run
-   `python scripts/agreement.py report` again. It writes `resolved_shared.csv`.
+| Label | κ |
+|---|---:|
+| Int vs float division | 1.000 |
+| Global vs local | 1.000 |
+| `self` confusion | 1.000 |
+| Indentation scope | 0.943 |
+| NONE | 0.977 |
+
+Of the 11 resolved disagreements, A moved on 8 and B on 3. The rise in κ is therefore mostly A
+conceding, after seeing B's reasoning. It is not independent agreement. **Report κ before
+resolution (0.749) as the reliability estimate**, and the after value as the outcome of the
+resolution process.
+
+### Adjudication (author, to do)
+
+One item is still disputed: **I0431**. Both annotators kept their labels.
+
+| Annotator | Label | Reading |
+|---|---|---|
+| A | NONE | The rewritten `break` is unreachable, but the one run shows no reaction |
+| B | indentation scope | Writing the `break` inside the `if` after `continue` and running it shows an expectation that the block belongs one level out |
+
+The author fills in `final_label` and `reason` in `data/labels/adjudication.csv`, then runs
+`python scripts/agreement.py report`. This writes `data/labels/resolved_shared.csv`.
 
 ## Consistency note for the gate
 
@@ -119,7 +145,7 @@ because it re-labels items after seeing B's labels.
 
 ## How to report
 
-- κ before (0.749) and after, overall and per class, on the 123 shared items. Say that both
+- κ before (0.749) and after (0.979), overall and per class, on the 123 shared items. Say that both
   annotators are AI models and that the resolution's adjudication is the author's.
 - κ on the 90 real decoys (0.827) as supplementary evidence.
 - The target κ ≥ 0.80 was **not met before resolution**. Any after-resolution value is
