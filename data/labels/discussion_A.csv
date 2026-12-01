@@ -1,0 +1,13 @@
+item_id,label,note,annotator,labelled_at
+I0048,NONE,"Changed: break was moved before any run and then run once with no further reaction, which is a single placement under the rule.",A,2026-12-01T10:46:07+00:00
+I0060,NONE,"Changed: replacing round() with ceil/floor shows the student already expects a float, so there is no int-division misconception.",A,2026-12-01T10:46:07+00:00
+I0084,NONE,"Changed: the count plumbing is only being deleted, with no run or reaction in the window.",A,2026-12-01T10:46:07+00:00
+I0089,NONE,"Changed: break is placed once at loop level and then swapped for continue, which is loop control rather than block membership.",A,2026-12-01T10:46:07+00:00
+I0117,indentation_scope,"Changed: the summary prints are indented into the while loop, run, then dedented out of it and run again, which is a trial of block membership across runs.",A,2026-12-01T10:46:07+00:00
+I0166,NONE,Changed: the edits convert spaces to tabs to fix whitespace errors; nothing shows an expectation about which block a statement belongs to.,A,2026-12-01T10:46:07+00:00
+I0266,global_local,"Changed: the module-level counter is replaced by a local count = 0 inside the recursive function, a fix that embodies the misconception.",A,2026-12-01T10:46:07+00:00
+I0301,self_confusion,"Kept: the student operates on the class Face instead of the face object, switching between calling Face.isHappy() and assigning Face.isHappy = False.",A,2026-12-01T10:46:07+00:00
+I0363,NONE,Changed: the module-level lines are tabbed back into the function as whitespace repair; the errors come from mixed tabs.,A,2026-12-01T10:46:07+00:00
+I0426,indentation_scope,"Kept: the result lines are dedented out of the function and run, the NameError follows, and they are re-indented and run again.",A,2026-12-01T10:46:07+00:00
+I0431,NONE,"Kept: the rewritten break is still unreachable, but the one run shows no reaction, so the evidence of a wrong expectation is missing.",A,2026-12-01T10:46:07+00:00
+I0477,indentation_scope,"Kept: break is run at the inner loop level, moved to the outer loop level and run again, then removed.",A,2026-12-01T10:46:07+00:00

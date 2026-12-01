@@ -134,6 +134,9 @@ Practical points:
 
 ## Agreement (#11, #41)
 
+Results and the resolution round: `docs/agreement.md`. Before resolution, κ = 0.749 on the 123
+shared items (target 0.80 not met).
+
 1. **Independent labelling.** B labels the 123 shared items from its own packets
    (`docs/annotator_b_task.md`), without A's labels.
 2. **Agreement before resolution.** κ overall and per class on the shared items.
