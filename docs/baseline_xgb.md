@@ -9,6 +9,9 @@ item.
 python scripts/baseline_xgb.py        # about 10 s
 ```
 
+The results here were produced with XGBoost 3.4.1 (Python ≥ 3.12). CI on Python 3.11 uses
+3.2.0 for the unit tests only. On macOS, XGBoost needs the OpenMP runtime: `brew install libomp`.
+
 This writes `eval/results/baseline_xgb.json`. The code is `evaluation/baseline_xgb.py`.
 
 ## Setup
