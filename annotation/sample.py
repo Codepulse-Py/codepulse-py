@@ -50,9 +50,8 @@ def candidate_items(episodes: pd.DataFrame, cohort: str) -> pd.DataFrame:
     )
 
 
-def unflagged_items(
-    windows: pd.DataFrame, episodes: pd.DataFrame, cohort: str, n: int, rng: random.Random
-) -> pd.DataFrame:
+def eligible_unflagged(windows: pd.DataFrame, episodes: pd.DataFrame) -> pd.DataFrame:
+    """Windows with edits, no detector flag, and no candidate episode within CLEAR_MS."""
     flag_cols = [c for c in windows if c.startswith("flag_")]
     clean = windows[(windows[flag_cols].sum(axis=1) == 0) & (windows.n_edits > 0)]
     starts = defaultdict(list)
@@ -62,7 +61,13 @@ def unflagged_items(
         all(abs(r.window_end_ms - s) > CLEAR_MS for s in starts.get((r.subject, r.assignment), []))
         for r in clean.itertuples()
     ]
-    clean = clean[far]
+    return clean[far]
+
+
+def unflagged_items(
+    windows: pd.DataFrame, episodes: pd.DataFrame, cohort: str, n: int, rng: random.Random
+) -> pd.DataFrame:
+    clean = eligible_unflagged(windows, episodes)
     if cohort == "2021":
         folds = load_folds()
         clean = clean.assign(stratum=[f"2021/fold{fold_of(s, folds)}" for s in clean.subject])
