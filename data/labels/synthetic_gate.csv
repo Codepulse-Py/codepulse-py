@@ -1,0 +1,8 @@
+misconception,real,synthetic_generated,synthetic_confirmed,slips_generated,slips_labelled_none,real_plus_synthetic,gate,synthetic_share
+int_division,44,8,8,2,2,52,met,0.15
+indentation_scope,36,18,18,4,4,54,met,0.33
+global_local,23,34,34,8,8,57,met,0.6
+self_confusion,17,42,42,10,10,59,met,0.71
+identity_literal,2,60,60,15,15,62,met,0.97
+mutable_default,0,63,63,16,16,63,met,1.0
+aliasing,0,63,63,16,16,63,met,1.0
