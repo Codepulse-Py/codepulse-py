@@ -169,10 +169,14 @@ had any of the following was read in full:
 Items with none of these were labelled NONE. They cannot meet the codebook rule, which needs a
 behavioural indicator. This screening is part of the method and should be disclosed.
 
-**Annotator B (Gemini Neon)** labels the 120 shared extension items (`docs/annotator_b_task.md`).
-Disagreements are adjudicated by the author. The resolved labels go in
-`data/labels/resolved_ext_shared.csv`, with columns `item_id` and `label`. Baseline A uses
-them automatically once that file exists.
+**Annotator B (Gemini Neon)** labelled the 120 shared extension items blind
+(`docs/annotator_b_task.md`). B agreed with A on all 120 (100%); every one is NONE.
+
+- **κ is not reported here.** Both raters used a single label, so κ is undefined: chance
+  agreement is already 100%. Report the raw agreement (120/120) instead. U0545, the one
+  extension miss, is not in the shared subset.
+- **No adjudication was needed.** `data/labels/resolved_ext_shared.csv` holds the agreed labels.
+  Baseline A uses it automatically, and its results are unchanged.
 
 ## Agreement (#11, #41)
 
