@@ -74,3 +74,19 @@ def test_summarise_means_over_rounds():
     assert s["rounds"] == 2
     assert s["macro_f1"]["mean"] == pytest.approx(0.5)
     assert s["per_class"]["int_division"]["f1"]["mean"] == pytest.approx(0.5)
+
+
+def test_prediction_files_reads_epochs(tmp_path):
+    for name in ["predictions_val_e1.csv", "predictions_test_e1.csv", "predictions_val_e2.csv",
+                 "predictions_test.csv", "run_config.json"]:  # fmt: skip
+        (tmp_path / name).write_text("")
+    files = fs.prediction_files(tmp_path)
+    assert set(files) == {0, 1, 2}
+    assert set(files[1]) == {"val", "test"} and set(files[0]) == {"test"}
+
+
+def test_choose_epoch_uses_validation_and_prefers_fewer_epochs():
+    assert fs.choose_epoch({1: 0.3, 2: 0.5, 3: 0.4}) == 2
+    assert fs.choose_epoch({1: 0.5, 2: 0.5, 3: 0.4}) == 1
+    assert fs.choose_epoch({1: None, 2: 0.2}) == 2
+    assert fs.choose_epoch({1: None}) is None

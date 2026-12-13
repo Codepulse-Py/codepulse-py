@@ -1,9 +1,10 @@
 """Score the fine-tuned fusion classifier's predictions (#15, §6.5).
 
-The Colab notebook (``notebooks/finetune_fusion.ipynb``) writes one
-``predictions_<split>.csv`` per run. Each row holds an item id, the label with
-the highest probability, and the probability of each of the 8 labels. This
-module scores those rows exactly as Baselines A and B are scored:
+The Colab notebook (``notebooks/finetune_fusion.ipynb``) writes
+``predictions_<split>_e<epoch>.csv`` for every epoch of a run. Each row holds an
+item id, the label with the highest probability, and the probability of each of
+the 8 labels. This module scores those rows exactly as Baselines A and B are
+scored:
 
 - the same items and truth (``evaluation.baseline_rules.evaluation_frame``);
 - the unflagged windows weighted up to the population they were drawn from;
@@ -11,6 +12,11 @@ module scores those rows exactly as Baselines A and B are scored:
 
 Round *k* tests on 2021 fold *k*, so it is paired with Baseline A and Baseline B
 on the same test items.
+
+**Epoch.** The number of epochs is chosen per round on the validation fold
+(*k* + 1) only, the way Baseline B chooses its hyper-parameters. The test fold
+never takes part in the choice. The fixed last epoch (the issue's recipe) is
+reported as well.
 """
 
 from __future__ import annotations
@@ -23,6 +29,7 @@ import pandas as pd
 from annotation.codebook import LABELS
 from evaluation.metrics import MISCONCEPTIONS, macro_f1, mean_sd, per_class
 
+PRED_FILE = re.compile(r"^predictions_(?P<split>val|test|heldout_2019)(?:_e(?P<epoch>\d+))?\.csv$")
 RUN_DIR = re.compile(
     r"^fold(?P<fold>\d)_(?P<variant>fusion|ast_only|behaviour_only)(?P<syn>_syn)?$"
 )
@@ -88,3 +95,22 @@ def summarise(rounds: list[dict], key: str = "test") -> dict:
         "per_class": per,
         "macro_f1": mean_sd([r[key]["macro_f1"] for r in rounds]),
     }
+
+
+def prediction_files(run_dir: Path) -> dict[int, dict[str, Path]]:
+    """``epoch -> split -> file``. A file without an epoch (the round 0 pilot) is epoch 0."""
+    out: dict[int, dict[str, Path]] = {}
+    for f in sorted(run_dir.iterdir()):
+        m = PRED_FILE.match(f.name)
+        if m:
+            out.setdefault(int(m["epoch"] or 0), {})[m["split"]] = f
+    return out
+
+
+def choose_epoch(val_macro_f1: dict[int, float | None]) -> int | None:
+    """The epoch with the best validation macro-F1; ties go to the fewest epochs."""
+    scored = {e: f for e, f in val_macro_f1.items() if f is not None}
+    if not scored:
+        return None
+    best = max(scored.values())
+    return min(e for e, f in scored.items() if f == best)

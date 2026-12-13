@@ -16,13 +16,13 @@ Training runs on Google Colab, from `notebooks/finetune_fusion.ipynb`:
   `python scripts/build_fusion_dataset.py`. Upload it to session storage (Files panel), or
   put it at `MyDrive/codepulse/fusion_data.zip`.
 - **Outputs**, in Google Drive under `MyDrive/codepulse/runs/fold{k}_{variant}/`:
-  - `adapter/`: the LoRA adapter;
-  - `train_log.json`: training minutes and loss;
-  - `predictions_{val,test}.csv`: the 8 label probabilities per item;
+  - `adapter_e{1,2,3}/`: the LoRA adapter after each epoch;
+  - `train_log.json`: training minutes, loss and loss history;
+  - `predictions_{val,test}_e{n}.csv`: the 8 label probabilities per item, for each epoch;
   - `run_config.json`: hyper-parameters, git commit, data SHA-256, GPU;
   - `metrics.json`: unweighted counts, for a quick look only.
-- **Resuming.** If a run's adapter is already in Drive, the training cell loads it instead
-  of training again, so a disconnect after training costs no GPU time.
+- **Resuming.** If a run's last adapter is already in Drive, the run is not trained again,
+  so a disconnect after training costs no GPU time.
 
 **Data.** Nothing is pushed to the Hugging Face Hub: the prompts contain student code from
 the research datasets. The adapters and predictions stay in the user's Google Drive.
@@ -53,9 +53,26 @@ The confidence for each label is the model's probability of that label's tokens 
 - **Same tokens as training.** The prompt and the answer are tokenised separately, as in
   training. Each label keeps its leading space (`" int_division"`). An assert checks the
   split.
-- **Memory.** The 8 continuations are left-padded so they end together. Logits are
-  computed only for the last few positions (`logits_to_keep`): full-vocabulary logits for
-  8 × 2048 tokens do not fit in an L4.
+- **Prompt read once.** The prompt is run once, and its key/value cache is shared by the 8
+  label continuations. Logits are computed only where they are needed (`logits_to_keep`).
+  Full-vocabulary logits for 8 × 2048 tokens do not fit in an L4.
+  - Checked against reading the prompt 8 times, on 30 round 0 validation items: the same
+    top label for 30 of 30, and probabilities within 0.003.
+  - About 1.1 s per item, against about 11 s.
+
+## Choosing the number of epochs
+
+The recipe trains for 3 epochs, and the adapter is saved after each one. Each epoch's
+adapter scores the validation fold (*k* + 1) and the test fold (*k*).
+
+- **Choice.** For each round, the epoch with the best validation macro-F1 is used; ties go
+  to fewer epochs. The test fold never takes part in the choice. Baseline B chooses its
+  hyper-parameters the same way.
+- **Reporting.** Both are reported:
+  - the validation-chosen epoch (the main result);
+  - the last epoch, the issue's fixed recipe.
+
+This answers the pilot's sign of over-fitting (next section) without tuning on test.
 
 Predictions are scored locally:
 
@@ -67,7 +84,7 @@ This copies Baseline A's evaluation: weighted precision, recall and F1, with the
 cover rule (`evaluation/fusion_scores.py`). It pairs each round with Baselines A and B on the
 same test fold, and writes `eval/results/fusion_cv.json`.
 
-## Pilot: round 0, fusion variant
+## Pilot: round 0, fusion variant (3 epochs, before per-epoch saving)
 
 | | |
 |---|---|
@@ -105,8 +122,33 @@ What the pilot shows:
 One round is not a result. The full comparison needs the five rounds (mean ± sd), as for
 Baselines A and B.
 
+The pilot's outputs are kept in Drive as `pilot_fold0_fusion`. Round 0 is then retrained
+with per-epoch adapters, so all five rounds use the same procedure. GPU training is not
+bit-for-bit reproducible, so its epoch-3 numbers may differ slightly from the pilot's.
+
+## Results so far: fusion variant
+
+Each round trains 3 epochs. The epoch is chosen on the validation fold, and both the chosen
+epoch and the last epoch are scored on the test fold.
+
+| Round | Val macro-F1 (e1 / e2 / e3) | Chosen | Test, chosen | Test, e3 | Baseline A | Baseline B |
+|---|---|---|---:|---:|---:|---:|
+| 0 | 0.354 / 0.283 / 0.310 | e1 | 0.333 | 0.233 | 0.490 | 0.593 |
+
+Round 0: training took 72.7 min on an L4 (mean loss 0.073), and scoring took about 15 min.
+
+- **Earliest epoch chosen.** Validation picks epoch 1. Later epochs score no better on
+  validation and worse on test, which fits the over-fitting seen in the pilot.
+- **Epoch 3 differs from the pilot.** It scores 0.233 here against 0.333 in the pilot: one
+  `identity_literal` item flips. GPU training is not bit-for-bit reproducible, and with 9 test
+  misconceptions, one item moves macro-F1 by about 0.1. This is why only the five-round mean
+  ± sd is a result.
+
 ## Cost
 
-Each run takes about 70 min of training and about 50 min of scoring, on an L4 at about
-2.7 Colab compute units per hour. Five rounds × three variants is about 30 GPU hours. This
-is within the proposal's 80-hour budget.
+On an L4 (about 2.7 Colab compute units per hour), each run takes:
+
+- about 70 min of training;
+- about 15 min of scoring (3 epochs × 269 items).
+
+Five rounds × three variants is about 21 GPU hours, within the proposal's 80-hour budget.
