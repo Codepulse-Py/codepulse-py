@@ -134,12 +134,21 @@ epoch and the last epoch are scored on the test fold.
 | Round | Val macro-F1 (e1 / e2 / e3) | Chosen | Test, chosen | Test, e3 | Baseline A | Baseline B |
 |---|---|---|---:|---:|---:|---:|
 | 0 | 0.354 / 0.283 / 0.310 | e1 | 0.333 | 0.233 | 0.490 | 0.593 |
+| 1 | 0.583 / 0.464 / 0.464 | e1 | 0.133 | 0.200 | 0.480 | 0.357 |
+| 2 | 0.372 / 0.376 / 0.238 | e2 | 0.512 | 0.310 | 0.512 | 0.583 |
+| 3 | 0.282 / 0.303 / 0.259 | e2 | 0.347 | 0.350 | 0.312 | 0.435 |
+| **Mean ± sd (4 of 5)** | | | **0.332 ± 0.155** | 0.273 ± 0.069 | 0.449 | 0.492 |
 
-Round 0: training took 72.7 min on an L4 (mean loss 0.073), and scoring took about 15 min.
+Round 4 is still to run. Training took 72–76 min per round on an L4 (mean loss 0.07–0.11).
 
-- **Earliest epoch chosen.** Validation picks epoch 1. Later epochs score no better on
-  validation and worse on test, which fits the over-fitting seen in the pilot.
-- **Epoch 3 differs from the pilot.** It scores 0.233 here against 0.333 in the pilot: one
+- **Epoch choice.** Validation picks epoch 1 or 2, never epoch 3. Across rounds the chosen
+  epoch scores better on test than the last epoch (0.332 against 0.273), which fits the
+  over-fitting seen in the pilot.
+- **Against the baselines.** Round 3 beats Baseline A (0.347 against 0.312), and round 2 ties it.
+  On average the model is still below both baselines.
+- **Weak classes.** `indentation_scope` is missed in every round, and most errors in rounds
+  2 and 3 are false alarms rather than misses.
+- **Round 0, epoch 3 differs from the pilot.** It scores 0.233 here against 0.333 in the pilot: one
   `identity_literal` item flips. GPU training is not bit-for-bit reproducible, and with 9 test
   misconceptions, one item moves macro-F1 by about 0.1. This is why only the five-round mean
   ± sd is a result.
