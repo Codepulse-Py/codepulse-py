@@ -126,7 +126,7 @@ The pilot's outputs are kept in Drive as `pilot_fold0_fusion`. Round 0 is then r
 with per-epoch adapters, so all five rounds use the same procedure. GPU training is not
 bit-for-bit reproducible, so its epoch-3 numbers may differ slightly from the pilot's.
 
-## Results so far: fusion variant
+## Results: fusion variant
 
 Each round trains 3 epochs. The epoch is chosen on the validation fold, and both the chosen
 epoch and the last epoch are scored on the test fold.
@@ -147,7 +147,7 @@ Paired over the five rounds, the fine-tuned model (epoch chosen on validation) i
 distinguishable from zero with five rounds (paired t ≈ −0.4 and −1.3).
 
 - **Epoch choice.** Validation picks epoch 1 or 2, never epoch 3. Across rounds the chosen
-  epoch scores better on test than the last epoch (0.332 against 0.273), which fits the
+  epoch scores better on test than the last epoch (0.389 against 0.285), which fits the
   over-fitting seen in the pilot.
 - **Against the baselines.** The model beats both baselines in round 4 (0.618), beats
   Baseline A in round 3 and ties it in round 2. It is below both in rounds 0 and 1.
@@ -160,11 +160,45 @@ distinguishable from zero with five rounds (paired t ≈ −0.4 and −1.3).
   misconceptions, one item moves macro-F1 by about 0.1. This is why only the five-round mean
   ± sd is a result.
 
+## Results: AST-only variant (ablation)
+
+Same recipe, folds and scoring as the fusion variant. Only the prompt changes: it holds the
+code features and no keystroke behaviour. The test items are the same as for fusion in every
+round, so the two variants are compared round by round.
+
+| Round | Val macro-F1 (e1 / e2 / e3) | Chosen | Test, chosen | Test, e3 | Baseline A | Baseline B |
+|---|---|---|---:|---:|---:|---:|
+| 0 | 0.417 / 0.333 / 0.283 | e1 | 0.248 | 0.314 | 0.490 | 0.593 |
+| 1 | 0.790 / 0.394 / 0.394 | e1 | 0.283 | 0.354 | 0.480 | 0.357 |
+| 2 | 0.372 / 0.542 / 0.479 | e2 | 0.431 | 0.544 | 0.512 | 0.583 |
+| 3 | 0.282 / 0.376 / 0.381 | e3 | 0.367 | 0.367 | 0.312 | 0.435 |
+| 4 | 0.203 / 0.548 / 0.348 | e2 | 0.282 | 0.413 | 0.358 | 0.450 |
+| **Mean ± sd (5 rounds)** | | | **0.322 ± 0.075** | 0.398 ± 0.089 | 0.430 | 0.484 |
+
+Training took 33–36 min per round on an L4 (mean loss 0.08–0.11). The prompts are about
+half as long as the fusion prompts.
+
+- **Against the baselines.** With the epoch chosen on validation, AST-only is 0.108 ± 0.116
+  below Baseline A (paired t ≈ −2.1) and 0.162 ± 0.112 below Baseline B (t ≈ −3.2). It beats
+  Baseline A only in round 3.
+- **Against fusion.** With the chosen epoch, fusion is 0.067 ± 0.179 above AST-only (t ≈ 0.8).
+  Fusion is ahead in rounds 0, 2 and 4, and behind in rounds 1 and 3. Five rounds cannot
+  separate them.
+- **Epoch choice runs the other way.** For AST-only the last epoch beats the chosen epoch on
+  test (0.398 against 0.322), the reverse of fusion. At the last epoch AST-only is ahead of
+  fusion in every round (by 0.114 ± 0.083, t ≈ −3.1). Validation macro-F1 rests on 7–16
+  positives per round, so it is a noisy guide to the epoch. Both numbers are reported, and the
+  rule (choose on validation) is the one fixed before the runs.
+- **Per class (chosen epochs, five rounds summed, TP / FP / FN).** `self_confusion` 15 / 9 / 2,
+  `int_division` 12 / 10 / 6, `indentation_scope` 1 / 5 / 10, `identity_literal` 0 / 2 / 2,
+  `global_local` 0 / 3 / 7. Against fusion, AST-only misses more `indentation_scope` (10
+  against 7 FN) and both `identity_literal` items. `global_local` is not found by either.
+
 ## Cost
 
 On an L4 (about 2.7 Colab compute units per hour), each run takes:
 
-- about 70 min of training;
-- about 15 min of scoring (3 epochs × 269 items).
+- about 70–75 min of training for fusion, about 35 min for AST-only;
+- about 7–15 min of scoring (3 epochs × about 270 items; the prompt is read once per item).
 
 Five rounds × three variants is about 21 GPU hours, within the proposal's 80-hour budget.
