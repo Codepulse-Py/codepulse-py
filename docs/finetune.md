@@ -137,17 +137,24 @@ epoch and the last epoch are scored on the test fold.
 | 1 | 0.583 / 0.464 / 0.464 | e1 | 0.133 | 0.200 | 0.480 | 0.357 |
 | 2 | 0.372 / 0.376 / 0.238 | e2 | 0.512 | 0.310 | 0.512 | 0.583 |
 | 3 | 0.282 / 0.303 / 0.259 | e2 | 0.347 | 0.350 | 0.312 | 0.435 |
-| **Mean ± sd (4 of 5)** | | | **0.332 ± 0.155** | 0.273 ± 0.069 | 0.449 | 0.492 |
+| 4 | 0.470 / 0.229 / 0.200 | e1 | 0.618 | 0.330 | 0.358 | 0.450 |
+| **Mean ± sd (5 rounds)** | | | **0.389 ± 0.186** | 0.285 ± 0.065 | 0.430 | 0.484 |
 
-Round 4 is still to run. Training took 72–76 min per round on an L4 (mean loss 0.07–0.11).
+Training took 72–76 min per round on an L4 (mean loss 0.07–0.11).
+
+Paired over the five rounds, the fine-tuned model (epoch chosen on validation) is
+0.041 ± 0.226 below Baseline A and 0.095 ± 0.169 below Baseline B. Neither gap is
+distinguishable from zero with five rounds (paired t ≈ −0.4 and −1.3).
 
 - **Epoch choice.** Validation picks epoch 1 or 2, never epoch 3. Across rounds the chosen
   epoch scores better on test than the last epoch (0.332 against 0.273), which fits the
   over-fitting seen in the pilot.
-- **Against the baselines.** Round 3 beats Baseline A (0.347 against 0.312), and round 2 ties it.
-  On average the model is still below both baselines.
-- **Weak classes.** `indentation_scope` is missed in every round, and most errors in rounds
-  2 and 3 are false alarms rather than misses.
+- **Against the baselines.** The model beats both baselines in round 4 (0.618), beats
+  Baseline A in round 3 and ties it in round 2. It is below both in rounds 0 and 1.
+- **Per class (chosen epochs, five rounds summed, TP / FP / FN).** `int_division` 14 / 13 / 4,
+  `self_confusion` 12 / 11 / 5, `indentation_scope` 4 / 9 / 7, `identity_literal` 2 / 2 / 0,
+  `global_local` 0 / 4 / 7. `global_local` is never found, and in later rounds most errors
+  are false alarms rather than misses.
 - **Round 0, epoch 3 differs from the pilot.** It scores 0.233 here against 0.333 in the pilot: one
   `identity_literal` item flips. GPU training is not bit-for-bit reproducible, and with 9 test
   misconceptions, one item moves macro-F1 by about 0.1. This is why only the five-round mean
