@@ -194,11 +194,55 @@ half as long as the fusion prompts.
   `global_local` 0 / 3 / 7. Against fusion, AST-only misses more `indentation_scope` (10
   against 7 FN) and both `identity_literal` items. `global_local` is not found by either.
 
+## Results: behaviour-only variant (ablation)
+
+Same recipe, folds, items and scoring. The prompt holds the keystroke-behaviour features and
+no code features.
+
+| Round | Val macro-F1 (e1 / e2 / e3) | Chosen | Test, chosen | Test, e3 | Baseline A | Baseline B |
+|---|---|---|---:|---:|---:|---:|
+| 0 | 0.000 / 0.003 / 0.271 | e3 | 0.000 | 0.000 | 0.490 | 0.593 |
+| 1 | 0.000 / 0.000 / 0.000 | e1 | 0.000 | 0.000 | 0.480 | 0.357 |
+| 2 | 0.001 / 0.143 / 0.111 | e2 | 0.002 | 0.003 | 0.512 | 0.583 |
+| 3 | 0.000 / 0.000 / 0.000 | e1 | 0.000 | 0.133 | 0.312 | 0.435 |
+| 4 | 0.000 / 0.000 / 0.000 | e2 | 0.002 | 0.133 | 0.358 | 0.450 |
+| **Mean ± sd (5 rounds)** | | | **0.001 ± 0.001** | 0.054 ± 0.072 | 0.430 | 0.484 |
+
+Training took 49–52 min per round on an L4. The final training loss (0.18–0.26) is about
+twice that of the other variants: the model cannot fit the labels from behaviour alone.
+
+- **No usable signal.** With the chosen epoch, behaviour-only is 0.429 ± 0.089 below
+  Baseline A (paired t ≈ −10.8) and 0.483 ± 0.101 below Baseline B (t ≈ −10.6).
+- **What the model does.** Over the five chosen epochs it flags 82 of 668 test items, and 11 of
+  the 82 are the right misconception. 66 of the flags fall on NONE items, which stand for many
+  students in the population weights, so macro-F1 stays near 0. In rounds 1 and 3 it flags
+  nothing. The epoch-3 scores of 0.133 in rounds 3 and 4 each come from one or two correct items.
+- **Round 0** has no `global_local` item in its training split for this variant.
+
+## Variant comparison
+
+Test macro-F1, epoch chosen on validation, mean ± sd over the same five rounds and items:
+
+| Variant | Prompt | Test macro-F1 | − Baseline A | − Baseline B |
+|---|---|---:|---:|---:|
+| Fusion | code + behaviour | 0.389 ± 0.186 | −0.041 ± 0.226 | −0.095 ± 0.169 |
+| AST-only | code | 0.322 ± 0.075 | −0.108 ± 0.116 | −0.162 ± 0.112 |
+| Behaviour-only | behaviour | 0.001 ± 0.001 | −0.429 ± 0.089 | −0.483 ± 0.101 |
+| Baseline A (rules) | | 0.430 | | |
+| Baseline B (XGBoost) | | 0.484 | | |
+
+- The code features carry the signal. Behaviour alone does not separate the classes.
+- Adding behaviour to code (fusion against AST-only) gains 0.067 ± 0.179 with the chosen epoch.
+  That is not distinguishable with five rounds, and at the last epoch the order reverses.
+- Fusion is the only fine-tuned variant whose gap to the baselines is not distinguishable
+  from zero.
+
 ## Cost
 
 On an L4 (about 2.7 Colab compute units per hour), each run takes:
 
-- about 70–75 min of training for fusion, about 35 min for AST-only;
-- about 7–15 min of scoring (3 epochs × about 270 items; the prompt is read once per item).
+- about 70–75 min of training for fusion, about 35 min for AST-only, about 50 min for
+  behaviour-only;
+- about 7–10 min of scoring (3 epochs × about 270 items; the prompt is read once per item).
 
-Five rounds × three variants is about 21 GPU hours, within the proposal's 80-hour budget.
+The 15 runs and the pilot took about 17 GPU hours, within the proposal's 80-hour budget.
