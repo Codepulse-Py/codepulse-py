@@ -1,17 +1,18 @@
-"""Socket.IO endpoint: authenticated clients send event batches and get an acknowledgement (#20)."""
+"""Socket.IO endpoint: authenticated clients send event batches (#20) and run programs (#22)."""
 
 from __future__ import annotations
 
 import logging
+import uuid
 from collections.abc import Callable
 
 import socketio
 from pydantic import ValidationError
 
-from backend.app import ingest
+from backend.app import ingest, sandbox
 from backend.app.db import Database
 from backend.app.ingest import IngestError
-from backend.app.schemas import BATCH
+from backend.app.schemas import BATCH, RUN, RunIn
 
 log = logging.getLogger(__name__)
 MAX_MESSAGE_BYTES = 1_000_000
@@ -32,6 +33,8 @@ def create_sio(get_db: Callable[[], Database | None], origins: list[str]) -> soc
         # database before batch 1 and be refused as a gap.
         async_handlers=False,
     )
+
+    running: set[uuid.UUID] = set()  # sessions with a program running
 
     @sio.event
     async def connect(sid, environ, auth):
@@ -64,5 +67,37 @@ def create_sio(get_db: Callable[[], Database | None], origins: list[str]) -> soc
             log.exception("storing a batch failed (session %s)", session_id)
             return {"ok": False, "error": "server_error"}
         return {"ok": True, "stored": stored, "last_id": last_id}
+
+    @sio.event
+    async def run(sid, data=None):
+        """Start a program. The result follows as a ``run_end`` event."""
+        try:
+            request = RUN.validate_python(data)
+        except ValidationError as e:
+            return {"ok": False, "error": "invalid", "problems": _problems(e)}
+        session_id = (await sio.get_session(sid))["session_id"]
+        try:
+            await ingest.resume_point(get_db(), session_id)  # refuses a closed session
+        except IngestError as e:
+            return {"ok": False, "error": e.code}
+        except Exception:
+            log.exception("starting a run failed (session %s)", session_id)
+            return {"ok": False, "error": "server_error"}
+        if session_id in running:
+            return {"ok": False, "error": "already_running"}
+        running.add(session_id)
+        # In the background: this client's keystroke batches wait for its handlers to return.
+        sio.start_background_task(_run, sid, session_id, request)
+        return {"ok": True}
+
+    async def _run(sid: str, session_id: uuid.UUID, request: RunIn) -> None:
+        try:
+            result = {"ok": True, **await sandbox.run(request)}
+        except sandbox.SandboxError as e:
+            log.error("the sandbox did not run a program: %s", e)
+            result = {"ok": False, "error": "sandbox_unavailable"}
+        finally:
+            running.discard(session_id)
+        await sio.emit("run_end", {"id": request.id, **result}, to=sid)
 
     return sio

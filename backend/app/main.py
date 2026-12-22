@@ -79,7 +79,7 @@ def health() -> dict:
         "deps": {
             "database": bool(os.getenv("DATABASE_URL")),
             "redis": bool(os.getenv("REDIS_URL")),
-            "sandbox": bool(os.getenv("SANDBOX_URL")),
+            "sandbox": bool(os.getenv("SANDBOX_SOCKET")),
             "llm": bool(os.getenv("LLM_URL")),
         },
     }

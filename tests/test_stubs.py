@@ -7,7 +7,6 @@ from http.server import ThreadingHTTPServer
 import pytest
 
 from models.serving import vllm_stub
-from sandbox import server as sandbox_server
 
 
 @pytest.fixture
@@ -31,13 +30,8 @@ def _get(url):
         return resp.status, json.loads(resp.read())
 
 
-def test_sandbox_health(serve):
-    base = serve(sandbox_server.Handler)
-    assert _get(f"{base}/health") == (200, {"status": "ok", "service": "sandbox"})
-
-
-def test_sandbox_unknown_route(serve):
-    base = serve(sandbox_server.Handler)
+def test_unknown_route(serve):
+    base = serve(vllm_stub.Handler)
     with pytest.raises(urllib.error.HTTPError) as exc:
         _get(f"{base}/nope")
     assert exc.value.code == 404
