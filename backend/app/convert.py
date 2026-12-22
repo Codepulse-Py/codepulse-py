@@ -1,0 +1,30 @@
+"""Stored live events -> the replay events every algorithm in this repo reads (#20, for #23).
+
+Not imported by the API itself: ``replay`` needs pandas, which the API image does not carry.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+
+from backend.app.db import StoredEvent
+from replay.engine import Edit
+from replay.progsnap import Event
+
+KINDS = {"edit": "edit", "run_start": "run"}  # the rest is "other", as in the 2021 loader
+
+
+def to_replay_events(rows: Iterable[StoredEvent]) -> list[Event]:
+    """``rows`` in event-id order.
+
+    A student's clock can step backwards, and replay needs time order. The event id is the true
+    order, so a timestamp earlier than one before it is raised to that one.
+    """
+    out, clock = [], 0
+    for r in rows:
+        clock = max(clock, r.t_ms)
+        edit = None
+        if r.kind == "edit":
+            edit = Edit(r.event_id, r.data["offset"], r.data["insert"], r.data["delete"])
+        out.append(Event(r.event_id, clock, r.file, KINDS.get(r.kind, "other"), edit=edit))
+    return out

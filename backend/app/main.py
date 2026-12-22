@@ -1,14 +1,74 @@
-"""CodePulse-Py API stub.
+"""CodePulse-Py API: sessions and consent over REST, keystroke events over Socket.IO (#20).
 
-Event ingestion (Socket.IO, 100 ms batches) lands in #20; this only exposes a
-health endpoint so the Compose stack and CI have something to probe.
+See docs/ingest.md for the protocol.
 """
 
 import os
+import uuid
+from contextlib import asynccontextmanager
+from typing import Annotated
 
-from fastapi import FastAPI
+import socketio
+from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="CodePulse-Py API", version="0.1.0")
+from backend.app import ingest
+from backend.app.db import Database
+from backend.app.ingest import IngestError
+from backend.app.schemas import SessionIn, SessionOut
+from backend.app.sockets import create_sio
+
+ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    url = os.getenv("DATABASE_URL")
+    if url:
+        db = Database(url)
+        await db.create_tables()
+        app.state.db = db
+    yield
+    if url:
+        app.state.db = None
+        await db.close()
+
+
+app = FastAPI(title="CodePulse-Py API", version="0.2.0", lifespan=lifespan)
+app.state.db = None
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ORIGINS,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+sio = create_sio(lambda: app.state.db, ORIGINS)
+app.mount("/socket.io", socketio.ASGIApp(sio, socketio_path="socket.io"))
+
+
+def get_db() -> Database:
+    if app.state.db is None:
+        raise HTTPException(503, "no database configured")
+    return app.state.db
+
+
+Db = Annotated[Database, Depends(get_db)]
+
+
+async def own_session(
+    session_id: str, db: Db, authorization: Annotated[str, Header()] = ""
+) -> uuid.UUID:
+    """The session in the path, if the bearer token is that session's token."""
+    scheme, _, token = authorization.partition(" ")
+    try:
+        if scheme.lower() != "bearer":
+            raise IngestError("unauthorized")
+        return await ingest.authenticate(db, session_id, token)
+    except IngestError as e:
+        raise HTTPException(401, e.code) from None
+
+
+OwnSession = Annotated[uuid.UUID, Depends(own_session)]
 
 
 @app.get("/health")
@@ -23,3 +83,22 @@ def health() -> dict:
             "llm": bool(os.getenv("LLM_URL")),
         },
     }
+
+
+@app.post("/api/sessions", status_code=201)
+async def start_session(req: SessionIn, db: Db) -> SessionOut:
+    """Open a session. Consent is part of the request: without it nothing is recorded."""
+    session_id, token = await ingest.create_session(db, req)
+    return SessionOut(session_id=str(session_id), token=token)
+
+
+@app.post("/api/sessions/{session_id}/end")
+async def end_session(session_id: OwnSession, db: Db) -> dict:
+    await ingest.end_session(db, session_id)
+    return {"ended": True}
+
+
+@app.post("/api/sessions/{session_id}/withdraw")
+async def withdraw_consent(session_id: OwnSession, db: Db) -> dict:
+    """Withdraw consent: the session's events are deleted and it accepts no more."""
+    return {"withdrawn": True, "events_deleted": await ingest.withdraw(db, session_id)}

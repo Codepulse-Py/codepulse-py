@@ -26,6 +26,13 @@ ruff check . && ruff format --check .
 pytest
 ```
 
+The ingest tests need a throwaway PostgreSQL (their tables are dropped) and are skipped without one:
+
+```bash
+docker run -d --rm --name ingest-test -e POSTGRES_USER=test -e POSTGRES_PASSWORD=test -p 127.0.0.1:55432:5432 postgres:15-alpine
+TEST_DATABASE_URL=postgresql://test:test@127.0.0.1:55432/test pytest tests/test_ingest.py
+```
+
 ## Data
 
 The Edwards 2019 and 2021 CS1 keystroke datasets live under the git-ignored `data/raw/`. See [docs/data.md](docs/data.md) for setup, schema and known issues, then check your copy with:
@@ -98,4 +105,4 @@ python scripts/annotate.py prepare && python scripts/annotate.py serve --annotat
 docker compose up --build
 ```
 
-Starts `api` (:8000), `frontend` (:5173), `postgres:15` (:5432), `redis:7` (:6379), `sandbox` and a CPU `vllm` stand-in (:8200). All app services are stubs that answer `GET /health`. Copy `.env.example` to `.env` to override database credentials.
+Starts `api` (:8000), `frontend` (:5173), `postgres:15` (:5432), `redis:7` (:6379), `sandbox` and a CPU `vllm` stand-in (:8200). The `api` service stores live keystroke events (see [docs/ingest.md](docs/ingest.md)); the other app services are still stubs that answer `GET /health`. Copy `.env.example` to `.env` to override database credentials.
