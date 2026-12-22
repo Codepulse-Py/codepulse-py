@@ -1,4 +1,4 @@
-# CodePulse-Py local stack (§6.8). `docker compose up` should bring all six up healthy.
+# CodePulse-Py local stack (§6.8). `docker compose up` should bring everything up healthy.
 # The vllm service is still a stub.
 name: codepulse
 
@@ -18,7 +18,7 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-codepulse}:${POSTGRES_PASSWORD:-codepulse}@postgres:5432/${POSTGRES_DB:-codepulse}
       REDIS_URL: redis://redis:6379/0
       SANDBOX_SOCKET: /run/sandbox/sandbox.sock
-      LLM_URL: http://vllm:8200/v1
+      LLM_URL: ${LLM_URL:-http://vllm:8200/v1}
     volumes:
       - sandbox-socket:/run/sandbox:ro
     depends_on:
@@ -35,6 +35,23 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped
+
+  # Looks for misconceptions while students work (docs/pipeline.md).
+  worker:
+    build:
+      context: .
+      dockerfile: backend/worker/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-codepulse}:${POSTGRES_PASSWORD:-codepulse}@postgres:5432/${POSTGRES_DB:-codepulse}
+      REDIS_URL: redis://redis:6379/0
+      LLM_URL: ${LLM_URL:-http://vllm:8200/v1}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5-coder-7b-stub}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-30}
+      CONFIDENCE_THRESHOLD: ${CONFIDENCE_THRESHOLD:-0.75}
+    depends_on:
+      api:  # it creates the tables
+        condition: service_healthy
     restart: unless-stopped
 
   frontend:

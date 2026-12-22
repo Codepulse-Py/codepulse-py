@@ -1,0 +1,160 @@
+"""What the live pipeline asks the model, and when (#23). No database, queue or network here.
+
+The question is the one the model was trained on (docs/fusion_dataset.md): for each *persistent*
+detector episode, once, 30 s after the pattern first appeared, does the student hold the
+misconception? The states, features, detectors, episodes and prompt are the offline code.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Collection
+from dataclasses import dataclass, replace
+
+import pandas as pd
+
+from annotation.content import CONTEXT_MS, session_content
+from backend.app.convert import to_replay_events
+from backend.app.db import StoredEvent
+from detectors import StructuralAnalyzer
+from features.windows import STRIDE_MS, RunOutcome, session_windows
+from mining.episodes import Episode, EpisodeTracker
+from models.fusion_data import SYSTEM, prompt
+from replay.engine import FileState
+from replay.progsnap import Event
+
+# An answer later than this helps nobody: the model was down, or events arrived after a long
+# time offline.
+MAX_LATE_MS = 5 * 60_000
+
+Key = tuple[int, str, str, str]  # (start of the episode in ms, file, detector, rule)
+
+
+@dataclass(frozen=True)
+class Candidate:
+    key: Key
+    line: int
+    present: bool  # is the pattern still in the code?
+    messages: list[dict]  # the chat prompt
+
+
+@dataclass(frozen=True)
+class Step:
+    ready: list[Candidate]
+    next_ms: int | None  # when to look again even if the student does nothing
+
+
+def decision_ms(t0: int, start_ms: int) -> int:
+    """End of the first window that ends at least 30 s after the start of the episode."""
+    return t0 + math.ceil((start_ms + CONTEXT_MS - t0) / STRIDE_MS) * STRIDE_MS
+
+
+def _window(rows: list[dict], since: int, until: int) -> dict:
+    """The first window ending in [since, until]. Empty if the student did nothing in it."""
+    return next((r for r in rows if since <= r["window_end_ms"] <= until), {})
+
+
+class LiveSession:
+    """One session as far as it has been read. Running the detectors on every code state is the
+    slow part, so it is done once per event and the result is kept."""
+
+    def __init__(self) -> None:
+        self.last_id = 0
+        self.behind_ms = 0  # server clock minus student clock; set by the worker
+        self.events: list[Event] = []
+        self.runs: dict[int, RunOutcome] = {}
+        self._t0: int | None = None  # first activity: the windows are counted from here
+        self._run_start: int | None = None
+        self._files: dict[str, FileState] = {}
+        self._analyzer = StructuralAnalyzer()
+        self._tracker = EpisodeTracker("", "")
+
+    def feed(self, rows: list[StoredEvent]) -> None:
+        """The session's next events, in event-id order."""
+        if not rows:
+            return
+        events = to_replay_events(rows, self.events[-1].timestamp if self.events else 0)
+        # As ``replay_session``: a code state is settled after its last edit at one timestamp.
+        last_edit = {(e.file, e.timestamp): i for i, e in enumerate(events) if e.kind == "edit"}
+        for i, (row, e) in enumerate(zip(rows, events, strict=True)):
+            if self._t0 is None and e.kind in ("edit", "run"):
+                self._t0 = e.timestamp
+            if e.kind == "edit":
+                state = self._files.setdefault(e.file, FileState())
+                state.apply(e.edit)
+                if last_edit[(e.file, e.timestamp)] == i:
+                    found = self._analyzer.analyse(e.file, state.text)
+                    self._tracker.observe(e, e.file, state.text, found.findings)
+                    # The 2021 logs have this for every edit, and a feature is made from it.
+                    events[i] = replace(e, compilable=found.parsed)
+            elif row.kind == "run_start":
+                self._run_start = e.timestamp
+            elif row.kind == "run_end" and self._run_start is not None:
+                # Read as ``features.run_outcomes`` reads the 2021 logs.
+                code = row.data["exit_code"]
+                self.runs[self._run_start] = RunOutcome(
+                    code == 1, code not in (0, 1), row.data["error_type"], e.timestamp
+                )
+                self._run_start = None
+        self.events += events
+        self.last_id = rows[-1].event_id
+
+    def _episodes(self, now: int) -> list[Episode]:
+        """As ``mine_session``, but a pattern still in the code has lasted until ``now``."""
+        runs = [e.timestamp for e in self.events if e.kind == "run"]
+        out = []
+        for ep in [*self._tracker.closed, *self._tracker.open.values()]:
+            end = ep.end_ms or max(ep.start_ms, now if ep.absent_since is None else ep.absent_since)
+            during = sum(ep.start_ms <= t <= end for t in runs)
+            out.append(replace(ep, end_ms=end, runs_during=during))
+        return out
+
+    def step(self, now: int, decided: Collection[Key] = ()) -> Step:
+        """Episodes to ask the model about at ``now``, on the clock of the events."""
+        if self._t0 is None:
+            return Step([], None)
+        now = max(now, self.events[-1].timestamp)
+        ready: list[tuple[Episode, int]] = []
+        later: list[int] = []
+        for ep in self._episodes(now):
+            due = decision_ms(self._t0, ep.start_ms)
+            if (ep.start_ms, ep.file, ep.detector, ep.rule) in decided or now - due > MAX_LATE_MS:
+                continue
+            if due > now:
+                later.append(due)
+            elif ep.persistent:
+                ready.append((ep, due))
+        candidates = self._candidates(ready, now) if ready else []
+        return Step(candidates, min(later, default=None))
+
+    def _candidates(self, ready: list[tuple[Episode, int]], now: int) -> list[Candidate]:
+        items = pd.DataFrame(
+            {
+                "item_id": "",
+                "kind": "candidate",
+                "cohort": "live",
+                "file": [ep.file for ep, _ in ready],
+                "detector": [ep.detector for ep, _ in ready],
+                "rule": [ep.rule for ep, _ in ready],
+                "anchor_ms": [ep.start_ms for ep, _ in ready],
+            }
+        )
+        contents = session_content(items, self.events, self.runs)
+        rows = session_windows("", "", self.events, self.runs, now=now)
+        out = []
+        for (ep, due), item in zip(ready, contents, strict=True):
+            at = _window(rows, ep.start_ms, ep.start_ms + STRIDE_MS)
+            post = _window(rows, ep.start_ms + CONTEXT_MS, due)
+            user = prompt(item, at, post, "fusion")
+            out.append(
+                Candidate(
+                    key=(ep.start_ms, ep.file, ep.detector, ep.rule),
+                    line=ep.line,
+                    present=ep.absent_since is None,
+                    messages=[
+                        {"role": "system", "content": SYSTEM},
+                        {"role": "user", "content": user},
+                    ],
+                )
+            )
+        return out

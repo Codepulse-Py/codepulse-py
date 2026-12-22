@@ -9,7 +9,7 @@ import uuid
 
 from sqlalchemy import delete, func, insert, select
 
-from backend.app.db import CodingSession, Consent, Database, StoredEvent
+from backend.app.db import CodingSession, Consent, Database, Detection, StoredEvent
 from backend.app.schemas import Batch, SessionIn
 
 COMMON = {"id", "t", "file", "kind"}
@@ -123,10 +123,12 @@ async def end_session(db: Database, session_id: uuid.UUID) -> None:
 
 
 async def withdraw(db: Database, session_id: uuid.UUID) -> int:
-    """Withdraw consent: delete the session's events and close it. Returns events deleted."""
+    """Withdraw consent: delete the session's events and what was concluded from them, and close it.
+    Returns events deleted."""
     async with db.session.begin() as s:
         row, consent = await _load(s, session_id, lock=True)
         gone = await s.execute(delete(StoredEvent).where(StoredEvent.session_id == session_id))
+        await s.execute(delete(Detection).where(Detection.session_id == session_id))
         if consent.withdrawn_at is None:
             consent.withdrawn_at = func.now()
         if row.ended_at is None:

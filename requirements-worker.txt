@@ -1,0 +1,3 @@
+# The analysis worker (#23): the API's dependencies, and pandas for the offline pipeline code.
+-r requirements.txt
+pandas==3.0.6

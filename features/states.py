@@ -133,3 +133,20 @@ def label(events: list[Event], run_end: dict[int, int] | None = None) -> list[In
             state = _by_gap(end - start)
         out.append(Interval(start, end, state))
     return out
+
+
+def open_intervals(last: Event, run_end: dict[int, int], now: int) -> list[Interval]:
+    """The interval still going on at ``now``, after the session's last activity (live only, #23).
+
+    Its state is judged by its length so far. Offline the next event is known, so a pause that has
+    just begun may be labelled there by the longer pause it became.
+    """
+    start, out = last.timestamp, []
+    end = now + 1  # it has not ended yet, so it must not count as a finished pause
+    if last.kind == "run":
+        stop = min(end, run_end.get(start, end))
+        out.append(Interval(start, stop, "RUNNING"))
+        start = stop
+    if start < end:
+        out.append(Interval(start, end, _by_gap(end - start)))
+    return out
