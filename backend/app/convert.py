@@ -14,13 +14,13 @@ from replay.progsnap import Event
 KINDS = {"edit": "edit", "run_start": "run"}  # the rest is "other", as in the 2021 loader
 
 
-def to_replay_events(rows: Iterable[StoredEvent]) -> list[Event]:
-    """``rows`` in event-id order.
+def to_replay_events(rows: Iterable[StoredEvent], clock: int = 0) -> list[Event]:
+    """``rows`` in event-id order; ``clock`` is the time of the event before them, if any.
 
     A student's clock can step backwards, and replay needs time order. The event id is the true
     order, so a timestamp earlier than one before it is raised to that one.
     """
-    out, clock = [], 0
+    out = []
     for r in rows:
         clock = max(clock, r.t_ms)
         edit = None

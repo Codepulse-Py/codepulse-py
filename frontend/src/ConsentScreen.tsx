@@ -30,7 +30,8 @@ export function ConsentScreen({ onStart }: { onStart: (s: Session) => void }) {
       <h1>Before you start</h1>
       <p>
         CodePulse-Py is a research project about how people learn Python. While you work in this
-        editor, it records how you write your code.
+        editor, it records how you write your code. A computer program, including an AI model run by
+        the project, checks the recording for common misunderstandings.
       </p>
       <h2>What is recorded</h2>
       <ul>

@@ -3,5 +3,6 @@ asyncpg==0.32.0
 fastapi==0.141.1
 pydantic==2.13.5
 python-socketio==5.20.0
+redis==8.2.1
 sqlalchemy[asyncio]==2.1.10
 uvicorn[standard]==0.53.0

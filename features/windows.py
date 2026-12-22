@@ -24,7 +24,7 @@ from dataclasses import dataclass
 
 from detectors import REGISTRY
 from detectors.analyzer import parse, run_detectors
-from features.states import PASTE_CHARS, STATES, activity, label
+from features.states import PASTE_CHARS, STATES, activity, label, open_intervals
 from replay.engine import FileState
 from replay.progsnap import Event
 
@@ -120,13 +120,21 @@ def session_windows(
     assignment: str,
     events: list[Event],
     runs: dict[int, RunOutcome] | None = None,
+    now: int | None = None,
 ) -> list[dict]:
-    """One feature row per active window of a session (events in replay order)."""
+    """One feature row per active window of a session (events in replay order).
+
+    ``now`` is given for a session that is still going on: the time since its last activity then
+    counts towards the states.
+    """
     runs = runs or {}
     acts = activity(events)
     if not acts:
         return []
-    intervals = label(events, {t: r.end_ms for t, r in runs.items() if r.end_ms is not None})
+    run_end = {t: r.end_ms for t, r in runs.items() if r.end_ms is not None}
+    intervals = label(events, run_end)
+    if now is not None:
+        intervals += open_intervals(acts[-1], run_end, now)
     i_start = [iv.start_ms for iv in intervals]
     i_end = [iv.end_ms for iv in intervals]
     ts = [e.timestamp for e in acts]

@@ -15,8 +15,9 @@ import pytest
 import socketio
 import uvicorn
 from pydantic import ValidationError
+from redis.exceptions import ConnectionError as RedisConnectionError
 
-from backend.app import ingest, sandbox
+from backend.app import ingest, sandbox, sockets
 from backend.app.convert import to_replay_events
 from backend.app.db import Base, Database, StoredEvent
 from backend.app.main import app
@@ -27,7 +28,7 @@ from replay.progsnap import replay_session
 
 URL = os.getenv("TEST_DATABASE_URL")
 needs_db = pytest.mark.skipif(not URL, reason="TEST_DATABASE_URL is not set")
-CONSENT = {"accepted": True, "version": "2026-12"}
+CONSENT = {"accepted": True, "version": "2026-12b"}
 NEW = {"participant": "P01", "assignment": "Lab1", "consent": CONSENT}
 
 
@@ -189,7 +190,7 @@ def stored(s):
     "bad",
     [
         {"consent": None},
-        {"consent": {"accepted": False, "version": "2026-12"}},
+        {"consent": {"accepted": False, "version": "2026-12b"}},
         {"consent": {"accepted": True, "version": "old"}},
         {"participant": "student@example.com"},
         {"participant": "First Last"},
@@ -406,3 +407,71 @@ def test_runs_need_a_valid_request_and_an_open_session(server):
             assert ack == {"ok": False, "error": "consent_withdrawn"}
 
     asyncio.run(go())
+
+
+@needs_db
+def test_only_activity_asks_for_an_analysis(server, monkeypatch):
+    asked = []
+
+    class Queue:
+        async def active(self, session_id):
+            asked.append(str(session_id))
+
+    monkeypatch.setattr(app.state, "schedule", Queue())
+    s = start(server)
+    move = {"id": 1, "t": 1000, "file": "main.py", "kind": "cursor", "offset": 0}
+
+    async def go():
+        async with Client(server, s) as c:
+            assert (await c.send([move]))["ok"]
+            assert asked == []
+            assert (await c.send(typed("x = 1", first=2)))["ok"]
+            assert (await c.send(typed("x = 1", first=2)))["stored"] == 0  # a resend
+            await asyncio.sleep(0.1)
+
+    asyncio.run(go())
+    assert asked == [s["session_id"]]
+
+
+@needs_db
+@pytest.mark.parametrize("hangs", [True, False])
+def test_keystrokes_do_not_wait_for_redis(server, monkeypatch, hangs):
+    class Broken:
+        async def active(self, session_id):
+            if hangs:
+                await asyncio.sleep(3)
+            raise RedisConnectionError("down")
+
+    monkeypatch.setattr(app.state, "schedule", Broken())
+    s = start(server)
+
+    async def go():
+        async with Client(server, s) as c:
+            began = time.perf_counter()
+            assert (await c.send(typed("x = 1")))["last_id"] == 5
+            assert time.perf_counter() - began < 1
+
+    asyncio.run(go())
+
+
+@needs_db
+def test_an_analysis_is_asked_for_after_redis_is_back_without_more_typing(server, monkeypatch):
+    calls = []
+
+    class Recovering:
+        async def active(self, session_id):
+            calls.append(session_id)
+            if len(calls) < 3:
+                raise RedisConnectionError("down")
+
+    monkeypatch.setattr(app.state, "schedule", Recovering())
+    monkeypatch.setattr(sockets, "ASK_AGAIN_S", 0.05)
+    s = start(server)
+
+    async def go():
+        async with Client(server, s) as c:
+            assert (await c.send(typed("x")))["ok"]
+            await asyncio.sleep(0.5)
+
+    asyncio.run(go())
+    assert len(calls) == 3

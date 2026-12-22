@@ -5,7 +5,7 @@ import { io, type Socket } from "socket.io-client";
 import { type Ack, FLUSH_MS, Outbox } from "./outbox.ts";
 import { Recorder, type StreamEvent } from "./recorder.ts";
 
-export const CONSENT_VERSION = "2026-12"; // the server refuses any other
+export const CONSENT_VERSION = "2026-12b"; // the server refuses any other
 const SAVED = "codepulse.session";
 const ACK_MS = 5000;
 

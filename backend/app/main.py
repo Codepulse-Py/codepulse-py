@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.app import ingest
 from backend.app.db import Database
 from backend.app.ingest import IngestError
+from backend.app.schedule import Schedule
 from backend.app.schemas import SessionIn, SessionOut
 from backend.app.sockets import create_sio
 
@@ -28,7 +29,12 @@ async def lifespan(app: FastAPI):
         db = Database(url)
         await db.create_tables()
         app.state.db = db
+    if os.getenv("REDIS_URL"):
+        app.state.schedule = Schedule(os.environ["REDIS_URL"])
     yield
+    if app.state.schedule:
+        await app.state.schedule.close()
+        app.state.schedule = None
     if url:
         app.state.db = None
         await db.close()
@@ -36,13 +42,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="CodePulse-Py API", version="0.2.0", lifespan=lifespan)
 app.state.db = None
+app.state.schedule = None
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ORIGINS,
     allow_methods=["GET", "POST"],
     allow_headers=["Authorization", "Content-Type"],
 )
-sio = create_sio(lambda: app.state.db, ORIGINS)
+sio = create_sio(lambda: app.state.db, lambda: app.state.schedule, ORIGINS)
 app.mount("/socket.io", socketio.ASGIApp(sio, socketio_path="socket.io"))
 
 
