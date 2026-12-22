@@ -31,6 +31,8 @@ Every event has `id` (1, 2, 3, … within the session), `t` (client clock, ms si
 | `run_start` | |
 | `run_end` | `exit_code`, `error_type` |
 
+Running the program itself is described in [sandbox.md](sandbox.md).
+
 - **Offsets** are 0-based character offsets with `\n` line endings, as in the 2021 dataset.
   JavaScript counts UTF-16 units, so the editor must convert them when the text has emoji.
 - **Limits:** 500 events per batch, 100,000 characters per insert or delete, 1 MB per message.

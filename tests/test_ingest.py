@@ -16,7 +16,7 @@ import socketio
 import uvicorn
 from pydantic import ValidationError
 
-from backend.app import ingest
+from backend.app import ingest, sandbox
 from backend.app.convert import to_replay_events
 from backend.app.db import Base, Database, StoredEvent
 from backend.app.main import app
@@ -336,3 +336,73 @@ def test_ended_and_withdrawn_sessions_accept_nothing(server, action, error, left
     assert len(stored(s)) == left
     assert len(stored(other)) == 2  # another session is untouched
     assert post(server, s, action).status_code == 200  # repeating it is harmless
+
+
+# ---------------------------------------------------------------- runs (#22), sandbox faked
+
+RUN = {"id": 1, "entry": "main.py", "files": {"main.py": "print(1)"}}
+
+
+@needs_db
+def test_one_program_at_a_time_and_keystrokes_go_on(server, monkeypatch):
+    release = threading.Event()
+
+    async def fake(request):
+        await asyncio.to_thread(release.wait, 5)
+        return {"status": "ok", "exit_code": 0}
+
+    monkeypatch.setattr(sandbox, "run", fake)
+    s = start(server)
+
+    async def go():
+        async with Client(server, s) as c:
+            ends = asyncio.Queue()
+            c.sio.on("run_end", ends.put_nowait)
+            assert await c.sio.call("run", RUN, timeout=5) == {"ok": True}
+            again = await c.sio.call("run", RUN | {"id": 2}, timeout=5)
+            assert again == {"ok": False, "error": "already_running"}
+            assert (await c.send(typed("abc")))["ok"]
+            assert ends.empty()
+            release.set()
+            end = await asyncio.wait_for(ends.get(), 5)
+            assert end == {"id": 1, "ok": True, "status": "ok", "exit_code": 0}
+            assert await c.sio.call("run", RUN | {"id": 3}, timeout=5) == {"ok": True}
+            assert (await asyncio.wait_for(ends.get(), 5))["id"] == 3
+
+    asyncio.run(go())
+
+
+@needs_db
+@pytest.mark.parametrize("path", [None, "/nonexistent/sandbox.sock"])
+def test_an_unreachable_sandbox_is_reported(server, monkeypatch, path):
+    if path:
+        monkeypatch.setenv("SANDBOX_SOCKET", path)
+    else:
+        monkeypatch.delenv("SANDBOX_SOCKET", raising=False)
+    s = start(server)
+
+    async def go():
+        async with Client(server, s) as c:
+            ends = asyncio.Queue()
+            c.sio.on("run_end", ends.put_nowait)
+            for _ in range(2):  # the first failure does not block the second run
+                assert await c.sio.call("run", RUN, timeout=5) == {"ok": True}
+                end = await asyncio.wait_for(ends.get(), 5)
+                assert end == {"id": 1, "ok": False, "error": "sandbox_unavailable"}
+
+    asyncio.run(go())
+
+
+@needs_db
+def test_runs_need_a_valid_request_and_an_open_session(server):
+    s = start(server)
+
+    async def go():
+        async with Client(server, s) as c:
+            ack = await c.sio.call("run", RUN | {"entry": "../secret.py"}, timeout=5)
+            assert ack["error"] == "invalid" and "secret" not in str(ack)
+            assert (await asyncio.to_thread(post, server, s, "withdraw")).status_code == 200
+            ack = await c.sio.call("run", RUN, timeout=5)
+            assert ack == {"ok": False, "error": "consent_withdrawn"}
+
+    asyncio.run(go())

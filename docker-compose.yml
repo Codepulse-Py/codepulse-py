@@ -1,5 +1,5 @@
-# CodePulse-Py local stack (§6.8). Every app service is a stub for now;
-# `docker compose up` should bring all six up healthy.
+# CodePulse-Py local stack (§6.8). `docker compose up` should bring all six up healthy.
+# The frontend and vllm services are still stubs.
 name: codepulse
 
 x-python-stub: &python-stub
@@ -17,8 +17,10 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-codepulse}:${POSTGRES_PASSWORD:-codepulse}@postgres:5432/${POSTGRES_DB:-codepulse}
       REDIS_URL: redis://redis:6379/0
-      SANDBOX_URL: http://sandbox:8100
+      SANDBOX_SOCKET: /run/sandbox/sandbox.sock
       LLM_URL: http://vllm:8200/v1
+    volumes:
+      - sandbox-socket:/run/sandbox:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -78,13 +80,40 @@ services:
       retries: 10
     restart: unless-stopped
 
+  # Runs student code (docs/sandbox.md). Every setting here is part of the isolation.
   sandbox:
-    <<: *python-stub
-    command: ["python", "sandbox/server.py"]
+    build:
+      context: .
+      dockerfile: sandbox/Dockerfile
+    network_mode: none  # the API reaches it through the socket file
+    init: true  # collects processes that programs leave behind
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID]  # to switch to each slot's user, and nothing else
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+    pids_limit: 256
+    sysctls:  # no System V shared memory, queues or semaphores: they outlive a program
+      kernel.shmmni: 0
+      kernel.msgmni: 0
+      kernel.sem: "0 0 0 0"
+    tmpfs:
+      - /dev/shm:size=4k,mode=0700
+      - /work/0:size=16m,nr_inodes=2k,mode=0700,uid=20000,gid=20000
+      - /work/1:size=16m,nr_inodes=2k,mode=0700,uid=20001,gid=20001
+      - /work/2:size=16m,nr_inodes=2k,mode=0700,uid=20002,gid=20002
+      - /work/3:size=16m,nr_inodes=2k,mode=0700,uid=20003,gid=20003
+      - /work/4:size=16m,nr_inodes=2k,mode=0700,uid=20004,gid=20004
+      - /work/5:size=16m,nr_inodes=2k,mode=0700,uid=20005,gid=20005
+      - /work/6:size=16m,nr_inodes=2k,mode=0700,uid=20006,gid=20006
+      - /work/7:size=16m,nr_inodes=2k,mode=0700,uid=20007,gid=20007
     volumes:
-      - ./sandbox:/srv/sandbox:ro
+      - sandbox-socket:/run/sandbox
+    restart: unless-stopped
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8100/health')"]
+      test: ["CMD", "python", "-m", "sandbox.client", "health"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -106,4 +135,5 @@ services:
       retries: 10
 
 volumes:
+  sandbox-socket:
   pgdata:

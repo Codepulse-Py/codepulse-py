@@ -14,6 +14,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, TypeAdapter, 
 BATCH_MS = 100  # how often the editor flushes its buffer
 MAX_BATCH = 500  # events per batch; a reconnecting client resends in chunks
 MAX_TEXT = 100_000  # characters in one insert or delete
+MAX_PROGRAM = 200_000  # characters in all files of one run
 
 
 def _no_nul(text: str) -> str:
@@ -116,3 +117,33 @@ class Batch(Strict):
 
 
 BATCH = TypeAdapter(Batch)
+
+
+# ---------------------------------------------------------------- runs
+
+# A relative path. No part may start with a dot or a dash.
+Path = Annotated[
+    str, Field(max_length=255, pattern=r"^[A-Za-z0-9_][\w .-]*(/[A-Za-z0-9_][\w .-]*)*$")
+]
+
+
+class RunIn(Strict):
+    """Run ``entry`` with the session's files around it."""
+
+    id: int = Field(ge=1, le=2**53 - 1)  # of the ``run_start`` event
+    entry: Path
+    files: Annotated[dict[Path, Text], Field(min_length=1, max_length=50)]
+    stdin: Text = ""
+
+    @model_validator(mode="after")
+    def _runnable(self):
+        if self.entry not in self.files:
+            raise ValueError("entry must be one of the files")
+        if sum(map(len, self.files.values())) > MAX_PROGRAM:
+            raise ValueError(f"the files have more than {MAX_PROGRAM} characters")
+        if any(a.startswith(f"{b}/") for a in self.files for b in self.files):
+            raise ValueError("a name is both a file and a folder")
+        return self
+
+
+RUN = TypeAdapter(RunIn)

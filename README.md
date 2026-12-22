@@ -105,4 +105,4 @@ python scripts/annotate.py prepare && python scripts/annotate.py serve --annotat
 docker compose up --build
 ```
 
-Starts `api` (:8000), `frontend` (:5173), `postgres:15` (:5432), `redis:7` (:6379), `sandbox` and a CPU `vllm` stand-in (:8200). The `api` service stores live keystroke events (see [docs/ingest.md](docs/ingest.md)); the other app services are still stubs that answer `GET /health`. Copy `.env.example` to `.env` to override database credentials.
+Starts `api` (:8000), `frontend` (:5173), `postgres:15` (:5432), `redis:7` (:6379), `sandbox` and a CPU `vllm` stand-in (:8200). The `api` service stores live keystroke events (see [docs/ingest.md](docs/ingest.md)); `sandbox` runs student programs with no network access (see [docs/sandbox.md](docs/sandbox.md)). `frontend` and `vllm` are still stubs. Copy `.env.example` to `.env` to override database credentials.
