@@ -1,5 +1,6 @@
 -r requirements.txt
 -r requirements-data.txt
+aiohttp==3.14.5  # Socket.IO test client
 httpx2==2.13.1
 hypothesis==6.169.0
 pytest==9.1.1

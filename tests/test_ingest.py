@@ -1,0 +1,338 @@
+"""Event ingestion against a real PostgreSQL and a real Socket.IO server (#20).
+
+The database tests need TEST_DATABASE_URL (CI sets it); its tables are dropped and recreated.
+"""
+
+import asyncio
+import os
+import socket
+import threading
+import time
+from uuid import UUID
+
+import httpx2 as httpx
+import pytest
+import socketio
+import uvicorn
+from pydantic import ValidationError
+
+from backend.app import ingest
+from backend.app.convert import to_replay_events
+from backend.app.db import Base, Database, StoredEvent
+from backend.app.main import app
+from backend.app.schemas import BATCH, MAX_BATCH
+from detectors import analyse
+from features.states import label
+from replay.progsnap import replay_session
+
+URL = os.getenv("TEST_DATABASE_URL")
+needs_db = pytest.mark.skipif(not URL, reason="TEST_DATABASE_URL is not set")
+CONSENT = {"accepted": True, "version": "2026-12"}
+NEW = {"participant": "P01", "assignment": "Lab1", "consent": CONSENT}
+
+
+def edit(i, offset, insert="", delete="", t=None):
+    return {"id": i, "t": t if t is not None else 1000 + i * 150, "file": "main.py",
+            "kind": "edit", "offset": offset, "insert": insert, "delete": delete}  # fmt: skip
+
+
+def typed(text, first=1):
+    return [edit(first + k, k, ch) for k, ch in enumerate(text)]
+
+
+# ---------------------------------------------------------------- schema (no database)
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"offset": -1},
+        {"insert": ""},  # changes nothing
+        {"insert": "a\x00b"},
+        {"insert": "\ud800"},
+        {"insert": "x" * 100_001},
+        {"t": "1000"},
+        {"id": 0},
+        {"file": ""},
+        {"kind": "mouse"},
+        {"screen": "x"},
+    ],
+)
+def test_bad_events_are_rejected(bad):
+    with pytest.raises(ValidationError):
+        BATCH.validate_python({"events": [edit(1, 0, "x") | bad]})
+
+
+@pytest.mark.parametrize("ids", [[], [1, 3], [2, 1], [1, 1], list(range(1, MAX_BATCH + 2))])
+def test_bad_batches_are_rejected(ids):
+    with pytest.raises(ValidationError):
+        BATCH.validate_python({"events": [edit(i, 0, "x") for i in ids]})
+
+
+def test_every_event_kind_is_accepted():
+    base = {"t": 1, "file": "main.py"}
+    events = [
+        edit(1, 0, "x"),
+        base | {"id": 2, "kind": "key", "key": "Backspace"},
+        base | {"id": 3, "kind": "cursor", "offset": 0},
+        base | {"id": 4, "kind": "run_start"},
+        base | {"id": 5, "kind": "run_end", "exit_code": 1, "error_type": "TypeError"},
+    ]
+    assert len(BATCH.validate_python({"events": events}).events) == 5
+
+
+def test_clock_stepping_back_keeps_the_event_order():
+    rows = [
+        StoredEvent(event_id=i, t_ms=t, file="main.py", kind="edit",
+                    data={"offset": i - 1, "insert": ch, "delete": ""})
+        for i, t, ch in [(1, 5000, "a"), (2, 1000, "b"), (3, 6000, "c")]
+    ]  # fmt: skip
+    events = to_replay_events(rows)
+    assert [e.timestamp for e in events] == [5000, 5000, 6000]
+    assert replay_session("P", "A", events).files["main.py"].text == "abc"
+
+
+# ---------------------------------------------------------------- live server
+
+
+@pytest.fixture(scope="module")
+def server():
+    async def reset():
+        db = Database(URL)
+        async with db.engine.begin() as conn:
+            await conn.run_sync(Base.metadata.drop_all)
+        await db.close()
+
+    asyncio.run(reset())
+    before = os.environ.get("DATABASE_URL")
+    os.environ["DATABASE_URL"] = URL
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    config = uvicorn.Config(
+        app, host="127.0.0.1", port=port, log_level="warning", timeout_graceful_shutdown=1
+    )
+    srv = uvicorn.Server(config)
+    thread = threading.Thread(target=srv.run, daemon=True)
+    thread.start()
+    deadline = time.monotonic() + 15
+    while not srv.started and thread.is_alive() and time.monotonic() < deadline:
+        time.sleep(0.02)
+    assert srv.started
+    yield f"http://127.0.0.1:{port}"
+    srv.should_exit = True
+    thread.join(10)
+    assert not thread.is_alive(), "the server did not shut down"
+    if before is None:
+        del os.environ["DATABASE_URL"]
+    else:
+        os.environ["DATABASE_URL"] = before
+
+
+def start(server, **changes):
+    r = httpx.post(f"{server}/api/sessions", json=NEW | changes)
+    assert r.status_code == 201, r.text
+    return r.json()
+
+
+def post(server, s, action, token=None):
+    return httpx.post(
+        f"{server}/api/sessions/{s['session_id']}/{action}",
+        headers={"Authorization": f"Bearer {token or s['token']}"},
+    )
+
+
+class Client:
+    """A Socket.IO client that remembers where the server said to resume."""
+
+    def __init__(self, server, s, transports=("websocket",), **auth):
+        self.server, self.transports = server, list(transports)
+        self.auth = {"session_id": s["session_id"], "token": s["token"]} | auth
+        self.sio = socketio.AsyncClient(reconnection=False)
+        self.ready = asyncio.Event()
+        self.last_id = None
+
+        @self.sio.on("ready")
+        def on_ready(data):
+            self.last_id = data["last_id"]
+            self.ready.set()
+
+    async def __aenter__(self):
+        await self.sio.connect(self.server, auth=self.auth, transports=self.transports)
+        await asyncio.wait_for(self.ready.wait(), 5)
+        return self
+
+    async def __aexit__(self, *exc):
+        if self.transports == ["polling"]:
+            # A normal disconnect waits about 30 s for the pending long poll to time out.
+            await self.sio.eio.disconnect(abort=True)
+        else:
+            await self.sio.disconnect()
+
+    async def send(self, events):
+        return await self.sio.call("events", {"events": events}, timeout=5)
+
+
+def stored(s):
+    async def load():
+        db = Database(URL)
+        try:
+            return await ingest.load_events(db, UUID(s["session_id"]))
+        finally:
+            await db.close()
+
+    return asyncio.run(load())
+
+
+@needs_db
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"consent": None},
+        {"consent": {"accepted": False, "version": "2026-12"}},
+        {"consent": {"accepted": True, "version": "old"}},
+        {"participant": "student@example.com"},
+        {"participant": "First Last"},
+    ],
+)
+def test_no_session_without_consent_or_with_identifying_names(server, bad):
+    assert httpx.post(f"{server}/api/sessions", json=NEW | bad).status_code == 422
+
+
+@needs_db
+@pytest.mark.parametrize("transport", ["websocket", "polling"])
+def test_live_events_drive_the_offline_algorithms(server, transport):
+    s = start(server)
+    code = "xs = [1, 2, 3]\nprint(xs[len(xs) / 2])\n"
+    events = typed(code)
+    n = len(events)
+    events += [
+        {"id": n + 1, "t": 20_000, "file": "main.py", "kind": "run_start"},
+        {"id": n + 2, "t": 20_500, "file": "main.py", "kind": "run_end", "exit_code": 1,
+         "error_type": "TypeError"},
+    ]  # fmt: skip
+
+    async def go():
+        async with Client(server, s, transports=[transport]) as c:
+            assert c.last_id == 0
+            for i in range(0, len(events), 7):
+                assert (await c.send(events[i : i + 7]))["ok"]
+
+    asyncio.run(go())
+    rows = stored(s)
+    assert rows[-1].data == {"exit_code": 1, "error_type": "TypeError"}
+    replayed = to_replay_events(rows)
+    result = replay_session("P01", "Lab1", replayed)
+    assert result.consistent
+    assert result.files["main.py"].text == code
+    assert [x.kind for x in result.snapshots] == ["run", "final"]
+    assert [f.detector for f in analyse(code).findings] == ["int_division"]
+    assert {i.state for i in label(replayed, {20_000: 20_500})} >= {"TYPING", "DEEP_THINKING"}
+
+
+@needs_db
+def test_resending_stores_nothing_twice_and_gaps_are_refused(server):
+    s = start(server)
+    events = typed("abcdef")
+
+    async def go():
+        async with Client(server, s) as c:
+            assert await c.send(events[:3]) == {"ok": True, "stored": 3, "last_id": 3}
+            assert await c.send(events[:3]) == {"ok": True, "stored": 0, "last_id": 3}
+            assert await c.send(events[4:]) == {"ok": False, "error": "gap", "expected": 4}
+        async with Client(server, s) as c:  # reconnect, then resend with an overlap
+            assert c.last_id == 3
+            assert await c.send(events[1:]) == {"ok": True, "stored": 3, "last_id": 6}
+
+    asyncio.run(go())
+    assert [r.event_id for r in stored(s)] == [1, 2, 3, 4, 5, 6]
+
+
+@needs_db
+def test_batches_sent_without_waiting_stay_in_order(server):
+    s = start(server)
+    events = typed("x" * 60)
+
+    async def go():
+        async with Client(server, s) as c:
+            acks = await asyncio.gather(*(c.send(events[i : i + 2]) for i in range(0, 60, 2)))
+        assert all(a["ok"] for a in acks)
+
+    asyncio.run(go())
+    assert len(stored(s)) == 60
+
+
+@needs_db
+def test_two_connections_cannot_duplicate_events(server):
+    s = start(server)
+    events = typed("y" * 40)
+
+    async def go():
+        async with Client(server, s) as a, Client(server, s) as b:
+            acks = await asyncio.gather(*(c.send(events) for c in (a, b)))
+        assert sorted(x["stored"] for x in acks) == [0, 40]
+
+    asyncio.run(go())
+    assert len(stored(s)) == 40
+
+
+@needs_db
+def test_invalid_batch_is_refused_whole_without_echoing_code(server):
+    s = start(server)
+
+    async def go():
+        async with Client(server, s) as c:
+            ack = await c.send([edit(1, 0, "secret_name"), edit(2, -5, "secret_name")])
+            assert ack["ok"] is False and ack["error"] == "invalid"
+            assert "offset" in ack["problems"][0]["at"]
+            assert "secret_name" not in str(ack)
+            assert (await c.sio.call("events", "junk", timeout=5))["error"] == "invalid"
+            assert (await c.sio.call("events", timeout=5))["error"] == "invalid"
+
+    asyncio.run(go())
+    assert stored(s) == []
+
+
+@needs_db
+@pytest.mark.parametrize("auth", [{"token": "wrong"}, {"token": None}, {"session_id": "junk"}])
+def test_socket_needs_the_sessions_own_token(server, auth):
+    async def go():
+        with pytest.raises(socketio.exceptions.ConnectionError):
+            async with Client(server, start(server), **auth):
+                pass
+
+    asyncio.run(go())
+
+
+@needs_db
+def test_rest_actions_need_the_sessions_own_token(server):
+    a, b = start(server), start(server)
+    assert post(server, a, "withdraw", token=b["token"]).status_code == 401
+    assert httpx.post(f"{server}/api/sessions/{a['session_id']}/end").status_code == 401
+    assert post(server, a, "end").status_code == 200
+
+
+@needs_db
+@pytest.mark.parametrize(
+    ("action", "error", "left"), [("end", "session_ended", 3), ("withdraw", "consent_withdrawn", 0)]
+)
+def test_ended_and_withdrawn_sessions_accept_nothing(server, action, error, left):
+    s = start(server)
+    other = start(server)
+
+    async def go():
+        async with Client(server, other) as c:
+            await c.send(typed("zz"))
+        async with Client(server, s) as c:
+            await c.send(typed("abc"))
+            r = await asyncio.to_thread(post, server, s, action)
+            assert r.status_code == 200
+            assert await c.send([edit(4, 3, "d")]) == {"ok": False, "error": error}
+        with pytest.raises(socketio.exceptions.ConnectionError):
+            async with Client(server, s):
+                pass
+
+    asyncio.run(go())
+    assert len(stored(s)) == left
+    assert len(stored(other)) == 2  # another session is untouched
+    assert post(server, s, action).status_code == 200  # repeating it is harmless
