@@ -39,7 +39,7 @@ class Strict(BaseModel):
 
 class ConsentIn(Strict):
     accepted: Literal[True]
-    version: Literal["2026-12b"]  # change it when the consent text changes
+    version: Literal["2026-12c"]  # change it when the consent text changes
 
 
 class SessionIn(Strict):

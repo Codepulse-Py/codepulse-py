@@ -5,7 +5,7 @@ import { io, type Socket } from "socket.io-client";
 import { type Ack, FLUSH_MS, Outbox } from "./outbox.ts";
 import { Recorder, type StreamEvent } from "./recorder.ts";
 
-export const CONSENT_VERSION = "2026-12b"; // the server refuses any other
+export const CONSENT_VERSION = "2026-12c"; // the server refuses any other
 const SAVED = "codepulse.session";
 const ACK_MS = 5000;
 
@@ -35,10 +35,16 @@ export interface RunResult {
   duration_ms: number;
 }
 
-/** Provisional: the intervention engine (#24) decides what a hint holds. */
+/** Help from the server (docs/interventions.md). `text` marks code with backticks. */
 export interface Hint {
+  id: number;
   level: number;
+  line: number; // when the hint was written
+  resolved: boolean;
+  title: string;
   text: string;
+  diagram: string;
+  code: { caption: string; code: string }[];
 }
 
 export interface State {
@@ -144,7 +150,10 @@ export class Session {
       else this.close(e.message);
     });
     this.socket.on("run_end", (r: RunResult) => this.ran(r));
-    this.socket.on("hint", (h: Hint) => this.set({ hints: [...this.state.hints, h] }));
+    this.socket.on("hints", (hints: Hint[], received: () => void) => {
+      this.set({ hints }); // always the whole list
+      received();
+    });
     this.timer = setInterval(() => this.tick(), FLUSH_MS);
     window.addEventListener("pagehide", this.save);
     this.save();

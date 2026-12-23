@@ -17,7 +17,8 @@ from annotation.content import CONTEXT_MS, session_content
 from backend.app.convert import to_replay_events
 from backend.app.db import StoredEvent
 from detectors import StructuralAnalyzer
-from features.windows import STRIDE_MS, RunOutcome, session_windows
+from detectors.base import Finding
+from features.windows import STRIDE_MS, WINDOW_MS, RunOutcome, session_windows
 from mining.episodes import Episode, EpisodeTracker
 from models.fusion_data import SYSTEM, prompt
 from replay.engine import FileState
@@ -47,6 +48,10 @@ class Step:
 def decision_ms(t0: int, start_ms: int) -> int:
     """End of the first window that ends at least 30 s after the start of the episode."""
     return t0 + math.ceil((start_ms + CONTEXT_MS - t0) / STRIDE_MS) * STRIDE_MS
+
+
+def _key(ep: Episode) -> Key:
+    return (ep.start_ms, ep.file, ep.detector, ep.rule)
 
 
 def _window(rows: list[dict], since: int, until: int) -> dict:
@@ -109,6 +114,41 @@ class LiveSession:
             out.append(replace(ep, end_ms=end, runs_during=during))
         return out
 
+    def present(self) -> set[Key]:
+        """Episodes whose pattern is in the code now."""
+        return {_key(ep) for ep in self._tracker.open.values() if ep.absent_since is None}
+
+    def last_seen(self, detector: str, ignore: Collection[Key] = ()) -> int | None:
+        """When the detector's pattern was last in the code. None if it never was."""
+        seen = [
+            ep.end_ms or ep.absent_since or self.events[-1].timestamp
+            for ep in [*self._tracker.closed, *self._tracker.open.values()]
+            if ep.detector == detector and _key(ep) not in ignore
+        ]
+        return max(seen, default=None)
+
+    def finding(self, key: Key) -> tuple[str, Finding] | None:
+        """The code of the file and where the pattern is in it. None while it does not parse."""
+        _, file, detector, rule = key
+        source = self._files[file].text
+        found = self._analyzer.analyse(file, source)
+        if not found.parsed:
+            return None
+        hits = (f for f in found.findings if (f.detector, f.rule) == (detector, rule))
+        return next(((source, f) for f in hits), None)
+
+    def windows_since(self, since: int | None, now: int) -> int:
+        """Windows with activity that ended after ``since`` (None: the start) and up to ``now``."""
+        since = self._t0 if since is None else since
+        ends = set()
+        for e in reversed(self.events):
+            if e.timestamp <= since - WINDOW_MS:
+                break
+            if e.kind in ("edit", "run"):
+                step = (e.timestamp - self._t0) // STRIDE_MS
+                ends.update(range(step + 1, step + 1 + WINDOW_MS // STRIDE_MS))
+        return sum(since < self._t0 + k * STRIDE_MS <= now for k in ends)
+
     def step(self, now: int, decided: Collection[Key] = ()) -> Step:
         """Episodes to ask the model about at ``now``, on the clock of the events."""
         if self._t0 is None:
@@ -118,7 +158,7 @@ class LiveSession:
         later: list[int] = []
         for ep in self._episodes(now):
             due = decision_ms(self._t0, ep.start_ms)
-            if (ep.start_ms, ep.file, ep.detector, ep.rule) in decided or now - due > MAX_LATE_MS:
+            if _key(ep) in decided or now - due > MAX_LATE_MS:
                 continue
             if due > now:
                 later.append(due)
@@ -148,7 +188,7 @@ class LiveSession:
             user = prompt(item, at, post, "fusion")
             out.append(
                 Candidate(
-                    key=(ep.start_ms, ep.file, ep.detector, ep.rule),
+                    key=_key(ep),
                     line=ep.line,
                     present=ep.absent_since is None,
                     messages=[

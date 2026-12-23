@@ -18,9 +18,11 @@ from sqlalchemy import select, text
 from annotation.codebook import LABELS
 from backend.app import ingest
 from backend.app.convert import to_replay_events
-from backend.app.db import Base, CodingSession, Consent, Database, Detection, StoredEvent
-from backend.app.schedule import DUE, FLAGS, Schedule, now_ms
+from backend.app.db import Base, CodingSession, Consent, Database, Detection, Hint, StoredEvent
+from backend.app.profile import profile
+from backend.app.schedule import DUE, Schedule, now_ms
 from backend.worker.analysis import MAX_LATE_MS, LiveSession
+from backend.worker.ladder import Given, next_help, resolved
 from backend.worker.llm import Llm, LlmError, chat_prompt, label_logprob
 from backend.worker.main import Worker
 from features.windows import session_windows
@@ -250,6 +252,11 @@ async def detections(db):
         return list(await s.scalars(select(Detection)))
 
 
+async def hints(db):
+    async with db.session() as s:
+        return list(await s.scalars(select(Hint).order_by(Hint.id)))
+
+
 @needs_services
 def test_a_session_is_queued_once_and_new_activity_survives_the_job():
     async def test(_, schedule):
@@ -275,7 +282,7 @@ def test_a_session_is_queued_once_and_new_activity_survives_the_job():
 
 @needs_services
 @pytest.mark.parametrize("clock_ahead_ms", [0, 7 * 3_600_000, -90_000])
-def test_a_misconception_is_stored_and_announced_once(stub, clock_ahead_ms):
+def test_a_misconception_is_stored_and_helped_with_once(stub, clock_ahead_ms):
     async def test(db, schedule):
         typist = Typist(now_ms() - 60_000).type(BAD)
         sid = await store(db, typist.rows, clock_ahead_ms)
@@ -287,19 +294,20 @@ def test_a_misconception_is_stored_and_announced_once(stub, clock_ahead_ms):
         assert (d.label, d.detector, d.line, d.flagged, d.present) == (
             "int_division", "int_division", 2, True, True)  # fmt: skip
         assert d.confidence == pytest.approx(0.9)
-        flags = [f for _, f in await schedule.redis.xrange(FLAGS)]
-        assert flags == [{"detection_id": str(d.id), "session_id": str(sid)}]
+        (h,) = await hints(db)
+        assert (h.detection_id, h.level, h.line, h.label) == (d.id, 1, 2, "int_division")
+        assert "len(xs) / 2" in h.content["text"]
 
     with_services(test)
 
 
 @needs_services
-def test_below_the_threshold_it_is_stored_but_not_announced(stub):
+def test_below_the_threshold_it_is_stored_without_help(stub):
     async def test(db, schedule):
         sid = await store(db, Typist(now_ms() - 60_000).type(BAD).rows)
         await Worker(db, schedule, Llm(stub, "stub"), 0.95).look(sid)
         assert [d.flagged for d in await detections(db)] == [False]
-        assert await schedule.redis.xlen(FLAGS) == 0
+        assert await hints(db) == []
 
     with_services(test)
 
@@ -327,7 +335,7 @@ def test_withdrawing_deletes_detections_and_stops_the_analysis(stub):
         await worker.look(sid)
         assert len(await detections(db)) == 1
         await ingest.withdraw(db, sid)
-        assert await detections(db) == []
+        assert await detections(db) == [] and await hints(db) == []
         await worker.decide(sid, c, 0)  # an answer that comes after the withdrawal
         assert await worker.look(sid) is None and sid not in worker.sessions
         assert await detections(db) == []
@@ -345,11 +353,196 @@ def test_the_loop_takes_due_sessions_and_stops(stub):
         worker, stop = Worker(db, schedule, Llm(stub, "stub"), 0.75), asyncio.Event()
         task = asyncio.create_task(worker.run(stop))
         for _ in range(100):
-            if await schedule.redis.xlen(FLAGS) and not await schedule.redis.zcard(DUE):
+            if await hints(db) and not await schedule.redis.zcard(DUE):
                 break
             await asyncio.sleep(0.05)
         stop.set()
         await asyncio.wait_for(task, 5)
-        assert await schedule.redis.xlen(FLAGS) == 1 and await schedule.redis.zcard(DUE) == 0
+        assert len(await hints(db)) == 1 and await schedule.redis.zcard(DUE) == 0
+
+    with_services(test)
+
+
+# ---------------------------------------------------------------- the ladder (#24)
+
+
+def work(typist, minutes):
+    """Edits elsewhere in the program, one every 10 s."""
+    for _ in range(round(minutes * 6)):
+        typist.t += 10_000
+        typist.edit(0, "#") if typist.text[0] != "#" else typist.edit(0, "", "#")
+    return typist
+
+
+def situation(typist):
+    s = live(typist.rows)
+    now = typist.t
+    keys = {k: k[2] for k in s.present()}
+    return s, now, keys
+
+
+def test_help_goes_up_while_the_pattern_stays_and_the_student_works():
+    typist = Typist().type(BAD)
+    s, now, keys = situation(typist)
+    assert next_help(s, now, [], keys).level == 1
+    first = Given("int_division", 1, now)
+    assert next_help(s, now, [first], keys) is None
+    assert next_help(s, now + 3_600_000, [first], keys) is None  # an hour of thinking or a break
+    s, later, keys = situation(work(typist, 1))
+    assert next_help(s, later, [first], keys) is None
+    s, later, keys = situation(work(typist, 1.2))
+    assert next_help(s, later, [first], keys).level == 2
+    assert next_help(s, later, [Given("int_division", 5, now)], keys) is None  # nothing after 5
+
+
+def test_help_goes_on_from_an_earlier_session():
+    s, now, keys = situation(Typist().type(BAD))
+    earlier = [Given("int_division", 1, None), Given("int_division", 2, None)]
+    assert next_help(s, now, earlier, keys).level == 3
+    assert next_help(s, now, [Given("aliasing", 4, None)], keys).level == 1
+
+
+def test_no_help_when_the_pattern_is_gone_unconfirmed_or_another_label():
+    typist = Typist().type(BAD)
+    s, now, keys = situation(typist)
+    assert next_help(s, now, [], {}) is None
+    assert next_help(s, now, [], dict.fromkeys(keys, "aliasing")) is None
+    typist.edit(typist.text.index("/"), "/")
+    assert next_help(live(typist.rows), typist.t, [], keys) is None
+
+
+def test_resolved_after_five_minutes_of_work_without_the_pattern():
+    typist = Typist().type(BAD)
+    s, now, keys = situation(typist)
+    given = [Given("int_division", 1, now)]
+    s, later, _ = situation(work(typist, 6))
+    assert resolved(s, later, given, []) == set()  # still there
+    assert resolved(s, later, given, keys) == {"int_division"}  # but judged harmless
+    typist.edit(typist.text.index("/"), "/")
+    s, later, _ = situation(work(typist, 4))
+    assert resolved(s, later, given, []) == set()
+    assert resolved(s, later + 3_600_000, given, []) == set()  # a break is not work
+    s, later, _ = situation(work(typist, 1.2))
+    assert resolved(s, later, given, []) == {"int_division"}
+
+
+def test_help_from_an_earlier_session_is_resolved_by_working_without_the_pattern():
+    typist = work(Typist().type("x = 1\n"), 5.5)
+    assert resolved(live(typist.rows), typist.t, [Given("aliasing", 3, None)], []) == {"aliasing"}
+
+
+def test_windows_are_counted_as_in_the_2021_data():
+    typist = Typist().type("x = 1\n")
+    work(typist, 1)
+    typist.t += 300_000
+    work(typist, 1)
+    s = live(typist.rows)
+    ends = [r["window_end_ms"] for r in session_windows("", "", s.events)]
+    for since in (T0, T0 + 35_000, T0 + 200_000):
+        assert s.windows_since(since, ends[-1]) == sum(e > since for e in ends)
+
+
+@needs_services
+def test_the_ladder_from_the_first_question_to_solved(stub):
+    async def test(db, schedule):
+        typist = Typist(now_ms() - 20 * 60_000).type(BAD)
+        sid = await store(db, typist.rows)
+        llm = Llm(stub, "stub")
+
+        async def look_after(at):
+            """What a worker that has just started finds, with the clock at ``at``."""
+            async with db.session.begin() as s:
+                last = await s.scalar(select(CodingSession.last_event_id).where(
+                    CodingSession.id == sid))  # fmt: skip
+                new = [r for r in typist.rows if r.event_id > last]
+                for r in new:
+                    r.session_id = sid
+                    r.received_at = datetime.fromtimestamp(r.t_ms / 1000, UTC)
+                s.add_all(new)
+                row = await s.get(CodingSession, sid)
+                row.last_event_id = len(typist.rows)
+            with pytest.MonkeyPatch.context() as m:
+                m.setattr("backend.worker.main.now_ms", lambda: at)
+                await Worker(db, schedule, llm, 0.75).look(sid)
+
+        async with db.session.begin() as s:
+            (await s.get(CodingSession, sid)).last_event_id = len(typist.rows)
+        typist.t += 40_000
+        await look_after(typist.t)
+        for level in range(2, 8):
+            work(typist, 2.2)
+            await look_after(typist.t)
+            await look_after(typist.t)
+            assert [h.level for h in await hints(db)] == list(range(1, min(level, 5) + 1))
+        typist.edit(typist.text.index("/"), "/")
+        await look_after(work(typist, 5.5).t)
+        assert all(h.resolved_at for h in await hints(db))
+        # It comes back: from the start.
+        typist.edit(typist.text.index("//"), "", "/")
+        await look_after(work(typist, 1).t)
+        assert [h.level for h in await hints(db)] == [1, 2, 3, 4, 5, 1]
+
+        async with db.session() as s:
+            (m,) = await profile(s, "P")
+            assert (m.label, m.detections, m.sessions) == ("int_division", 2, 1)
+            assert (m.level, m.hints) == (1, 6)
+            assert await profile(s, "somebody else") == []
+        await ingest.withdraw(db, sid)
+        async with db.session() as s:
+            assert await profile(s, "P") == []
+
+    with_services(test)
+
+
+@needs_services
+def test_no_help_while_the_code_does_not_parse_or_after_the_end(stub):
+    async def test(db, schedule):
+        broken = Typist(now_ms() - 60_000).type(BAD + "print(")
+        sid = await store(db, broken.rows)
+        await Worker(db, schedule, Llm(stub, "stub"), 0.75).look(sid)
+        assert len(await detections(db)) == 1 and await hints(db) == []
+        sid = await store(db, Typist(now_ms() - 60_000).type(BAD).rows)
+        await ingest.end_session(db, sid)
+        await Worker(db, schedule, Llm(stub, "stub"), 0.75).look(sid)
+        assert await hints(db) == []
+
+    with_services(test)
+
+
+@needs_services
+def test_the_models_question_is_used_cached_and_forgotten(stub):
+    question = "What kind of number does `len(xs) / 2` give when `xs` has three items?"
+    asked = []
+
+    class Asks(Llm):
+        def ask(self, messages, max_tokens=80):
+            asked.append(messages)
+            return question
+
+    async def test(db, schedule):
+        worker = Worker(db, schedule, Asks(stub, "m"), 0.75)
+        for _ in range(2):  # two students with the same code
+            sid = await store(db, Typist(now_ms() - 60_000).type(BAD).rows)
+            async with db.session.begin() as s:
+                (await s.get(CodingSession, sid)).participant = str(sid)
+            await worker.look(sid)
+        assert [(h.content["text"], h.written_by) for h in await hints(db)] == [(question, "m")] * 2
+        assert len(asked) == 1
+        (first, *_) = await hints(db)
+        await schedule.forget(first.session_id)
+        assert await schedule.redis.keys("codepulse:question*") == []
+
+    with_services(test)
+
+
+@needs_services
+def test_help_goes_on_without_redis_or_a_usable_answer(stub):
+    async def test(db, _):
+        away = Schedule("redis://127.0.0.1:9/0")
+        sid = await store(db, Typist(now_ms() - 60_000).type(BAD).rows)
+        await Worker(db, away, Llm(stub, "stub"), 0.75).look(sid)
+        (h,) = await hints(db)
+        assert h.written_by == "template"
+        await away.close()
 
     with_services(test)

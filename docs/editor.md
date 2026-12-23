@@ -47,8 +47,8 @@ assignment.
 
 ## Hints
 
-The panel shows `hint {level, text}` events from the server as plain text. Nothing sends them yet, and
-the format is provisional until the intervention engine (#24).
+The panel shows the newest open hint, with earlier ones folded below it ([interventions.md](interventions.md)).
+Hints are always shown as text, never as HTML, because they quote the student's program.
 
 ## Development
 

@@ -3,6 +3,8 @@
 See docs/ingest.md for the protocol.
 """
 
+import asyncio
+import logging
 import os
 import uuid
 from contextlib import asynccontextmanager
@@ -11,6 +13,7 @@ from typing import Annotated
 import socketio
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from redis.exceptions import RedisError
 
 from backend.app import ingest
 from backend.app.db import Database
@@ -19,6 +22,7 @@ from backend.app.schedule import Schedule
 from backend.app.schemas import SessionIn, SessionOut
 from backend.app.sockets import create_sio
 
+log = logging.getLogger(__name__)
 ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
 
 
@@ -31,7 +35,9 @@ async def lifespan(app: FastAPI):
         app.state.db = db
     if os.getenv("REDIS_URL"):
         app.state.schedule = Schedule(os.environ["REDIS_URL"])
+    sending = asyncio.create_task(delivery.run())
     yield
+    sending.cancel()
     if app.state.schedule:
         await app.state.schedule.close()
         app.state.schedule = None
@@ -49,7 +55,7 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["Authorization", "Content-Type"],
 )
-sio = create_sio(lambda: app.state.db, lambda: app.state.schedule, ORIGINS)
+sio, delivery = create_sio(lambda: app.state.db, lambda: app.state.schedule, ORIGINS)
 app.mount("/socket.io", socketio.ASGIApp(sio, socketio_path="socket.io"))
 
 
@@ -107,5 +113,11 @@ async def end_session(session_id: OwnSession, db: Db) -> dict:
 
 @app.post("/api/sessions/{session_id}/withdraw")
 async def withdraw_consent(session_id: OwnSession, db: Db) -> dict:
-    """Withdraw consent: the session's events are deleted and it accepts no more."""
-    return {"withdrawn": True, "events_deleted": await ingest.withdraw(db, session_id)}
+    """Withdraw consent: everything from the session is deleted and it accepts no more."""
+    deleted = await ingest.withdraw(db, session_id)
+    if app.state.schedule:
+        try:
+            await app.state.schedule.forget(session_id)
+        except RedisError as e:  # what is left there is deleted within an hour
+            log.error("the cache was not cleared: %s", type(e).__name__)
+    return {"withdrawn": True, "events_deleted": deleted}

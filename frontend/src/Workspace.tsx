@@ -36,16 +36,54 @@ function Output({ state }: { state: State }) {
   );
 }
 
-function Hints({ hints }: { hints: Hint[] }) {
+/** `code` between backticks. Always text, never HTML: it can quote the student's program. */
+function Text({ text }: { text: string }) {
+  return <p>{text.split("`").map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part))}</p>;
+}
+
+function HintCard({ hint }: { hint: Hint }) {
   return (
-    <section className="hints" aria-label="Hints" aria-live="polite">
+    <article className="hint">
+      <h3>{hint.title}</h3>
+      <p className="muted">
+        {hint.resolved ? "✓ Solved" : `About line ${hint.line} when this was written`}
+      </p>
+      <Text text={hint.text} />
+      {hint.diagram && <pre className="diagram">{hint.diagram}</pre>}
+      {hint.code.map((c) => (
+        <figure key={c.caption}>
+          <figcaption>{c.caption}</figcaption>
+          <pre>{c.code}</pre>
+        </figure>
+      ))}
+    </article>
+  );
+}
+
+function Hints({ hints }: { hints: Hint[] }) {
+  const newest = hints.filter((h) => !h.resolved).at(-1);
+  const earlier = hints.filter((h) => h !== newest).reverse();
+  return (
+    <section className="hints" aria-label="Hints">
       <h2>Hints</h2>
-      {hints.length === 0 && <p className="muted">Hints appear here when they can help you.</p>}
-      <ol>
-        {hints.map((h, i) => (
-          <li key={i}>{h.text}</li>
-        ))}
-      </ol>
+      <div aria-live="polite">
+        {newest ? (
+          <>
+            <HintCard hint={newest} />
+            <p className="muted">Hints can be wrong. You know best what your program should do.</p>
+          </>
+        ) : (
+          <p className="muted">Hints appear here when they may help you.</p>
+        )}
+      </div>
+      {earlier.length > 0 && (
+        <details>
+          <summary>Earlier hints ({earlier.length})</summary>
+          {earlier.map((h) => (
+            <HintCard key={h.id} hint={h} />
+          ))}
+        </details>
+      )}
     </section>
   );
 }

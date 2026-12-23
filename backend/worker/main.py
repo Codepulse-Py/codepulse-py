@@ -1,4 +1,5 @@
-"""The live analysis worker: every 10 s of activity in a session, look for misconceptions (#23).
+"""The live analysis worker: every 10 s of activity in a session, look for misconceptions (#23)
+and decide which help the student gets (#24).
 
 python -m backend.worker.main
 """
@@ -6,6 +7,9 @@ python -m backend.worker.main
 from __future__ import annotations
 
 import asyncio
+import contextlib
+import hashlib
+import json
 import logging
 import os
 import signal
@@ -13,15 +17,21 @@ import time
 import traceback
 import uuid
 from collections import OrderedDict
+from dataclasses import replace
 
-from sqlalchemy import select
+from redis.exceptions import RedisError
+from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from annotation.codebook import NONE
-from backend.app.db import CodingSession, Consent, Database, Detection, StoredEvent
+from backend.app.db import CodingSession, Consent, Database, Detection, Hint, StoredEvent
 from backend.app.schedule import EVERY_MS, Schedule, now_ms
 from backend.worker.analysis import Candidate, LiveSession
+from backend.worker.hints import build, checked_question, question_prompt
+from backend.worker.ladder import Given, next_help, resolved
 from backend.worker.llm import Llm, LlmError
+from detectors.base import Finding
 
 log = logging.getLogger("worker")
 CLOCK_ROWS = 50  # recent events used to compare the clocks
@@ -69,10 +79,7 @@ class Worker:
         """Analyse one session. Returns when to look again without new activity (server clock)."""
         live = self.sessions.pop(session_id, None) or LiveSession()
         async with self.db.session() as s:
-            withdrawn = await s.scalar(
-                select(Consent.withdrawn_at).where(Consent.session_id == session_id)
-            )
-            if withdrawn is not None:
+            if not await consented(s, session_id):
                 return None  # and `live` is forgotten
             rows = list(
                 await s.scalars(
@@ -82,11 +89,7 @@ class Worker:
                     .order_by(StoredEvent.event_id)
                 )
             )
-            known = await s.execute(
-                select(Detection.start_ms, Detection.file, Detection.detector, Detection.rule)
-                .where(Detection.session_id == session_id)
-            )  # fmt: skip
-            decided = {tuple(k) for k in known}
+            decided = {d.key for d in await detections(s, session_id)}
         began = time.perf_counter()
         await asyncio.to_thread(live.feed, rows)
         # The events carry the student's clock. The quickest delivery shows how far it is off.
@@ -109,6 +112,7 @@ class Worker:
                 log.warning("the model did not answer (%s); trying again", e)
                 next_ms = now_ms() + EVERY_MS
                 break
+        await self.help(session_id, live)
         return next_ms
 
     async def decide(self, session_id: uuid.UUID, c: Candidate, analysed_ms: int) -> None:
@@ -136,14 +140,7 @@ class Worker:
             "llm_ms": llm_ms,
         }
         async with self.db.session.begin() as s:
-            # The lock orders this with a withdrawal, after which nothing may be stored.
-            open_consent = await s.scalar(
-                select(Consent.session_id)
-                .join(CodingSession, CodingSession.id == Consent.session_id)
-                .where(Consent.session_id == session_id, Consent.withdrawn_at.is_(None))
-                .with_for_update(of=CodingSession)
-            )
-            if open_consent is None:
+            if not await consented(s, session_id, lock=True):
                 return
             detection_id = await s.scalar(
                 insert(Detection).values(row).on_conflict_do_nothing().returning(Detection.id)
@@ -155,8 +152,112 @@ class Worker:
             session_id, label, probs[label], detector, c.line, " FLAG" if flagged else "",
             analysed_ms, llm_ms,
         )  # fmt: skip
-        if flagged:
-            await self.schedule.publish(detection_id, session_id)
+
+    async def help(self, session_id: uuid.UUID, live: LiveSession) -> None:
+        """Close what is resolved, then give the next level of help if it is time."""
+        now = now_ms() - live.behind_ms
+        async with self.db.session.begin() as s:
+            judged = await detections(s, session_id)
+            student = (
+                select(CodingSession.participant)
+                .where(CodingSession.id == session_id)
+                .scalar_subquery()
+            )
+            hints = list(
+                await s.scalars(
+                    select(Hint)
+                    .join(CodingSession, CodingSession.id == Hint.session_id)
+                    .where(CodingSession.participant == student, Hint.resolved_at.is_(None))
+                )
+            )
+            given = [
+                Given(h.label, h.level, h.at_ms if h.session_id == session_id else None)
+                for h in hints
+            ]
+            rejected = {d.key for d in judged if not d.flagged}
+            over = resolved(live, now, given, rejected)
+            if over:
+                ids = [h.id for h in hints if h.label in over]
+                await s.execute(update(Hint).where(Hint.id.in_(ids)).values(resolved_at=func.now()))
+                log.info("session %s: resolved %s", session_id, ", ".join(sorted(over)))
+        given = [g for g in given if g.label not in over]
+        chosen = next_help(live, now, given, {d.key: d.label for d in judged if d.flagged})
+        found = live.finding(chosen.key) if chosen else None
+        if found is None:
+            return  # nothing to help with, or the code does not parse at the moment
+        source, f = found
+        try:
+            hint = build(chosen.level, source, f)
+        except Exception as e:  # no help is better than a broken analysis
+            log.error("no help for %s/%s: %s", f.detector, f.rule, type(e).__name__)
+            return
+        written_by = "template"
+        if chosen.level == 1 and (question := await self.question(session_id, source, f)):
+            hint, written_by = replace(hint, text=question), self.llm.model
+        async with self.db.session.begin() as s:
+            if not await consented(s, session_id, lock=True) or await s.scalar(
+                select(CodingSession.ended_at).where(CodingSession.id == session_id)
+            ):
+                return
+            hint_id = await s.scalar(
+                insert(Hint)
+                .values(
+                    session_id=session_id,
+                    detection_id=next(d.id for d in judged if d.key == chosen.key),
+                    label=chosen.label,
+                    level=chosen.level,
+                    at_ms=now,
+                    line=f.line,
+                    content=hint.content(),
+                    written_by=written_by,
+                )
+                .on_conflict_do_nothing()
+                .returning(Hint.id)
+            )
+        if hint_id is not None:
+            log.info(
+                "session %s: help level %d for %s, by %s",
+                session_id, chosen.level, chosen.label, written_by,
+            )  # fmt: skip
+
+    async def question(self, session_id: uuid.UUID, source: str, f: Finding) -> str | None:
+        """The model's own question about this code. None if it has no good one."""
+        messages = question_prompt(source, f)
+        key = hashlib.sha256(json.dumps([self.llm.model, messages]).encode()).hexdigest()
+        try:
+            if known := await self.schedule.cached(key):
+                return known
+        except RedisError:
+            pass
+        try:
+            text = await asyncio.to_thread(self.llm.ask, messages)
+        except LlmError as e:
+            log.warning("the model wrote no question (%s)", e)
+            return None
+        question = checked_question(text, f)
+        if question is None:
+            log.info("the model's question was not usable")
+            return None
+        with contextlib.suppress(RedisError):
+            await self.schedule.cache(session_id, key, question)
+        return question
+
+
+async def detections(s: AsyncSession, session_id: uuid.UUID) -> list[Detection]:
+    return list(await s.scalars(select(Detection).where(Detection.session_id == session_id)))
+
+
+async def consented(s: AsyncSession, session_id: uuid.UUID, lock: bool = False) -> bool:
+    """Has the student not withdrawn? With ``lock``, a withdrawal waits until this transaction is
+    over, and then deletes what it stored."""
+    query = (
+        select(Consent.session_id)
+        .join(CodingSession, CodingSession.id == Consent.session_id)
+        .where(Consent.session_id == session_id, Consent.withdrawn_at.is_(None))
+    )
+    if lock:
+        query = query.with_for_update(of=CodingSession)
+    return await s.scalar(query) is not None
 
 
 async def main() -> None:

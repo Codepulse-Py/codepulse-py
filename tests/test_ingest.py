@@ -8,6 +8,7 @@ import os
 import socket
 import threading
 import time
+import uuid
 from uuid import UUID
 
 import httpx2 as httpx
@@ -16,10 +17,11 @@ import socketio
 import uvicorn
 from pydantic import ValidationError
 from redis.exceptions import ConnectionError as RedisConnectionError
+from sqlalchemy import select
 
 from backend.app import ingest, sandbox, sockets
 from backend.app.convert import to_replay_events
-from backend.app.db import Base, Database, StoredEvent
+from backend.app.db import Base, Database, Detection, Hint, StoredEvent
 from backend.app.main import app
 from backend.app.schemas import BATCH, MAX_BATCH
 from detectors import analyse
@@ -28,7 +30,7 @@ from replay.progsnap import replay_session
 
 URL = os.getenv("TEST_DATABASE_URL")
 needs_db = pytest.mark.skipif(not URL, reason="TEST_DATABASE_URL is not set")
-CONSENT = {"accepted": True, "version": "2026-12b"}
+CONSENT = {"accepted": True, "version": "2026-12c"}
 NEW = {"participant": "P01", "assignment": "Lab1", "consent": CONSENT}
 
 
@@ -190,7 +192,7 @@ def stored(s):
     "bad",
     [
         {"consent": None},
-        {"consent": {"accepted": False, "version": "2026-12b"}},
+        {"consent": {"accepted": False, "version": "2026-12c"}},
         {"consent": {"accepted": True, "version": "old"}},
         {"participant": "student@example.com"},
         {"participant": "First Last"},
@@ -475,3 +477,93 @@ def test_an_analysis_is_asked_for_after_redis_is_back_without_more_typing(server
 
     asyncio.run(go())
     assert len(calls) == 3
+
+
+# ---------------------------------------------------------------- hints (#24)
+
+
+async def give(session_id, **changes):
+    """What the worker does: a detection and a hint about it."""
+    db = Database(URL)
+    sid = uuid.UUID(session_id)
+    async with db.session.begin() as s:
+        d = Detection(session_id=sid, start_ms=changes.get("level", 1), file="main.py",
+                      detector="aliasing", rule="", line=2, present=True, label="aliasing",
+                      confidence=0.9, probs={}, threshold=0.75, flagged=True, model="m",
+                      analysis_ms=1, llm_ms=1)  # fmt: skip
+        s.add(d)
+        await s.flush()
+        content = {"title": "T", "text": "Why `b`?", "diagram": "", "code": []}
+        s.add(Hint(session_id=sid, detection_id=d.id, label="aliasing", at_ms=1, line=2,
+                   content=content, written_by="template", **{"level": 1} | changes))  # fmt: skip
+    await db.close()
+
+
+async def delivered(session_id):
+    db = Database(URL)
+    async with db.session() as s:
+        rows = list(await s.scalars(select(Hint).where(Hint.session_id == uuid.UUID(session_id))))
+    await db.close()
+    return [h.delivered_at is not None for h in rows]
+
+
+@needs_db
+def test_hints_reach_only_their_student_and_again_after_a_reload(server):
+    mine, other = start(server), start(server)
+
+    async def go():
+        got = []
+
+        def listen(c, name):
+            @c.sio.on("hints")
+            async def on_hints(hints):
+                got.append((name, [(h["level"], h["text"], h["resolved"]) for h in hints]))
+                assert "aliasing" not in str(hints)  # the page does not name the misconception
+
+        first = Client(server, mine)
+        listen(first, "mine")
+        neighbour = Client(server, other)
+        listen(neighbour, "other")
+        async with first, neighbour:
+            await asyncio.sleep(1.2)
+            assert got == []
+            await give(mine["session_id"])
+            await asyncio.sleep(1.5)
+            assert got == [("mine", [(1, "Why `b`?", False)])]
+            assert await delivered(mine["session_id"]) == [True]
+            await give(mine["session_id"], level=2)
+            await asyncio.sleep(1.5)
+            assert [level for level, *_ in got[-1][1]] == [1, 2] and len(got) == 2
+        got.clear()
+        again = Client(server, mine)
+        listen(again, "again")
+        async with again:
+            await asyncio.sleep(1.5)
+        assert [name for name, _ in got] == ["again"] and len(got[0][1]) == 2
+        assert post(server, mine, "withdraw").status_code == 200
+        assert await delivered(mine["session_id"]) == []
+
+    asyncio.run(go())
+
+
+@needs_db
+def test_a_hint_the_page_did_not_confirm_is_sent_again(server, monkeypatch):
+    monkeypatch.setattr("backend.app.hints.ACK_S", 0.2)
+    s = start(server)
+
+    async def go():
+        tries = []
+        c = Client(server, s)
+
+        @c.sio.on("hints")
+        async def on_hints(hints):
+            tries.append(len(hints))
+            if len(tries) == 1:
+                await asyncio.sleep(0.6)  # too slow
+
+        async with c:
+            await give(s["session_id"])
+            await asyncio.sleep(2.8)
+        assert len(tries) == 2 and await delivered(s["session_id"]) == [True]
+
+    asyncio.run(go())
