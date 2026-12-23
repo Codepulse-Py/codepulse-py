@@ -12,7 +12,9 @@ import uuid
 from redis.asyncio import Redis
 
 DUE = "codepulse:due"
-FLAGS = "codepulse:flags"  # stream of flags for the intervention engine (#24)
+QUESTION = "codepulse:question:"
+OF_SESSION = "codepulse:questions-of:"
+CACHE_S = 3600
 EVERY_MS = 10_000
 LEASE_MS = 60_000  # a job whose worker died is taken over after this
 
@@ -57,11 +59,24 @@ class Schedule:
         due = "" if next_ms is None else next_ms
         await self.redis.eval(_DONE, 1, DUE, str(session_id), lease, due)
 
-    async def publish(self, detection_id: int, session_id: uuid.UUID) -> None:
-        """Announce a flag. Only its ids: the rest is in the database, where a student who
-        withdraws has it deleted."""
-        flag = {"detection_id": detection_id, "session_id": str(session_id)}
-        await self.redis.xadd(FLAGS, flag, maxlen=10_000, approximate=True)
+    async def cached(self, key: str) -> str | None:
+        """A question the model wrote for the same code before (#24)."""
+        return await self.redis.get(f"{QUESTION}{key}")
+
+    async def cache(self, session_id: uuid.UUID, key: str, question: str) -> None:
+        """Keep a question. It can quote the student's code, so it is kept for one hour at most, and
+        ``forget`` finds it by session."""
+        async with self.redis.pipeline() as p:
+            p.set(f"{QUESTION}{key}", question, ex=CACHE_S)
+            p.sadd(f"{OF_SESSION}{session_id}", f"{QUESTION}{key}")
+            p.expire(f"{OF_SESSION}{session_id}", CACHE_S)
+            await p.execute()
+
+    async def forget(self, session_id: uuid.UUID) -> None:
+        """Delete what is kept from a session whose student withdrew."""
+        mine = f"{OF_SESSION}{session_id}"
+        await self.redis.delete(mine, *await self.redis.smembers(mine))
+        await self.redis.zrem(DUE, str(session_id))
 
     async def close(self) -> None:
         await self.redis.aclose()

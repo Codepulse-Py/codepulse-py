@@ -1,4 +1,4 @@
-"""Label probabilities from the fine-tuned model, over the OpenAI completions API (#23).
+"""The fine-tuned model, over the OpenAI API: label probabilities (#23) and a question (#24).
 
 As in training and evaluation (docs/finetune.md), the confidence of a label is the probability of
 its tokens after ``label:``, renormalised over the eight labels. The server reads the prompt with
@@ -60,14 +60,8 @@ class Llm:
             "echo": True,
             "truncate_prompt_tokens": MAX_TOKENS,
         }
-        request = urllib.request.Request(
-            f"{self.url}/completions",
-            data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json"},
-        )
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as r:
-                choices = sorted(json.load(r)["choices"], key=lambda c: c["index"])
+            choices = sorted(self._post("completions", body), key=lambda c: c["index"])
             scores = [
                 label_logprob(label, c["logprobs"]["tokens"], c["logprobs"]["token_logprobs"])
                 for label, c in zip(LABELS, choices, strict=True)
@@ -76,3 +70,25 @@ class Llm:
             # Not the message: it could hold a part of the prompt, which is the student's code.
             raise LlmError(type(e).__name__) from e
         return dict(zip(LABELS, softmax(scores), strict=True))
+
+    def ask(self, messages: list[dict], max_tokens: int = 80) -> str:
+        """A short answer in words."""
+        body = {
+            "model": self.model,
+            "messages": messages,
+            "max_tokens": max_tokens,
+            "temperature": 0,
+        }
+        try:
+            return str(self._post("chat/completions", body)[0]["message"]["content"])
+        except (OSError, ValueError, LookupError, TypeError) as e:
+            raise LlmError(type(e).__name__) from e
+
+    def _post(self, path: str, body: dict) -> list[dict]:
+        request = urllib.request.Request(
+            f"{self.url}/{path}",
+            data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(request, timeout=self.timeout) as r:
+            return json.load(r)["choices"]

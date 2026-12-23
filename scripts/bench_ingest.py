@@ -31,7 +31,7 @@ async def student(base: str, n: int, seconds: float, per_batch: int, begin: floa
     new = {
         "participant": f"bench-{n}",
         "assignment": "bench",
-        "consent": {"accepted": True, "version": "2026-12b"},
+        "consent": {"accepted": True, "version": "2026-12c"},
     }
     s = await asyncio.to_thread(_post, f"{base}/api/sessions", new)
     sio = socketio.AsyncClient()

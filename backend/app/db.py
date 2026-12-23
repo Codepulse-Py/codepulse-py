@@ -1,11 +1,11 @@
-"""PostgreSQL tables for consent, sessions, events (#20) and detections (#23)."""
+"""PostgreSQL tables for consent, sessions, events (#20), detections (#23) and hints (#24)."""
 
 from __future__ import annotations
 
 import uuid
 from datetime import datetime
 
-from sqlalchemy import BigInteger, DateTime, ForeignKey, String, UniqueConstraint, func
+from sqlalchemy import BigInteger, DateTime, ForeignKey, Index, String, UniqueConstraint, func, text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -81,6 +81,34 @@ class Detection(Base):
     analysis_ms: Mapped[int]
     llm_ms: Mapped[int]
     created_at: Mapped[datetime] = mapped_column(Timestamp, server_default=func.now())
+
+    @property
+    def key(self) -> tuple[int, str, str, str]:
+        """The episode it is about, as in ``backend.worker.analysis``."""
+        return (self.start_ms, self.file, self.detector, self.rule)
+
+
+class Hint(Base):
+    """Help that was given. The unresolved ones of a student are what the next level is from."""
+
+    __tablename__ = "hints"
+    __table_args__ = (
+        Index("one_hint_per_level", "session_id", "label", "level", unique=True,
+              postgresql_where=text("resolved_at IS NULL")),
+    )  # fmt: skip
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    session_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("sessions.id", ondelete="CASCADE"))
+    detection_id: Mapped[int] = mapped_column(ForeignKey("detections.id", ondelete="CASCADE"))
+    label: Mapped[str] = mapped_column(String(32))
+    level: Mapped[int]
+    at_ms: Mapped[int] = mapped_column(BigInteger)  # client clock
+    line: Mapped[int]
+    content: Mapped[dict] = mapped_column(JSONB)
+    written_by: Mapped[str] = mapped_column(String(100))  # a model's name, or "template"
+    created_at: Mapped[datetime] = mapped_column(Timestamp, server_default=func.now())
+    delivered_at: Mapped[datetime | None] = mapped_column(Timestamp)  # the student's page got it
+    resolved_at: Mapped[datetime | None] = mapped_column(Timestamp)
 
 
 class Database:

@@ -93,7 +93,17 @@ aside {
   flex-direction: column;
   gap: 1.25rem;
 }
-.hints ol { margin: 0; padding-left: 1.25rem; }
+.hints { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.hint { border-left: 3px solid var(--accent, #3b6fd4); padding-left: 0.75rem; }
+.hint h3, .hint p { margin: 0 0 0.4rem; }
+.hint h3 { font-size: 1rem; }
+.hint code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.hint figure { margin: 0.5rem 0; }
+.hint figcaption { font-size: 0.85rem; color: var(--muted); }
+.hint pre { white-space: pre; overflow-x: auto; overflow-wrap: normal; }
+.hint pre.diagram { font-size: 12px; line-height: 1.25; }
+.hints summary { cursor: pointer; }
+.hints details .hint { margin-top: 0.75rem; border-left-color: var(--line); }
 .stdin { display: grid; gap: 0.4rem; font-weight: 600; font-size: 0.95rem; }
 .stdin textarea { font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; resize: vertical; }
 dialog { border: 1px solid var(--line); border-radius: 10px; max-width: 26rem; background: var(--bg); color: var(--text); }

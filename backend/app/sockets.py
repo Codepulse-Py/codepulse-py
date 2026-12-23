@@ -1,4 +1,5 @@
-"""Socket.IO endpoint: authenticated clients send event batches (#20) and run programs (#22)."""
+"""Socket.IO endpoint: authenticated clients send event batches (#20) run programs (#22) and get
+hints (#24)."""
 
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ from redis.exceptions import RedisError
 
 from backend.app import ingest, sandbox
 from backend.app.db import Database
+from backend.app.hints import Delivery
 from backend.app.ingest import IngestError
 from backend.app.schedule import Schedule
 from backend.app.schemas import BATCH, RUN, RunIn
@@ -53,7 +55,7 @@ def create_sio(
     get_db: Callable[[], Database | None],
     get_schedule: Callable[[], Schedule | None],
     origins: list[str],
-) -> socketio.AsyncServer:
+) -> tuple[socketio.AsyncServer, Delivery]:
     sio = socketio.AsyncServer(
         async_mode="asgi",
         cors_allowed_origins=origins,
@@ -63,6 +65,7 @@ def create_sio(
         async_handlers=False,
     )
 
+    delivery = Delivery(sio, get_db)
     running: set[uuid.UUID] = set()  # sessions with a program running
 
     @sio.event
@@ -79,6 +82,11 @@ def create_sio(
         await sio.save_session(sid, {"session_id": session_id})
         # Where to resume: the client resends everything after last_id.
         await sio.emit("ready", {"last_id": last_id}, to=sid)
+        delivery.join(sid, session_id)
+
+    @sio.event
+    async def disconnect(sid, *_):
+        delivery.leave(sid)
 
     @sio.event
     async def events(sid, data=None):
@@ -133,4 +141,4 @@ def create_sio(
             running.discard(session_id)
         await sio.emit("run_end", {"id": request.id, **result}, to=sid)
 
-    return sio
+    return sio, delivery

@@ -8,7 +8,7 @@ How the editor (#21) sends keystrokes to the API (#20), and how they are stored.
    Without `accepted: true` and the current consent version it answers 422 and stores nothing.
 
    ```json
-   {"participant": "P01", "assignment": "Lab1", "consent": {"accepted": true, "version": "2026-12b"}}
+   {"participant": "P01", "assignment": "Lab1", "consent": {"accepted": true, "version": "2026-12c"}}
    ```
 
    `participant` is a pseudonymous code (`A-Z a-z 0-9 _ -`), so e-mail addresses and names with
@@ -57,7 +57,7 @@ Running the program itself is described in [sandbox.md](sandbox.md).
 - PostgreSQL tables: `sessions`, `consents`, `events` (`backend/app/db.py`). They are created at
   start-up. There are no migrations yet, so changing a column needs one, or a fresh database.
 - Only a hash of the token is stored.
-- **Withdrawing** deletes the session's events and detections, and keeps the consent record with its withdrawal time.
+- **Withdrawing** deletes the session's events, detections and hints, and keeps the consent record with its withdrawal time.
 - Error replies and logs leave out the student's code.
 
 ## Using the events

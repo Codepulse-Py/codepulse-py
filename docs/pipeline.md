@@ -5,7 +5,7 @@ so a slow model never delays keystrokes.
 
 ```
 editor ─ events ─► API ─► PostgreSQL ◄─ new events ─ worker ─ prompt ─► model (LLM_URL)
-                    └─► Redis: "look at this session in 10 s" ─► └─► detections, flags
+                    └─► Redis: "look at this session in 10 s" ─► └─► detections, hints
 ```
 
 ## Every 10 s
@@ -18,8 +18,8 @@ editor ─ events ─► API ─► PostgreSQL ◄─ new events ─ worker ─ 
    once) that has not been judged yet, the model is asked once, at the end of the first window that
    ends at least **30 s after the pattern appeared**.
 4. The answer is stored in `detections`. If the most likely label is not `NONE` and its probability
-   is at least `CONFIDENCE_THRESHOLD`, it is **flagged**, and its id goes to the Redis stream
-   `codepulse:flags` for the intervention engine (#24). Nothing is shown to the student yet.
+   is at least `CONFIDENCE_THRESHOLD`, it is **flagged**, and the student may get a hint
+   ([interventions.md](interventions.md)).
 
 ### Why the model is not asked every 10 s
 
@@ -82,11 +82,11 @@ probability 0.9, so the whole path can be tested without a GPU. Serving the fine
 
 ## Privacy
 
-- Withdrawing deletes the session's detections with its events. An answer that arrives afterwards
-  is not stored.
-- Redis holds only session and detection ids. Logs hold no student code.
+- Withdrawing deletes the session's detections and hints with its events. An answer that arrives
+  afterwards is not stored.
+- Redis holds session ids and, for one hour, the questions the model wrote. Logs hold no student code.
 - The consent text says that the recording is checked by an AI model run by the project
-  (version `2026-12b`).
+  (version `2026-12c`).
 - The worker sends code only to `LLM_URL`. It must be a server run by the project.
 
 ## Speed
