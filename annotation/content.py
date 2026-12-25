@@ -94,9 +94,29 @@ def trace(events: list[Event], anchor: int, runs: dict, lines_before: dict[int, 
     ]
 
 
+def states(item, run_events: list[Event], runs: dict, texts: dict) -> list[dict]:
+    """The file 30 s before the moment, at every run and 30 s after it."""
+    at = [(item.anchor_ms - CONTEXT_MS, "30 s before")]
+    at += [(e.timestamp, f"ran: {_run_text(runs.get(e.timestamp))}") for e in run_events]
+    at.append((item.anchor_ms + CONTEXT_MS, "30 s later"))
+    return [
+        {
+            "t": round((int(t) - int(item.anchor_ms)) / 1000, 1),
+            "what": what,
+            "code": texts.get((t, item.file), ""),
+        }
+        for t, what in at
+    ]
+
+
 def session_content(items: pd.DataFrame, events: list[Event], runs: dict) -> list[dict]:
     """Content for every item of one session (events in replay order)."""
-    wanted = sorted({t for a in items.anchor_ms for t in (a, a + CONTEXT_MS)})
+    run_at = {
+        a: [e for e in events if e.kind == "run" and abs(e.timestamp - a) <= CONTEXT_MS]
+        for a in items.anchor_ms
+    }
+    wanted = {t for a in items.anchor_ms for t in (a - CONTEXT_MS, a, a + CONTEXT_MS)}
+    wanted = sorted(wanted | {e.timestamp for es in run_at.values() for e in es})
     files: dict[str, FileState] = {}
     lines_before: dict[int, int] = {}
     texts: dict[tuple[int, str], str] = {}
@@ -136,6 +156,7 @@ def session_content(items: pd.DataFrame, events: list[Event], runs: dict) -> lis
                 "code_after_30s": after,
                 "flagged": flagged,
                 "trace": trace(events, int(item.anchor_ms), runs, lines_before),
+                "states": states(item, run_at[item.anchor_ms], runs, texts),
             }
         )
     return out

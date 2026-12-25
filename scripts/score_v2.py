@@ -1,6 +1,6 @@
 """Score the v2 fine-tunes against v1 and the baselines (docs/finetune_v2.md).
 
-    python scripts/score_v2.py [RUNS_DIR] [--locked]
+    python scripts/score_v2.py [RUNS_DIR] [--locked] [--indentation-rule]
 
 RUNS_DIR (default data/interim/runs_v2) holds ``<model>_<syn|real>/fold{k}_{val,test}_e{n}.csv``
 and ``final_<model>/locked.csv`` from notebooks/finetune_v2.py.
@@ -11,8 +11,9 @@ and ``final_<model>/locked.csv`` from notebooks/finetune_v2.py.
 - **2021 test**: mean ± sd over the rounds, and the five test folds pooled, on the items of v1.
 - **2019 locked half**: only with ``--locked``, once, after the final model is chosen.
 
-Windows without a detector flag are answered NONE, as in the live system. Writes
-eval/results/fusion_v2.json.
+Windows without a detector flag are answered NONE, as in the live system. With
+``--indentation-rule``, ``annotation.moves`` answers the indentation candidates and the model the
+others. Writes eval/results/fusion_v2.json, or fusion_v2_rule.json with the rule.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from annotation.moves import TRIED  # noqa: E402
 from evaluation import fusion_scores as fs  # noqa: E402
 from evaluation.metrics import macro_f1, mean_sd, per_class  # noqa: E402
 from scripts.baseline_xgb import _labelled  # noqa: E402
@@ -36,6 +38,7 @@ from scripts.baseline_xgb import _labelled  # noqa: E402
 RUNS = ROOT / "data" / "interim" / "runs_v2"
 SPLIT = ROOT / "data" / "split_2019_v2.json"
 OUT = ROOT / "eval" / "results" / "fusion_v2.json"
+DEPTHS = ROOT / "data" / "indentation_depths.csv"
 FILE = re.compile(r"^fold(\d)_(val|test)_e(\d)\.csv$")
 
 
@@ -47,6 +50,15 @@ def scored(part: pd.DataFrame, pred: dict[str, str]) -> dict:
     got = [pred.get(i, "NONE") for i in part.item_id]
     rows = per_class(list(part.truth), got, list(part.weight), list(part.covered))
     return {"macro_f1": macro_f1(rows), "per_class": rows}
+
+
+def with_rule(p: pd.DataFrame, depths: dict[str, int]) -> pd.DataFrame:
+    """The predictions with the indentation candidates (the keys of ``depths``) by the rule."""
+    rule = [
+        ("indentation_scope" if depths[i] >= TRIED else "NONE") if i in depths else label
+        for i, label in zip(p.id, p.pred, strict=True)
+    ]
+    return p.assign(pred=rule)
 
 
 def log_loss(p: pd.DataFrame) -> float:
@@ -69,7 +81,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="?", type=Path, default=RUNS)
     ap.add_argument("--locked", action="store_true")
+    ap.add_argument("--indentation-rule", action="store_true")
     args = ap.parse_args()
+    depths = {}
+    if args.indentation_rule:
+        depths = pd.read_csv(DEPTHS).set_index("item_id").depths.to_dict()
+    out = OUT.with_name("fusion_v2_rule.json") if args.indentation_rule else OUT
     df = _labelled()
     fold = pd.to_numeric(df.fold, errors="coerce")
     preds: dict = {}  # (configuration, epoch) -> split -> round -> predictions
@@ -77,7 +94,9 @@ def main() -> int:
         for f in sorted(d.iterdir()):
             if m := FILE.match(f.name):
                 key = (d.name, int(m[3]))
-                preds.setdefault(key, {}).setdefault(m[2], {})[int(m[1])] = fs.read_predictions(f)
+                preds.setdefault(key, {}).setdefault(m[2], {})[int(m[1])] = with_rule(
+                    fs.read_predictions(f), depths
+                )
     whole = {c: v for c, v in preds.items() if len(v["val"]) == len(v["test"]) == 5}
 
     def fold_score(p, split, k):
@@ -123,7 +142,7 @@ def main() -> int:
         )
     if args.locked:
         (path,) = args.runs.glob("final_*/locked.csv")
-        p = fs.read_predictions(path)
+        p = with_rule(fs.read_predictions(path), depths)
         students = json.loads(SPLIT.read_text())["locked_test"]
         part = df[(df.cohort.astype(str) == "2019") & df.subject.isin(students)]
         flagged = part[part.kind == "candidate"]
@@ -136,7 +155,7 @@ def main() -> int:
             "rules_on_candidates": scored(flagged, rules),
             "whole_population": scored(part, pred),
         }
-    OUT.write_text(json.dumps(result, indent=1) + "\n")
+    out.write_text(json.dumps(result, indent=1) + "\n")
     for name, t in table.items():
         sd = t["test_mean_sd"]
         print(f"{name:20} val {t['val_pooled']:.3f} (loss {t['val_log_loss']:.3f})  test pooled "

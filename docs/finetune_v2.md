@@ -143,6 +143,46 @@ Every configuration on the test folds, for information only:
 
 - The larger model helped more than the simulated sessions: on validation, 0.541 to 0.630 with real
   data only, then 0.683 with simulated sessions.
-- `indentation_scope` is the class to work on, with training and validation data only.
+- `indentation_scope` was the class to work on. See the next section.
 - The live pipeline still builds the v1 prompt. It needs the v2 prompt before this model can be
   served (#18).
+
+## Follow-up: a rule for `indentation_scope`
+
+**Why the model missed it.** In 8 of the 9 `indentation_scope` positives of that detector in the
+2019 training half, the student runs the same statement (mostly `break`) at one depth after another.
+The trace shows this only as `typed '\t' at line 38`, so the model has to work out the blocks.
+
+**The rule** (`annotation/moves.py`). Follow each statement through the code at every run within
+30 s of the moment. If one statement ran at two depths or more, the answer is `indentation_scope`,
+otherwise NONE. It answers the candidates of the indentation detector; the model answers the others.
+No model was trained again.
+
+The rule and its limit of two were set on the 2019 training half, then scored on 2021:
+
+| `indentation_scope`, candidates of its detector | Found | False alarms | Missed | F1 |
+|---|---:|---:|---:|---:|
+| 2019 training half (rule set here) | 8 | 6 | 1 | 0.70 |
+| 2021 | 9 | 5 | 2 | 0.72 |
+
+Macro-F1 of the whole system (`python scripts/score_v2.py --locked --indentation-rule`,
+`eval/results/fusion_v2_rule.json`):
+
+| | Model only | Model and rule | Rules | XGBoost |
+|---|---:|---:|---:|---:|
+| 2021, choice per round | 0.476 ± 0.083 | **0.563 ± 0.089** | 0.430 | 0.484 |
+| 2021, folds pooled | 0.482 | **0.647** (95% 0.44 to 0.76) | 0.481 | |
+| 2019 locked half, **second use** | 0.539 | 0.777 (95% 0.46 to 0.88) | 0.280 | |
+
+- **Gaps on 2021:** +0.133 ± 0.133 to the rules and +0.080 ± 0.128 to XGBoost over five rounds.
+- **The 0.777 is not a clean test.** The rule was written because the first score on this half showed
+  that no `indentation_scope` case was found. No case in it was read, but the official result on
+  unseen data stays 0.539. A clean figure needs newly labelled sessions.
+- **Not all of the 2021 gain is the rule.** With the rule the validation folds pick another epoch in
+  round 0, which also finds one `identity_literal` case.
+- The final model stays the same: Qwen3.5-9B, real and simulated, epoch 1 (validation 0.732 with the
+  rule, still the highest).
+- **Label limit.** Whole blocks that are indented again are `indentation_scope` in 8 items and NONE
+  in 2 (`docs/agreement.md`). Two of the 7 counted cases in the locked half are of this kind.
+- The live pipeline does not use the rule yet. `session_content`, which it calls, already returns
+  the states that the rule needs.
