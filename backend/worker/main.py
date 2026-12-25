@@ -35,6 +35,7 @@ from detectors.base import Finding
 
 log = logging.getLogger("worker")
 CLOCK_ROWS = 50  # recent events used to compare the clocks
+RULE = "indentation-rule"  # stored as the model of the answers that the rule gives
 KEEP_SESSIONS = 200  # in memory; another one is read again from the database
 
 
@@ -117,10 +118,14 @@ class Worker:
 
     async def decide(self, session_id: uuid.UUID, c: Candidate, analysed_ms: int) -> None:
         began = time.perf_counter()
-        probs = await asyncio.to_thread(self.llm.label_probs, c.messages)
+        # The threshold is about the model's probabilities. The rule's answer is yes or no.
+        model, threshold, probs = RULE, 0.0, c.probs
+        if probs is None:
+            model, threshold = self.llm.model, self.threshold
+            probs = await asyncio.to_thread(self.llm.label_probs, c.messages)
         llm_ms = round((time.perf_counter() - began) * 1000)
         label = max(probs, key=probs.get)
-        flagged = label != NONE and probs[label] >= self.threshold
+        flagged = label != NONE and probs[label] >= threshold
         start_ms, file, detector, rule = c.key
         row = {
             "session_id": session_id,
@@ -133,9 +138,9 @@ class Worker:
             "label": label,
             "confidence": probs[label],
             "probs": probs,
-            "threshold": self.threshold,
+            "threshold": threshold,
             "flagged": flagged,
-            "model": self.llm.model,
+            "model": model,
             "analysis_ms": analysed_ms,
             "llm_ms": llm_ms,
         }
@@ -148,8 +153,8 @@ class Worker:
         if detection_id is None:
             return  # another worker was faster
         log.info(
-            "session %s: %s %.2f (detector %s, line %d)%s; analysis %d ms, model %d ms",
-            session_id, label, probs[label], detector, c.line, " FLAG" if flagged else "",
+            "session %s: %s %.2f by %s (detector %s, line %d)%s; analysis %d ms, model %d ms",
+            session_id, label, probs[label], model, detector, c.line, " FLAG" if flagged else "",
             analysed_ms, llm_ms,
         )  # fmt: skip
 

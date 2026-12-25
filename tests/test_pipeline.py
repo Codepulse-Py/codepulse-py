@@ -146,17 +146,41 @@ def test_fed_in_pieces_it_finds_the_episodes_the_offline_code_finds():
     assert len(want) > 3 and got == want
 
 
-def test_the_prompt_holds_code_change_flag_run_and_behaviour():
+def test_the_prompt_holds_code_change_flag_and_trace():
     typist = Typist().type(BAD).run()
     typist.t += 12_000
     typist.type("# hm")
     (c,) = live(typist.rows).step(typist.t + 40_000).ready
     system, user = (m["content"] for m in c.messages)
     assert "Answer with exactly one line" in system
-    for part in ("File: main.py", ">>   2 | print(xs[len(xs) / 2])", "+# hm",
-                 "(int_division), line 2", "- TypeError: 1", "- runs that raised an error: 1",
-                 "- share of time unparseable: "):  # fmt: skip
+    for part in ("File: main.py", ">>    2 | print(xs[len(xs) / 2])", "+# hm",
+                 "(int_division). Detector: line 2", "ran main.py: error (TypeError)",
+                 "typed '# hm' at line 3"):  # fmt: skip
         assert part in user, part
+    assert "live" not in user and c.probs is None  # not the cohort; the model answers
+
+
+LOOP = "for i in range(9):\n    if i == 3:\n        print(i)\n"
+
+
+def moving_break(t=T0, move=True):
+    """A ``break`` that ends the first pass, is run and (with ``move``) tried at another depth."""
+    typist = Typist(t).type(LOOP + "    break\n").run(0, "")
+    typist.t += 3_000
+    if move:
+        typist.edit(len(LOOP), "    ")
+        typist.t += 2_000
+    typist.run(0, "")
+    return typist
+
+
+@pytest.mark.parametrize("move", [True, False])
+def test_a_rule_answers_for_the_indentation_detector(move):
+    typist = moving_break(move=move)
+    found = live(typist.rows).step(typist.t + 40_000).ready
+    (c,) = [c for c in found if c.key[2] == "indentation_scope"]
+    assert max(c.probs, key=c.probs.get) == ("indentation_scope" if move else "NONE")
+    assert sum(c.probs.values()) == pytest.approx(1)
 
 
 def test_the_pause_the_student_is_in_counts():
@@ -202,7 +226,7 @@ def test_a_label_of_several_tokens_is_summed_without_the_generated_one():
 
 def test_the_chat_template():
     assert chat_prompt([{"role": "system", "content": "a"}, {"role": "user", "content": "b"}]) == (
-        "<|im_start|>system\na<|im_end|>\n<|im_start|>user\nb<|im_end|>\n<|im_start|>assistant\nlabel:"
+        "<|im_start|>system\na<|im_end|>\n<|im_start|>user\nb<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nlabel:"
     )
 
 
@@ -297,6 +321,17 @@ def test_a_misconception_is_stored_and_helped_with_once(stub, clock_ahead_ms):
         (h,) = await hints(db)
         assert (h.detection_id, h.level, h.line, h.label) == (d.id, 1, 2, "int_division")
         assert "len(xs) / 2" in h.content["text"]
+
+    with_services(test)
+
+
+@needs_services
+def test_the_rule_flags_without_a_model():
+    async def test(db, schedule):
+        sid = await store(db, moving_break(now_ms() - 60_000).rows)
+        await Worker(db, schedule, Llm("http://127.0.0.1:9/v1", "x", timeout=1), 0.75).look(sid)
+        (d,) = await detections(db)
+        assert (d.label, d.model, d.flagged) == ("indentation_scope", "indentation-rule", True)
 
     with_services(test)
 

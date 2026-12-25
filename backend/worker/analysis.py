@@ -1,8 +1,9 @@
 """What the live pipeline asks the model, and when (#23). No database, queue or network here.
 
-The question is the one the model was trained on (docs/fusion_dataset.md): for each *persistent*
+The question is the one the model was trained on (docs/finetune_v2.md): for each *persistent*
 detector episode, once, 30 s after the pattern first appeared, does the student hold the
-misconception? The states, features, detectors, episodes and prompt are the offline code.
+misconception? The replay, detectors, episodes and prompt are the offline code. The episodes of the
+indentation detector are answered by a rule and need no model.
 """
 
 from __future__ import annotations
@@ -13,20 +14,27 @@ from dataclasses import dataclass, replace
 
 import pandas as pd
 
+from annotation.codebook import NONE
 from annotation.content import CONTEXT_MS, session_content
+from annotation.moves import TRIED, depths_tried
 from backend.app.convert import to_replay_events
 from backend.app.db import StoredEvent
 from detectors import StructuralAnalyzer
 from detectors.base import Finding
-from features.windows import STRIDE_MS, WINDOW_MS, RunOutcome, session_windows
+from features.windows import STRIDE_MS, WINDOW_MS, RunOutcome
 from mining.episodes import Episode, EpisodeTracker
-from models.fusion_data import SYSTEM, prompt
+from models.fusion_v2 import SYSTEM, prompt
 from replay.engine import FileState
 from replay.progsnap import Event
 
 # An answer later than this helps nobody: the model was down, or events arrived after a long
 # time offline.
 MAX_LATE_MS = 5 * 60_000
+
+INDENTATION = "indentation_scope"
+# How often the rule was right on the 183 labelled candidates of 2021 and the 2019 training half:
+# 17 of 28 when it said yes, 152 of 155 when it said no.
+RULE_YES, RULE_NO = 17 / 28, 152 / 155
 
 Key = tuple[int, str, str, str]  # (start of the episode in ms, file, detector, rule)
 
@@ -37,6 +45,7 @@ class Candidate:
     line: int
     present: bool  # is the pattern still in the code?
     messages: list[dict]  # the chat prompt
+    probs: dict[str, float] | None = None  # the rule's answer; None: ask the model
 
 
 @dataclass(frozen=True)
@@ -54,9 +63,10 @@ def _key(ep: Episode) -> Key:
     return (ep.start_ms, ep.file, ep.detector, ep.rule)
 
 
-def _window(rows: list[dict], since: int, until: int) -> dict:
-    """The first window ending in [since, until]. Empty if the student did nothing in it."""
-    return next((r for r in rows if since <= r["window_end_ms"] <= until), {})
+def indentation_rule(states: list[dict]) -> dict[str, float]:
+    """Did one statement run at several depths? (docs/finetune_v2.md)"""
+    yes = RULE_YES if depths_tried(states) >= TRIED else 1 - RULE_NO
+    return {INDENTATION: yes, NONE: 1 - yes}
 
 
 class LiveSession:
@@ -154,7 +164,7 @@ class LiveSession:
         if self._t0 is None:
             return Step([], None)
         now = max(now, self.events[-1].timestamp)
-        ready: list[tuple[Episode, int]] = []
+        ready: list[Episode] = []
         later: list[int] = []
         for ep in self._episodes(now):
             due = decision_ms(self._t0, ep.start_ms)
@@ -163,38 +173,33 @@ class LiveSession:
             if due > now:
                 later.append(due)
             elif ep.persistent:
-                ready.append((ep, due))
-        candidates = self._candidates(ready, now) if ready else []
+                ready.append(ep)
+        candidates = self._candidates(ready) if ready else []
         return Step(candidates, min(later, default=None))
 
-    def _candidates(self, ready: list[tuple[Episode, int]], now: int) -> list[Candidate]:
+    def _candidates(self, ready: list[Episode]) -> list[Candidate]:
         items = pd.DataFrame(
             {
                 "item_id": "",
                 "kind": "candidate",
                 "cohort": "live",
-                "file": [ep.file for ep, _ in ready],
-                "detector": [ep.detector for ep, _ in ready],
-                "rule": [ep.rule for ep, _ in ready],
-                "anchor_ms": [ep.start_ms for ep, _ in ready],
+                "file": [ep.file for ep in ready],
+                "detector": [ep.detector for ep in ready],
+                "rule": [ep.rule for ep in ready],
+                "anchor_ms": [ep.start_ms for ep in ready],
             }
         )
         contents = session_content(items, self.events, self.runs)
-        rows = session_windows("", "", self.events, self.runs, now=now)
-        out = []
-        for (ep, due), item in zip(ready, contents, strict=True):
-            at = _window(rows, ep.start_ms, ep.start_ms + STRIDE_MS)
-            post = _window(rows, ep.start_ms + CONTEXT_MS, due)
-            user = prompt(item, at, post, "fusion")
-            out.append(
-                Candidate(
-                    key=_key(ep),
-                    line=ep.line,
-                    present=ep.absent_since is None,
-                    messages=[
-                        {"role": "system", "content": SYSTEM},
-                        {"role": "user", "content": user},
-                    ],
-                )
+        return [
+            Candidate(
+                key=_key(ep),
+                line=ep.line,
+                present=ep.absent_since is None,
+                messages=[
+                    {"role": "system", "content": SYSTEM},
+                    {"role": "user", "content": prompt(item)},
+                ],
+                probs=indentation_rule(item["states"]) if ep.detector == INDENTATION else None,
             )
-        return out
+            for ep, item in zip(ready, contents, strict=True)
+        ]

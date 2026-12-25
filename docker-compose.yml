@@ -46,7 +46,7 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-codepulse}:${POSTGRES_PASSWORD:-codepulse}@postgres:5432/${POSTGRES_DB:-codepulse}
       REDIS_URL: redis://redis:6379/0
       LLM_URL: ${LLM_URL:-http://vllm:8200/v1}
-      LLM_MODEL: ${LLM_MODEL:-qwen2.5-coder-7b-stub}
+      LLM_MODEL: ${LLM_MODEL:-qwen3.5-9b-stub}
       LLM_TIMEOUT: ${LLM_TIMEOUT:-30}
       CONFIDENCE_THRESHOLD: ${CONFIDENCE_THRESHOLD:-0.75}
     depends_on:
@@ -138,7 +138,7 @@ services:
     <<: *python-stub
     command: ["python", "models/serving/vllm_stub.py"]
     environment:
-      MODEL_NAME: qwen2.5-coder-7b-stub
+      MODEL_NAME: qwen3.5-9b-stub
     ports:
       - "8200:8200"
     volumes:

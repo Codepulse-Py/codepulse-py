@@ -20,8 +20,8 @@ The level is **min(5, n)**, with *n* the unresolved detections of that misconcep
 also from earlier sessions with the same participant code. It is worked out in
 `backend/worker/ladder.py`:
 
-- **A detection counts** when the model has confirmed the pattern (`CONFIDENCE_THRESHOLD`) and the
-  pattern is in the code. It counts again if it is still there, or there again, at least **12 active
+- **A detection counts** when the model (`CONFIDENCE_THRESHOLD`) or the indentation rule
+  ([pipeline.md](pipeline.md)) has confirmed the pattern and the pattern is in the code. It counts again if it is still there, or there again, at least **12 active
   windows** (2 minutes of work) after the last hint.
 - **Resolved** after **30 active windows** (5 minutes of work) without the pattern. If it comes back
   after that, the help starts at level 1.
@@ -39,7 +39,7 @@ The proposal leaves both numbers open. They come from the persistent detector ep
 A detection in every 10 s window, read literally, would go through all five levels in 50 seconds,
 before a student could read the first hint.
 
-**Dry run on 2021.** With the recorded sessions and the fine-tuned model's cross-validated answers,
+**Dry run on 2021.** With the recorded sessions and the v1 model's cross-validated answers,
 12 of the 107 sessions with a detector episode would have had hints: 41 in all, at most 7 in one
 session (levels 1 to 5: 14, 9, 7, 6, 5). These students never saw a hint, so real students should
 need fewer of the later levels. The help could be built for all 250 patterns in these sessions.

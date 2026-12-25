@@ -13,60 +13,68 @@ editor ─ events ─► API ─► PostgreSQL ◄─ new events ─ worker ─ 
 1. When a batch with an edit or a run is stored, the API puts the session in a Redis queue, due
    10 s later. A session is in the queue once, however much the student types.
 2. The worker takes a session that is due, reads its new events, and runs the offline code on them:
-   replay, states and windows (Algorithms 1 and 2), and the AST detectors (Algorithm 3).
+   replay and the AST detectors (Algorithm 3).
 3. For each **persistent** detector episode (`mining/episodes.py`: 10 s or longer, or run at least
-   once) that has not been judged yet, the model is asked once, at the end of the first window that
-   ends at least **30 s after the pattern appeared**.
+   once) that has not been judged yet, there is one answer, at the end of the first window that
+   ends at least **30 s after the pattern appeared**:
+   - the episodes of the indentation detector are answered by a **rule** (below);
+   - for all others the **model** is asked.
 4. The answer is stored in `detections`. If the most likely label is not `NONE` and its probability
    is at least `CONFIDENCE_THRESHOLD`, it is **flagged**, and the student may get a hint
-   ([interventions.md](interventions.md)).
+   ([interventions.md](interventions.md)). The threshold does not apply to the rule.
+
+### The indentation rule
+
+If one statement ran at two depths or more within 30 s of the moment, the answer is
+`indentation_scope`, otherwise `NONE` (`annotation/moves.py`; results in
+[finetune_v2.md](finetune_v2.md)). It is stored with the model name `indentation-rule` and
+threshold 0. Its confidence is how often it was right on the 183 labelled candidates of 2021 and the
+2019 training half: 0.61 (17 of 28) for `indentation_scope` and 0.98 (152 of 155) for `NONE`. **So about 4
+in 10 indentation flags are wrong**; the first help is only a question. It works without a model
+server.
 
 ### Why the model is not asked every 10 s
 
-The features and detectors run every 10 s; the model answers only the question it was trained and
+The detectors run every 10 s; the model answers only the question it was trained and
 tested on. In the labelled 2021 data, all 400 windows without a detector flag are `NONE`, so asking
 about them could only add false alarms, and 30 s after the start of an episode is the moment used in
 training. The cost is that a misconception no detector sees is not found live either.
 
 ## The same input as in training
 
-`scripts/check_live_prompts.py` feeds the 2021 sessions through the live code, only up to the moment
-of each decision, and compares the prompts with the test set of the cross-validation:
+The prompt is that of fine-tune v2 (`models/fusion_v2.py`): code, change, and the trace of edits and
+runs. `scripts/check_live_prompts.py` feeds the 2021 sessions through the live code, only up to the
+moment of each decision, and compares the prompts with the test set of the cross-validation:
 
 | 268 flagged candidates | |
 |---|---:|
 | Asked about live, with the same code, change and detector flags | 268 |
-| Prompt identical | 99 |
-| Behaviour numbers differ | 139 |
-| The dataset used a later window, after a break; live, nothing has been recorded yet | 30 |
+| Prompt identical | 225 |
+| Trace differs | 43 |
+| Answer of the indentation rule the same | 147 of 147 |
 
-The numbers that differ are mostly times in a state: offline, a pause is labelled by its final length
-and a run by its known result, which are not known yet live. To see if this matters, the tested
-model (fusion, the round where the student was unseen) scored both prompts for all 35 misconception
-items among these 169, and for 35 random `NONE` items:
-
-| | Offline prompt | Live prompt |
-|---|---:|---:|
-| Correct label, 35 misconceptions | 22 | 22 |
-| Correct label, 35 `NONE` | 31 | 31 |
-| Flagged at 0.75 | 23 | 23 |
-
-The top label and the flag were the same for all 70. The label probabilities moved by 0.011 or less
-for 9 in 10 items, and by 0.33 at most.
+Where the trace differs, it is the result of a run: live it says "outcome not logged" while the
+program is still running or if its end was not recorded. Whether this changes the model's answers has
+not been measured.
 
 ## The model
 
-`LLM_URL` is an OpenAI-compatible server. As in the evaluation ([finetune.md](finetune.md)), the
+`LLM_URL` is an OpenAI-compatible server. As in the evaluation ([finetune_v2.md](finetune_v2.md)), the
 confidence of a label is the probability of its tokens after `label:`, over the 8 labels. The worker
 sends the prompt with each label appended to `/v1/completions` with `echo` and `logprobs`.
 
+The chat format is that of Qwen3.5 with thinking off, as in training; it was compared with the model's
+own template on the 268 prompts. **A v1 adapter (Qwen2.5-Coder) must not be served to this worker**:
+the prompt and the chat format are different.
+
 By default this is the **stub**, which is not a model: it repeats the detector's flag with
-probability 0.9, so the whole path can be tested without a GPU. Serving the fine-tuned model is #18.
+probability 0.9, so the whole path can be tested without a GPU. Serving the
+fine-tuned model (Qwen3.5-9B with the final v2 adapter) is #18.
 
 | Setting | Default | |
 |---|---|---|
 | `LLM_URL` | `http://vllm:8200/v1` | Model server |
-| `LLM_MODEL` | `qwen2.5-coder-7b-stub` | Model name; stored with every detection |
+| `LLM_MODEL` | `qwen3.5-9b-stub` | Model name; stored with every detection |
 | `LLM_TIMEOUT` | `30` | Seconds to wait for an answer |
 | `CONFIDENCE_THRESHOLD` | `0.75` | Provisional; to be calibrated in #17 |
 
@@ -75,7 +83,7 @@ probability 0.9, so the whole path can be tested without a GPU. Serving the fine
 | What | Result |
 |---|---|
 | Redis is down | Keystrokes are still stored. The API asks for the analysis again every 5 s, for 5 minutes |
-| The model is down | Asked again every 10 s, up to 5 minutes after the decision was due |
+| The model is down | Asked again every 10 s, up to 5 minutes after the decision was due. The indentation rule goes on |
 | A worker stops in the middle | Its session is taken over after 60 s |
 | Two workers take the same session | The second answer is dropped (unique constraint) |
 | The student's clock is wrong | Times are compared through the fastest recent delivery |
@@ -91,7 +99,7 @@ probability 0.9, so the whole path can be tested without a GPU. Serving the fine
 
 ## Speed
 
-- **Analysis:** 10 ms on average for one look at a real 2021 session, 44 ms at p95 and 1.1 s at worst
+- **Analysis:** 8 ms on average for one look at a real 2021 session, 39 ms at p95 and 0.4 s at worst
   (31,976 looks; Apple M5 Pro). The worker reads only the new events of a session it knows.
 - **50 students** typing at once used about a quarter of a CPU core in the worker. Batches were
   acknowledged as fast as before: p50 4.4 ms, p95 5.9 ms, p99 30.3 ms.

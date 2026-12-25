@@ -1,6 +1,6 @@
 """The fine-tuned model, over the OpenAI API: label probabilities (#23) and a question (#24).
 
-As in training and evaluation (docs/finetune.md), the confidence of a label is the probability of
+As in training and evaluation (docs/finetune_v2.md), the confidence of a label is the probability of
 its tokens after ``label:``, renormalised over the eight labels. The server reads the prompt with
 each label appended and returns the log-probability of every token (``echo``).
 """
@@ -14,7 +14,7 @@ import urllib.request
 
 from annotation.codebook import LABELS
 
-MAX_TOKENS = 2048  # as in training: a longer prompt keeps its end
+MAX_TOKENS = 4096  # as in training: a longer prompt keeps its end
 
 
 class LlmError(Exception):
@@ -22,9 +22,9 @@ class LlmError(Exception):
 
 
 def chat_prompt(messages: list[dict]) -> str:
-    """Qwen2.5's chat template, up to where the label goes."""
+    """Qwen3.5's chat template with thinking off, up to where the label goes."""
     turns = "".join(f"<|im_start|>{m['role']}\n{m['content']}<|im_end|>\n" for m in messages)
-    return f"{turns}<|im_start|>assistant\nlabel:"
+    return f"{turns}<|im_start|>assistant\n<think>\n\n</think>\n\nlabel:"
 
 
 def label_logprob(label: str, tokens: list[str], logprobs: list[float | None]) -> float:
@@ -77,6 +77,7 @@ class Llm:
             "model": self.model,
             "messages": messages,
             "max_tokens": max_tokens,
+            "chat_template_kwargs": {"enable_thinking": False},  # it would use up the tokens
             "temperature": 0,
         }
         try:
