@@ -1,0 +1,446 @@
+item_id,label,note,annotator,labelled_at
+R0001,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0002,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0003,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0004,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0005,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0006,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0007,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0008,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0009,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0010,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0011,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0012,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0013,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0014,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0015,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0016,NONE,"Only numbers are copied, so no shared list or object is involved.",A,2026-12-25T14:18:43+00:00
+R0017,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0018,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0019,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0020,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0021,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0022,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0023,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0024,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0025,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0026,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0027,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0028,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0029,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0030,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0031,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0032,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0033,NONE,"Only numbers are copied, so no shared list or object is involved.",A,2026-12-25T14:18:43+00:00
+R0034,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0035,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0036,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0037,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0038,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0039,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0040,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0041,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0042,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0043,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0044,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0045,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0046,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0047,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0048,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0049,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0050,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0051,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0052,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0053,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0054,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0055,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0056,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0057,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0058,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0059,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0060,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0061,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0062,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0063,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0064,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0065,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0066,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0067,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0068,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0069,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0070,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0071,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0072,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0073,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0074,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0075,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0076,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0077,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0078,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0079,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0080,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0081,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0082,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0083,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0084,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0085,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0086,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0087,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0088,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0089,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0090,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0091,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0092,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0093,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0094,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0095,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0096,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0097,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0098,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0099,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0100,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0101,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0102,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0103,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0104,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0105,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0106,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0107,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0108,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0109,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0110,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0111,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0112,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0113,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0114,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0115,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0116,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0117,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0118,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0119,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0120,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0121,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0122,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0123,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0124,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0125,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0126,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0127,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0128,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0129,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0130,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0131,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0132,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0133,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0134,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0135,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0136,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0137,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0138,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0139,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0140,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0141,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0142,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0143,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0144,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0145,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0146,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0147,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0148,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0149,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0150,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0151,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0152,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0153,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0154,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0155,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0156,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0157,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0158,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0159,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0160,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0161,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0162,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0163,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0164,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0165,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0166,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0167,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0168,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0169,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0170,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0171,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0172,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0173,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0174,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0175,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0176,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0177,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0178,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0179,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0180,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0181,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0182,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0183,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0184,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0185,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0186,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0187,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0188,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0189,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0190,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0191,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0192,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0193,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0194,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0195,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0196,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0197,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0198,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0199,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0200,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0201,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0202,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0203,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0204,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0205,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0206,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0207,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0208,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0209,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0210,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0211,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0212,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0213,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0214,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0215,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0216,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0217,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0218,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0219,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0220,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0221,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0222,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0223,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0224,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0225,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0226,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0227,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0228,identity_literal,The student switches between identity and equality on a literal while testing.,A,2026-12-25T14:18:43+00:00
+R0229,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0230,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0231,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0232,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0233,NONE,The operator is changed once while writing.,A,2026-12-25T14:18:43+00:00
+R0234,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0235,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0236,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0237,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0238,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0239,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0240,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0241,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0242,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0243,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0244,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0245,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0246,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0247,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0248,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0249,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0250,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0251,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0252,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0253,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0254,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0255,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0256,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0257,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0258,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0259,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0260,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0261,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0262,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0263,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0264,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0265,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0266,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0267,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0268,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0269,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0270,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0271,NONE,The operator is changed once while writing.,A,2026-12-25T14:18:43+00:00
+R0272,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0273,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0274,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0275,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0276,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0277,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0278,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0279,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0280,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0281,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0282,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0283,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0284,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0285,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0286,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0287,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0288,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0289,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0290,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0291,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0292,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0293,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0294,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0295,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0296,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0297,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0298,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0299,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0300,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0301,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0302,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0303,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0304,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0305,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0306,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0307,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0308,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0309,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0310,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0311,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0312,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0313,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0314,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0315,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0316,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0317,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0318,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0319,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0320,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0321,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0322,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0323,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0324,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0325,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0326,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0327,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0328,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0329,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0330,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0331,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0332,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0333,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0334,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0335,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0336,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0337,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0338,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0339,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0340,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0341,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0342,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0343,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0344,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0345,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0346,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0347,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0348,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0349,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0350,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0351,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0352,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0353,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0354,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0355,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0356,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0357,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0358,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0359,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0360,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0361,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0362,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0363,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0364,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0365,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0366,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0367,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0368,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0369,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0370,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0371,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0372,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0373,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0374,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0375,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0376,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0377,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0378,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0379,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0380,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0381,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0382,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0383,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0384,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0385,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0386,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0387,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0388,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0389,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0390,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0391,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0392,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0393,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0394,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0395,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0396,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0397,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0398,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0399,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0400,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0401,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0402,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0403,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0404,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0405,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0406,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0407,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0408,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0409,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0410,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0411,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0412,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0413,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0414,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0415,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0416,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0417,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0418,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0419,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0420,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0421,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0422,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0423,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0424,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0425,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0426,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0427,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0428,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0429,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0430,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0431,self_confusion,"The missing or extra self causes the error shown, or self is added and removed by trial.",A,2026-12-25T14:18:43+00:00
+R0432,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0433,global_local,The code assigns or declares a module-level name inside a function and the resulting error or repeated moves show the scope is not understood.,A,2026-12-25T14:18:43+00:00
+R0434,NONE,"The scope code is used once or corrected directly, or the error comes from something else.",A,2026-12-25T14:18:43+00:00
+R0435,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0436,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0437,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0438,indentation_scope,"The same lines are run at different depths, or the changed depth causes the error, so the block is placed by trial.",A,2026-12-25T14:18:43+00:00
+R0439,NONE,"self is edited while writing, without an error it causes or repeated trial.",A,2026-12-25T14:18:43+00:00
+R0440,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0441,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0442,NONE,"The operator is typed once or corrected in one step, or the error comes from other code.",A,2026-12-25T14:18:43+00:00
+R0443,NONE,"The lines are moved once, or moved as a block around a new header, without trial.",A,2026-12-25T14:18:43+00:00
+R0444,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00
+R0445,int_division,"A true division gives a float where a whole number is needed, or / and // or int() are swapped by trial.",A,2026-12-25T14:18:43+00:00

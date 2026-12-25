@@ -120,3 +120,37 @@ are random moments with no detector flag, so most should be NONE. Neon is not to
    ```
    Expect 120 labelled, 0 missing and 0 problems.
 5. Commit `data/labels/annotations_ext_B.csv` and `data/labels/annotators.json`.
+
+## Round 3 (89 shared items)
+
+The same task and message, for moments found by behaviour (`docs/label_round3.md`).
+
+1. Build the packets:
+   ```bash
+   python scripts/round3.py packet
+   ```
+   This writes `data/interim/annotation/packets/round3_B/batch_01.md` … `batch_03.md`.
+2. Start a new Neon conversation. Paste the Part 2 message, but change "three batches of 41 items"
+   to "two batches of 40 items and one of 9". Send the batches one at a time.
+3. Save the replies unedited as `out_01.jsonl` … `out_03.jsonl` in the same folder.
+4. Ingest and compare:
+   ```bash
+   python scripts/round3.py ingest --annotator B --model "Gemini Neon <version>" \
+       data/interim/annotation/packets/round3_B/out_*.jsonl
+   python scripts/round3.py report
+   ```
+   Expect 89 labelled and none missing.
+5. Commit `data/labels/annotations_round3_B.csv` and `data/labels/annotators.json`.
+
+### Round 3 discussion (17 disputed items)
+
+1. `python scripts/round3.py discuss --annotator B` writes
+   `data/interim/annotation/packets/round3_discussion/B/discussion.md`.
+2. Paste the whole file into the same Neon conversation. It starts with its own instructions.
+3. Save the reply unedited as `out.jsonl` in the same folder, then:
+   ```bash
+   python scripts/round3.py ingest --discussion --annotator B --model "Gemini Neon <version>" \
+       data/interim/annotation/packets/round3_discussion/B/out.jsonl
+   python scripts/round3.py report
+   ```
+4. The author decides the items that are still disputed.

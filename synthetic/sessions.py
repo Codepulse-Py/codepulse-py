@@ -442,9 +442,12 @@ def _sessions(detector: str, per_class: int, seed: int) -> list[dict]:
     return out
 
 
-def dataset(per_class: int, seed: int = 1400, workers: int = 4) -> list[dict]:
-    """``per_class`` positives and as many NONE for every misconception, all different."""
+def dataset(per_class: int | dict[str, int], seed: int = 1400, workers: int = 4) -> list[dict]:
+    """Positives, and as many NONE, for every misconception, all different.
+
+    ``per_class`` is one number for all, or a number for each class."""
+    want = per_class if isinstance(per_class, dict) else dict.fromkeys(PROGRAMS, per_class)
     with ProcessPoolExecutor(workers) as pool:
-        jobs = [pool.submit(_sessions, d, per_class, seed) for d in PROGRAMS]
+        jobs = [pool.submit(_sessions, d, n, seed) for d, n in want.items()]
         found = [x for job in jobs for x in job.result()]
     return [{**x, "item_id": f"V{n:05d}"} for n, x in enumerate(found, start=1)]

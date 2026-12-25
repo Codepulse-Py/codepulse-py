@@ -1,0 +1,90 @@
+item_id,label,note,annotator,labelled_at
+R0003,indentation_scope,Moved if seedValue == number and its print from inside the inner loop to outside the outer for loop across two runs.,B,2026-12-25T14:31:02+00:00
+R0005,NONE,"Already wrapped num/2 in math.floor() before the TypeError, so switching math.floor() to int() fixes floor's return type rather than expecting / to return an int.",B,2026-12-25T14:31:02+00:00
+R0006,NONE,"Deleted and retyped // 2 in half-written, garbled code without any division error or operator alternation.",B,2026-12-25T14:31:02+00:00
+R0016,NONE,"newGuess is an integer from randint(), not a mutable object, so trying brackets and commenting out the assignment is not variable aliasing.",B,2026-12-25T14:31:02+00:00
+R0019,NONE,Pasted code that already declared global iterationCount properly; the SyntaxError came from C-style ++ rather than scope.,B,2026-12-25T14:31:02+00:00
+R0022,global_local,"Incremented module-level loops inside sumMultiple(), hit UnboundLocalError on run, and moved loops += 1 out of the function instead of declaring global loops.",B,2026-12-25T14:31:02+00:00
+R0028,NONE,"Tried / and // before switching to % to test divisibility by 5, reflecting division-vs-modulo confusion rather than integer-vs-float division.",B,2026-12-25T14:31:02+00:00
+R0035,NONE,"Cleanly changed // to / across turtle coordinate expressions where float division is intended, then ran without error.",B,2026-12-25T14:31:02+00:00
+R0037,indentation_scope,"Dedented if switch: return alternative / else: return chosen out of def monty_hall to column 0 and ran it, hitting SyntaxError.",B,2026-12-25T14:31:02+00:00
+R0043,NONE,"Indented lines 28-34 once, hit SyntaxError from the misplaced colon in range(10, rows + 1 :), and immediately reverted the indentation.",B,2026-12-25T14:31:02+00:00
+R0047,indentation_scope,Repeatedly moved print(string) out of and back into the for loop across error runs and then nested the second if inside the first if.,B,2026-12-25T14:31:02+00:00
+R0060,NONE,Deleted unused global numberSides with no subsequent runs or scope struggle.,B,2026-12-25T14:31:02+00:00
+R0062,global_local,"Had placed global count at module level and in main() rather than in the nested binarySearchRecursive() that increments count, before moving it into the inner function.",B,2026-12-25T14:31:02+00:00
+R0074,NONE,"TypeError came from multiplying uncast string input investmentAmount by a float, and a float result is intended for the investment formula.",B,2026-12-25T14:31:02+00:00
+R0076,int_division,Switched int(... / 8) to float(... / 8) and then changed / to // inside float() on values passed into range().,B,2026-12-25T14:31:02+00:00
+R0078,self_confusion,"Assigned face = Face without instantiating, tried passing self at the call site across NameError and TypeError runs, and kept hitting TypeError on draw_face().",B,2026-12-25T14:31:02+00:00
+R0084,NONE,Made a single indentation adjustment to place lines 12-13 inside a newly typed for loop header.,B,2026-12-25T14:31:02+00:00
+R0086,NONE,Deleted self while filling in incomplete <Fill-In> template placeholders with no program runs.,B,2026-12-25T14:31:02+00:00
+R0092,self_confusion,Repeatedly deleted and retyped self. on __smile inside isSmile() twice within 20 seconds.,B,2026-12-25T14:31:02+00:00
+R0096,NONE,Unindented the pasted function and calls once after deleting def main(): rather than misjudging block scope.,B,2026-12-25T14:31:02+00:00
+R0115,NONE,Made a single pass tabbing lines 40-43 into the for loop and hit SyntaxError from mixed tabs and spaces.,B,2026-12-25T14:31:02+00:00
+R0117,NONE,"Deleted an if header and unindented its body, then typed a new if header and re-indented its body normally.",B,2026-12-25T14:31:02+00:00
+R0118,self_confusion,"Assigned face = Face, hit TypeError on face.draw_face(), tried passing self as an argument (NameError), and deleted self.",B,2026-12-25T14:31:02+00:00
+R0122,NONE,"Fixed a one-off typing slip (selfself) immediately to (self, other) with no program runs.",B,2026-12-25T14:31:02+00:00
+R0125,indentation_scope,"Indented if repeat == ""n"": and its print into the preceding block, ran, then unindented both so print sat at column 0 under the if across further runs.",B,2026-12-25T14:31:02+00:00
+R0131,NONE,Unindented lines after deleting def SumMultiple(number): and hit IndentationError from mixed tabs and spaces.,B,2026-12-25T14:31:02+00:00
+R0136,NONE,"Toggled / and // in if i / 3 trying to test divisibility instead of using %, rather than expecting / to return an integer.",B,2026-12-25T14:31:02+00:00
+R0148,self_confusion,"Called Face.changeMouth() on the class instead of an instance, hit TypeError, edited inside changeMouth(self), and hit TypeError again.",B,2026-12-25T14:31:02+00:00
+R0150,indentation_scope,"Shifted if (sum == number): across multiple indentation depths around runs, ending with it at column 0 before count = count + 1.",B,2026-12-25T14:31:02+00:00
+R0159,global_local,"Wrote global xStart, yStart = 0, 0 at module level, hit an error on run, and split it into two module-level global assignment statements.",B,2026-12-25T14:31:02+00:00
+R0178,indentation_scope,"Indented per1 and per2 into the while loop, stopped the run, and then indented them deeper into the inner for loop where the run errored.",B,2026-12-25T14:31:02+00:00
+R0184,NONE,Wrapped numerator and denominator in int() for a float percentage calculation and hit ZeroDivisionError.,B,2026-12-25T14:31:02+00:00
+R0201,indentation_scope,Shifted mutually exclusive if number == 1 and if number == 2 branches across nested and column-0 indentation depths around program runs.,B,2026-12-25T14:31:02+00:00
+R0205,self_confusion,"Alternated between blob = self.__init__() and blob = Blobber() inside feedBlobber(self, ...) instead of accessing attributes on self.",B,2026-12-25T14:31:02+00:00
+R0207,NONE,Switched between float() and int() while trying to convert string input diameter before dividing by 2 for a circle radius.,B,2026-12-25T14:31:02+00:00
+R0212,NONE,Replaced the file by pasting 778 characters containing a global statement with no scope-related edits.,B,2026-12-25T14:31:02+00:00
+R0217,NONE,Changed / to // once while hitting repeated errors caused by a 3-space IndentationError on import turtle.,B,2026-12-25T14:31:02+00:00
+R0220,indentation_scope,"Moved for i in range(1, num): out of def perfectnumber(num) to column 0 while toggling indentation on lines 8-10 across multiple runs.",B,2026-12-25T14:31:02+00:00
+R0222,global_local,"Wrote global numberSides = test inside else: despite already declaring global numberSides on line 35, and hit SyntaxError on run.",B,2026-12-25T14:31:02+00:00
+R0224,NONE,Edited incomplete half-written code (famList // 2) and deleted it without any program runs.,B,2026-12-25T14:31:02+00:00
+R0228,identity_literal,Replaced == with is in if choice is stay: and ran task1.py before wrapping the input prompt in str().,B,2026-12-25T14:31:02+00:00
+R0230,NONE,"Made a single one-way change from / to // in averageValue() and ran without error, with no trial-and-error or division error.",B,2026-12-25T14:31:02+00:00
+R0234,NONE,"Toggled / and // in if num / fac is True: while trying to test divisibility instead of using %, rather than expecting / to return an integer.",B,2026-12-25T14:31:02+00:00
+R0237,NONE,Deleted four spaces once on line 26 without trial-and-error over block scope.,B,2026-12-25T14:31:02+00:00
+R0242,NONE,"Hit TypeError from applying // 2 to an Orbian object rather than from expecting / to return an integer, then removed the operator.",B,2026-12-25T14:31:02+00:00
+R0243,indentation_scope,"Indented the four if blocks into the while loop, ran the program, and then added two extra tabs to line 33 so the if header sat deeper than its own print body.",B,2026-12-25T14:31:02+00:00
+R0254,NONE,"TypeError came from multiplying uncast string input investmentAmount by a float, and a float result is intended for the investment formula.",B,2026-12-25T14:31:02+00:00
+R0256,NONE,"Changed / to // once while encountering ZeroDivisionError on a float percentage calculation, then deleted both lines.",B,2026-12-25T14:31:02+00:00
+R0257,self_confusion,Used blobber as the first method parameter and repeatedly added and removed self alongside blobber in __init__ before replacing blobber with self across the class.,B,2026-12-25T14:31:02+00:00
+R0264,indentation_scope,"Unindented lines 18-21 out of the for loop, hit an error on run, and then re-indented all four lines back into the loop.",B,2026-12-25T14:31:02+00:00
+R0267,NONE,Deleted an old if number // j == j: line while refactoring the loop variable to i and retyped // with no program runs.,B,2026-12-25T14:31:02+00:00
+R0270,indentation_scope,Repeatedly indented and unindented userNumber = int(userNumber) and the following if block across multiple program runs.,B,2026-12-25T14:31:02+00:00
+R0273,global_local,"Incremented module-level numInteration inside perfectNumber(), hit UnboundLocalError three times, and edited the right-hand side instead of declaring global numInteration.",B,2026-12-25T14:31:02+00:00
+R0281,NONE,"Typed and deleted / within 0.8 seconds with no program runs, and float division works as intended in the comparison.",B,2026-12-25T14:31:02+00:00
+R0311,indentation_scope,"Moved if (numcount = n): across four different tab depths (two tabs, column 0, three tabs, one tab) across four program runs.",B,2026-12-25T14:31:02+00:00
+R0313,NONE,Pasted code using math.floor(num/2) and ran into TypeError twice with no edits in the window.,B,2026-12-25T14:31:02+00:00
+R0315,indentation_scope,"Indented if firstNum == i: and its body under a non-block assignment after a clean run, hit an error, and reverted the indentation.",B,2026-12-25T14:31:02+00:00
+R0325,int_division,Replaced // 2 with 1/2 * inside famList.pop() and ran into TypeError because pop() expects an integer index.,B,2026-12-25T14:31:02+00:00
+R0328,NONE,"Removed a for j loop header, unindented its body to test, and then restored the loop header and indentation normally.",B,2026-12-25T14:31:02+00:00
+R0332,NONE,"Unindented the inner loop once after deleting the enclosing for i header, with no indentation-scope struggle.",B,2026-12-25T14:31:02+00:00
+R0343,NONE,Switched int() casts to float() for an interest-rate division where a float result is intended.,B,2026-12-25T14:31:02+00:00
+R0349,indentation_scope,Indented if zookeeperCheck == ... and its body four spaces deeper than the preceding print statement and ran into IndentationError.,B,2026-12-25T14:31:02+00:00
+R0350,indentation_scope,"Unindented iterations += 1 and then tabbed if i == total: and print(i) deeper than iterations += 1, hitting SyntaxError on two runs.",B,2026-12-25T14:31:02+00:00
+R0351,NONE,"Already wrapped i/2 in math.ceil(), so wrapping with int() and switching to math.floor() addresses math.ceil's return type rather than expecting / to return an integer.",B,2026-12-25T14:31:02+00:00
+R0356,NONE,"Already used math.floor(num/2) before the TypeError, so replacing math.floor with int() fixes floor's return type rather than expecting / to return an integer.",B,2026-12-25T14:31:02+00:00
+R0363,NONE,Unindented the loop body in a single pass after SyntaxError and hit IndentationError from mixed tabs and spaces.,B,2026-12-25T14:31:02+00:00
+R0367,NONE,"Changed / to // once on a turtle rotation angle where float is intended, with no further edits after errors in task1.py.",B,2026-12-25T14:31:02+00:00
+R0375,NONE,Detector false positive: typed // to comment out while True: and then tried \# and /# comment markers.,B,2026-12-25T14:31:02+00:00
+R0385,NONE,"Already used // 2 + 1; the run error came from passing sqrt(number) directly to range(), which was fixed with int(sqrt(...)).",B,2026-12-25T14:31:02+00:00
+R0386,indentation_scope,"Indented seed(var), randint(), and the print check into the inner for fac loop, stopped the run, and then unindented them back to the outer loop.",B,2026-12-25T14:31:02+00:00
+R0392,self_confusion,"Passed self explicitly to bound method calls (self.__drawHead(self), etc.) and hit TypeError on run.",B,2026-12-25T14:31:02+00:00
+R0395,global_local,"Wrote global val inside a function where val is a parameter, left if ""."" in global val:, hit SyntaxError, and removed global.",B,2026-12-25T14:31:02+00:00
+R0396,indentation_scope,Repeatedly tabbed and untabbed line 41's print statement in and out of the for loop across multiple runs.,B,2026-12-25T14:31:02+00:00
+R0398,NONE,Typed // 8 directly while drafting drawRectangle() arguments with no program runs or operator alternation.,B,2026-12-25T14:31:02+00:00
+R0405,NONE,"Indented the for j block into the empty for b loop and ran without error, with no scope trial-and-error.",B,2026-12-25T14:31:02+00:00
+R0414,NONE,Typed global count cleanly while drafting aggienacci() with no program runs or scope struggle.,B,2026-12-25T14:31:02+00:00
+R0418,NONE,Detector false positive: typed // as a comment marker and replaced it with # within 0.7 seconds.,B,2026-12-25T14:31:02+00:00
+R0421,NONE,"Consistently used // and int() across clean runs while testing different loop upper bounds, with no / vs // confusion.",B,2026-12-25T14:31:02+00:00
+R0422,indentation_scope,Repeatedly indented and unindented ratioOneElephant and ratioTwoElephant in and out of the if blocks across four error runs.,B,2026-12-25T14:31:02+00:00
+R0423,NONE,Typed self. attributes while drafting remove_door() with no program runs or adding/removing of self to confirm the misconception.,B,2026-12-25T14:31:02+00:00
+R0426,indentation_scope,"Unindented if Number > 1000: and break out of the while loop across two error runs, re-indented them, and later indented sum += count into another error.",B,2026-12-25T14:31:02+00:00
+R0428,self_confusion,"Called Face.changeMouth(), Face.isSmile(), and other instance methods directly on the Face class and hit TypeError on run.",B,2026-12-25T14:31:02+00:00
+R0431,self_confusion,"Called Face.changeMouth(), Face.changeEmotion(), and Face.changeEyes() directly on the Face class and hit TypeError on run.",B,2026-12-25T14:31:02+00:00
+R0434,global_local,"Tried declaring global baseList = [] inside main() to share it with valuesEntered(), deleted global, and abandoned valuesEntered() by inlining it into main().",B,2026-12-25T14:31:02+00:00
+R0436,NONE,Used // consistently without switching operators or hitting any division error.,B,2026-12-25T14:31:02+00:00
+R0438,indentation_scope,"Tabbed elif and its print deeper under the preceding if, ran the program, and then untabbed elif while leaving its print double-tabbed across further runs.",B,2026-12-25T14:31:02+00:00
+R0439,NONE,Deleted and retyped self. on __drawHead() within 1.4 seconds with no program runs.,B,2026-12-25T14:31:02+00:00
+R0443,NONE,Unindented the loop body in a single clean pass after deleting an enclosing while True: loop.,B,2026-12-25T14:31:02+00:00
+R0444,int_division,"Used i/2 inside range(2, i/2) and hit TypeError on two consecutive runs without fixing the division.",B,2026-12-25T14:31:02+00:00
