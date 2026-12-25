@@ -40,6 +40,11 @@ export function ConsentScreen({ onStart }: { onStart: (s: Session) => void }) {
         <li>When you run your program, and the type of any error</li>
         <li>What the checks found, and the hints you were shown</li>
       </ul>
+      <h2>Who can see it</h2>
+      <p>
+        The instructor can see, by participant code, which misunderstandings were found and how much
+        help you were given. The instructor's page does not show your code.
+      </p>
       <h2>What is not recorded</h2>
       <ul>
         <li>Your name or e-mail address. Do not type them in your code.</li>

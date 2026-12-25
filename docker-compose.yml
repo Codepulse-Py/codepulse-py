@@ -18,6 +18,7 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-codepulse}:${POSTGRES_PASSWORD:-codepulse}@postgres:5432/${POSTGRES_DB:-codepulse}
       REDIS_URL: redis://redis:6379/0
       SANDBOX_SOCKET: /run/sandbox/sandbox.sock
+      INSTRUCTOR_TOKEN: ${INSTRUCTOR_TOKEN:-}  # empty: no dashboard
       LLM_URL: ${LLM_URL:-http://vllm:8200/v1}
     volumes:
       - sandbox-socket:/run/sandbox:ro

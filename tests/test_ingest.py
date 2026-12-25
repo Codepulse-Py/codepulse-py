@@ -21,6 +21,7 @@ from sqlalchemy import select
 
 from backend.app import ingest, sandbox, sockets
 from backend.app.convert import to_replay_events
+from backend.app.dashboard import is_at_risk
 from backend.app.db import Base, Database, Detection, Hint, StoredEvent
 from backend.app.main import app
 from backend.app.schemas import BATCH, MAX_BATCH
@@ -30,7 +31,7 @@ from replay.progsnap import replay_session
 
 URL = os.getenv("TEST_DATABASE_URL")
 needs_db = pytest.mark.skipif(not URL, reason="TEST_DATABASE_URL is not set")
-CONSENT = {"accepted": True, "version": "2026-12c"}
+CONSENT = {"accepted": True, "version": "2026-12d"}
 NEW = {"participant": "P01", "assignment": "Lab1", "consent": CONSENT}
 
 
@@ -192,7 +193,7 @@ def stored(s):
     "bad",
     [
         {"consent": None},
-        {"consent": {"accepted": False, "version": "2026-12c"}},
+        {"consent": {"accepted": False, "version": "2026-12d"}},
         {"consent": {"accepted": True, "version": "old"}},
         {"participant": "student@example.com"},
         {"participant": "First Last"},
@@ -567,3 +568,93 @@ def test_a_hint_the_page_did_not_confirm_is_sent_again(server, monkeypatch):
         assert len(tries) == 2 and await delivered(s["session_id"]) == [True]
 
     asyncio.run(go())
+
+
+# ---------------------------------------------------------------- instructor dashboard (#25)
+
+CODE = "a-test-code-for-the-instructor"
+
+
+def ask(server, authorization=f"Bearer {CODE}"):
+    return httpx.get(f"{server}/api/dashboard", headers={"Authorization": authorization})
+
+
+async def found(session, label, *levels, flagged=True, resolved=False, model="m"):
+    """A detection in the session, and the help that was given for it."""
+    db, sid = Database(URL), uuid.UUID(session["session_id"])
+    async with db.session.begin() as s:
+        d = Detection(session_id=sid, start_ms=1, file="main.py", detector=label, rule="", line=2,
+                      present=True, label=label, confidence=0.9, probs={}, threshold=0.75,
+                      flagged=flagged, model=model, analysis_ms=1, llm_ms=1)  # fmt: skip
+        s.add(d)
+        await s.flush()
+        for level in levels:
+            s.add(Hint(session_id=sid, detection_id=d.id, label=label, level=level, at_ms=1, line=2,
+                       content={"text": "SECRET"}, written_by="template",
+                       resolved_at=d.created_at if resolved else None))  # fmt: skip
+    await db.close()
+
+
+def test_who_counts_as_at_risk():
+    assert [is_at_risk(x) for x in ([], [1], [2], [3], [1, 1])] == [False, False, False, True, True]
+
+
+@needs_db
+def test_the_dashboard_is_closed_without_the_access_code(server, monkeypatch):
+    monkeypatch.delenv("INSTRUCTOR_TOKEN", raising=False)
+    assert ask(server).status_code == 403
+    monkeypatch.setenv("INSTRUCTOR_TOKEN", "short")
+    assert ask(server, "Bearer short").status_code == 403
+    monkeypatch.setenv("INSTRUCTOR_TOKEN", CODE)
+    for wrong in ("", CODE, "Bearer", f"Bearer {CODE}x", f"Basic {CODE}"):
+        assert ask(server, wrong).status_code == 401
+    assert ask(server, f"Bearer {start(server)['token']}").status_code == 401  # a student's token
+    r = ask(server)
+    assert r.status_code == 200 and r.headers["cache-control"] == "no-store"
+
+
+@needs_db
+def test_the_dashboard_counts_students_and_not_sessions(server, monkeypatch):
+    monkeypatch.setenv("INSTRUCTOR_TOKEN", CODE)
+    names = [f"d-{uuid.uuid4().hex[:8]}" for _ in range(4)]
+    first, second = f"A{uuid.uuid4().hex[:8]}", f"B{uuid.uuid4().hex[:8]}"
+
+    async def opened(who, assignment):
+        s = start(server, participant=who, assignment=assignment)
+        async with Client(server, s) as c:
+            await c.send(typed("x"))
+        return s
+
+    async def go():
+        before = ask(server).json()["students"]
+        ada, again = await opened(names[0], first), await opened(names[0], first)
+        await found(ada, "aliasing", 1, 2)
+        await found(again, "aliasing", 3)  # the same ladder goes on in the next session
+        bob = await opened(names[1], first)
+        await found(bob, "aliasing", 1, 2, 3, 4, resolved=True)
+        await found(bob, "int_division", flagged=False)
+        cat = await opened(names[2], second)
+        await found(cat, "int_division", 1)
+        await found(cat, "global_local", 1, model="other")
+        gone = await opened(names[3], second)
+        await found(gone, "aliasing", 5)
+        assert post(server, gone, "withdraw").status_code == 200
+        start(server, participant="only-looked", assignment=second)
+        return before
+
+    before = asyncio.run(go())
+    r = ask(server)
+    d = r.json()
+    assert d["students"] == before + 3
+    mine = [a for a in d["assignments"] if a["name"] in (first, second)]
+    assert mine == [{"name": first, "students": 2}, {"name": second, "students": 1}]
+    cells = {(c["assignment"], c["label"]): c["students"] for c in d["cells"]}
+    assert cells[first, "aliasing"] == 2 and (first, "int_division") not in cells
+    assert cells[second, "int_division"] == cells[second, "global_local"] == 1
+    assert (second, "aliasing") not in cells  # withdrawn
+    assert cells[None, "aliasing"] >= 2
+    risk = [s for s in d["at_risk"] if s["participant"] in names]
+    assert [s["participant"] for s in risk] == [names[0], names[2]]  # the most help first
+    assert [(o["label"], o["level"]) for o in risk[0]["open"]] == [("aliasing", 3)]
+    assert len(risk[1]["open"]) == 2 and "other" in d["models"]
+    assert "SECRET" not in r.text and "main.py" not in r.text

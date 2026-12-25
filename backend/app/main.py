@@ -11,11 +11,12 @@ from contextlib import asynccontextmanager
 from typing import Annotated
 
 import socketio
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from redis.exceptions import RedisError
 
 from backend.app import ingest
+from backend.app.dashboard import MIN_TOKEN, Dashboard, allowed, dashboard
 from backend.app.db import Database
 from backend.app.ingest import IngestError
 from backend.app.schedule import Schedule
@@ -96,6 +97,20 @@ def health() -> dict:
             "llm": bool(os.getenv("LLM_URL")),
         },
     }
+
+
+@app.get("/api/dashboard")
+async def instructor_dashboard(
+    response: Response, db: Db, authorization: Annotated[str, Header()] = ""
+) -> Dashboard:
+    """For the instructor. Off unless INSTRUCTOR_TOKEN is set (docs/dashboard.md)."""
+    expected = os.getenv("INSTRUCTOR_TOKEN", "")
+    if len(expected) < MIN_TOKEN:
+        raise HTTPException(403, "dashboard_off")
+    if not allowed(expected, authorization):
+        raise HTTPException(401, "unauthorized")
+    response.headers["Cache-Control"] = "no-store"
+    return await dashboard(db)
 
 
 @app.post("/api/sessions", status_code=201)
