@@ -95,7 +95,7 @@ fine-tuned model (Qwen3.5-9B with the final v2 adapter) is #18 ([serving.md](ser
   afterwards is not stored.
 - Redis holds session ids and, for one hour, the questions the model wrote. Logs hold no student code.
 - The consent text says that the recording is checked by an AI model run by the project
-  (version `2026-12c`).
+  (version `2026-12d`).
 - The worker sends code only to `LLM_URL`. It must be a server run by the project.
 
 ## Speed

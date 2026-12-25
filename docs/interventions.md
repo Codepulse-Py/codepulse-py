@@ -60,7 +60,7 @@ A few were vague. That is what the blind expert rating (#30) is for.
   created, delivered and resolved.
 - The student's **profile** (`backend/app/profile.py`) is read from `detections` and `hints`: for each
   misconception how often and when it was detected, the open level, and the hints given. It is not
-  stored separately, so a withdrawn session is never in it. The dashboard (#25) can use it.
+  stored separately, so a withdrawn session is never in it. The [dashboard](dashboard.md) reads the same tables.
 - The API looks once a second for new or newly resolved hints of the connected sessions and sends
   `hints [...]`, always the session's whole list. The page confirms; without that it is sent again.
   A reload or a lost connection needs nothing else. The page is not told the misconception's name.

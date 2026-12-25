@@ -1,0 +1,33 @@
+.dashboard { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+.dashboard header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.dashboard h1 { margin: 0; }
+.dashboard h2 { font-size: 1.1rem; }
+.dashboard section { margin-top: 2rem; }
+.scroll { overflow-x: auto; }
+.dashboard table { border-collapse: separate; font-variant-numeric: tabular-nums; }
+.dashboard th { text-align: left; font-weight: 600; }
+
+.heatmap { border-spacing: 2px; margin-left: -2px; }
+.heatmap thead th { padding: 0.3rem 0.5rem; font-size: 0.85rem; vertical-align: bottom; max-width: 9rem; overflow-wrap: anywhere; }
+.heatmap tbody th { position: sticky; left: 0; background: var(--bg); padding-right: 1rem; min-width: 9rem; }
+.heatmap td { min-width: 6rem; padding: 0.4rem 0.5rem; border-radius: 4px; }
+.heatmap td strong, .heatmap td span { display: block; line-height: 1.35; }
+.heatmap td span { font-size: 0.8rem; }
+
+/* One blue, more is stronger: darker on white, lighter on black. */
+.s0 { background: var(--panel); color: var(--muted); }
+.s1 { background: light-dark(#cce3fd, #0e3d7e); color: light-dark(#1d2025, #fff); }
+.s2 { background: light-dark(#9dc8f7, #1757ac); color: light-dark(#1d2025, #fff); }
+.s3 { background: light-dark(#6aabf1, #2370cd); color: light-dark(#1d2025, #fff); }
+.s4 { background: light-dark(#1757ac, #84b9f3); color: light-dark(#fff, #1d2025); }
+
+.key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; list-style: none; margin: 0.75rem 0 0; padding: 0; font-size: 0.85rem; }
+.key li { display: flex; align-items: center; gap: 0.4rem; }
+.key i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); }
+
+.risk { width: 100%; border-spacing: 0; }
+.risk th, .risk td { padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.risk thead th { font-size: 0.85rem; }
+.risk ul { list-style: none; margin: 0; padding: 0; }
+.risk td:last-child { white-space: nowrap; }
+.heatmap thead th:first-child { padding-left: 1px; }

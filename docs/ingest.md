@@ -8,7 +8,7 @@ How the editor (#21) sends keystrokes to the API (#20), and how they are stored.
    Without `accepted: true` and the current consent version it answers 422 and stores nothing.
 
    ```json
-   {"participant": "P01", "assignment": "Lab1", "consent": {"accepted": true, "version": "2026-12c"}}
+   {"participant": "P01", "assignment": "Lab1", "consent": {"accepted": true, "version": "2026-12d"}}
    ```
 
    `participant` is a pseudonymous code (`A-Z a-z 0-9 _ -`), so e-mail addresses and names with
