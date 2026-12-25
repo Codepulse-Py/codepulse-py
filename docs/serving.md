@@ -33,9 +33,11 @@ Colab L4, 25 December 2026, through the worker's own client, one request at a ti
 | GPU memory | 14 GB |
 
 - This checks that the served model is the one that was evaluated. It is not a new test of its quality.
-- The aim of #18 is a p95 below 1 s on at least 1,000 windows. **It is just missed here**, and measured
-  on 96 prompts only.
-- A question for a hint (13 words) took 2.3 s, on one made-up example.
+- **Speed test of #18: 1,000 requests, one after the other: median 0.81 s, p95 1.15 s, longest 2.72 s.
+  The aim, a p95 below 1 s, is missed on an L4.** They are 581 different real prompts, 419 of them
+  sent twice; the server keeps nothing between requests.
+- A question for a hint took 2.3 s on a made-up example and 3.8 s on real code
+  ([live_replay.md](live_replay.md)).
 - The first request on a new machine took about two minutes. Send one before a demo.
 - The start took 138 s, including the download of the base model.
 
@@ -55,6 +57,6 @@ fails if this was forgotten.
   connections to remote proxies, on all plans, so no public address was opened. The app needs a GPU
   machine of the project, for example at the university. `LLM_URL`, `LLM_MODEL` and `LLM_API_KEY` are
   then all that has to be set ([pipeline.md](pipeline.md)).
-- The benchmark on 1,000 windows, and several students at the same time: the server answers one request
-  after the other.
+- A p95 below 1 s, and several students at the same time: the server answers one request after the
+  other.
 - vLLM itself was not tried with this model and adapter.

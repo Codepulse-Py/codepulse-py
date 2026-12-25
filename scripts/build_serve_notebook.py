@@ -103,6 +103,24 @@ os.environ |= {"LLM_URL": llm.url, "LLM_MODEL": llm.model, "LLM_API_KEY": KEY}
 !python /content/scripts/check_served_model.py {prompts} {FINAL}/locked.csv"""
 
 
+REPLAY = """\
+# 7. Optional: replay recorded sessions through the live analysis, the model and the hints
+# (docs/live_replay.md). Needs the file of `replay_sessions.py pack` in /content.
+from IPython.display import HTML, display
+
+packed, page = Path("/content/sessions.jsonl.xz"), Path("/content/replay.html")
+if packed.exists():
+    !pip -q install greenlet
+    if not Path("/content/app").exists():
+        !git clone -q --depth 1 https://github.com/Codepulse-Py/codepulse-py /content/app
+    os.environ |= {"LLM_URL": llm.url, "LLM_MODEL": llm.model, "LLM_API_KEY": KEY}
+    !python /content/app/scripts/replay_sessions.py run {packed} /content/replay.jsonl
+    !python /content/app/scripts/replay_sessions.py show /content/replay.jsonl {page}
+    display(HTML(filename=str(page)))
+else:
+    print("no sessions.jsonl.xz in /content: nothing to replay")"""
+
+
 def notebook() -> dict:
     def cell(kind: str, text: str) -> dict:
         extra = {"execution_count": None, "outputs": []} if kind == "code" else {}
@@ -119,7 +137,7 @@ def notebook() -> dict:
         cell("code", DRIVE),
         cell("markdown", "3. The next cells only write copies of the project's files."),
         *copies,
-        *(cell("code", text) for text in (START, TRY, CHECK)),
+        *(cell("code", text) for text in (START, TRY, CHECK, REPLAY)),
     ]
     return {
         "cells": cells,
