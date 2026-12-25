@@ -141,3 +141,16 @@ The same task and message, for moments found by behaviour (`docs/label_round3.md
    ```
    Expect 89 labelled and none missing.
 5. Commit `data/labels/annotations_round3_B.csv` and `data/labels/annotators.json`.
+
+### Round 3 discussion (17 disputed items)
+
+1. `python scripts/round3.py discuss --annotator B` writes
+   `data/interim/annotation/packets/round3_discussion/B/discussion.md`.
+2. Paste the whole file into the same Neon conversation. It starts with its own instructions.
+3. Save the reply unedited as `out.jsonl` in the same folder, then:
+   ```bash
+   python scripts/round3.py ingest --discussion --annotator B --model "Gemini Neon <version>" \
+       data/interim/annotation/packets/round3_discussion/B/out.jsonl
+   python scripts/round3.py report
+   ```
+4. The author decides the items that are still disputed.

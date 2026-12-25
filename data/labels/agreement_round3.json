@@ -1,0 +1,52 @@
+{
+  "before": {
+    "items": 89,
+    "agreement": 0.809,
+    "kappa": 0.692,
+    "disagreements": 17,
+    "per_class": [
+      {
+        "label": "identity_literal",
+        "a": 1,
+        "b": 1,
+        "both": 1,
+        "kappa": 1.0
+      },
+      {
+        "label": "indentation_scope",
+        "a": 17,
+        "b": 20,
+        "both": 16,
+        "kappa": 0.83
+      },
+      {
+        "label": "global_local",
+        "a": 3,
+        "b": 7,
+        "both": 3,
+        "kappa": 0.58
+      },
+      {
+        "label": "self_confusion",
+        "a": 8,
+        "b": 9,
+        "both": 8,
+        "kappa": 0.935
+      },
+      {
+        "label": "int_division",
+        "a": 8,
+        "b": 3,
+        "both": 2,
+        "kappa": 0.331
+      },
+      {
+        "label": "NONE",
+        "a": 52,
+        "b": 49,
+        "both": 42,
+        "kappa": 0.611
+      }
+    ]
+  }
+}

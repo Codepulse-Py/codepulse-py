@@ -1,0 +1,18 @@
+item_id,label,note,annotator,labelled_at
+R0005,NONE,"Changed: math.floor() was already there, so the student knew the division gives a float; the error comes from floor.",A,2026-12-25T14:32:02+00:00
+R0028,NONE,"Changed: / and // are tried as a divisibility test and replaced by %, which is not about integer division.",A,2026-12-25T14:32:02+00:00
+R0037,NONE,"Kept: the block is moved out once; the errors come from the print lines, and no second placement follows.",A,2026-12-25T14:32:02+00:00
+R0043,NONE,Changed: the block is indented once and put back; the error is the misplaced colon in range().,A,2026-12-25T14:32:02+00:00
+R0062,NONE,Kept: global is moved once to the function that needs it and the program runs; no struggle is shown.,A,2026-12-25T14:32:02+00:00
+R0076,int_division,"Changed: int() is swapped for float() on four lines and then / for //, on values that range() needs as integers.",A,2026-12-25T14:32:02+00:00
+R0136,NONE,"Changed: / and // are swapped as a divisibility test, not because an integer is expected.",A,2026-12-25T14:32:02+00:00
+R0150,indentation_scope,Changed: the if ran at two depths and is then moved again to a third.,A,2026-12-25T14:32:02+00:00
+R0159,NONE,"Kept: global is used at module level only; no function assigns the name, so the pattern is absent.",A,2026-12-25T14:32:02+00:00
+R0205,NONE,Kept: the student looks for a way to get an object; self is not omitted or added and removed by trial.,A,2026-12-25T14:32:02+00:00
+R0234,NONE,Changed: num / fac is True is a divisibility test; the operator is not swapped to get an integer.,A,2026-12-25T14:32:02+00:00
+R0243,NONE,"Kept: the ifs are moved into the loop once, as a block, and the run does not lead to another placement.",A,2026-12-25T14:32:02+00:00
+R0350,indentation_scope,"Changed: the counter is moved out, then the if is moved under it, which causes the errors on two runs.",A,2026-12-25T14:32:02+00:00
+R0351,NONE,"Changed: math.ceil() was already there, so the student knew the division gives a float.",A,2026-12-25T14:32:02+00:00
+R0356,NONE,"Changed: math.floor() was already there, so the student knew the division gives a float.",A,2026-12-25T14:32:02+00:00
+R0395,NONE,"Kept: global is written once in the wrong place and removed after the syntax error, without further trial.",A,2026-12-25T14:32:02+00:00
+R0434,NONE,"Kept: global is typed and deleted within three seconds, with no run.",A,2026-12-25T14:32:02+00:00

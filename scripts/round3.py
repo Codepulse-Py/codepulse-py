@@ -4,6 +4,8 @@
     python scripts/round3.py prepare                 # choose the items, build code and traces
     python scripts/round3.py packet                  # annotator B: the shared fifth, blind
     python scripts/round3.py ingest --annotator B --model NAME OUT.jsonl ...
+    python scripts/round3.py discuss --annotator B   # the disputed items, with both notes
+    python scripts/round3.py ingest --discussion --annotator B --model NAME OUT.jsonl
     python scripts/round3.py report                  # counts per class and split, agreement
 
 ``data/labels/sample_round3.csv`` and the labels are committed. The code and traces go to
@@ -24,6 +26,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from annotation import agreement as ag  # noqa: E402
 from annotation.codebook import LABELS as NAMES  # noqa: E402
 from annotation.packet import ingest, prompt_sha256, write_packets  # noqa: E402
 from annotation.round3 import build_round3  # noqa: E402
@@ -33,6 +36,7 @@ LABELS = ROOT / "data" / "labels"
 SAMPLE = LABELS / "sample_round3.csv"
 WORK = ROOT / "data" / "interim" / "annotation"
 ITEMS = WORK / "items_round3.jsonl"
+AGREEMENT = LABELS / "agreement_round3.json"
 SPLIT = ROOT / "data" / "split_2019_v2.json"
 
 
@@ -77,18 +81,45 @@ def _items(shared: bool) -> list[dict]:
     return [i for i in items if i["shared"] or not shared]
 
 
-def record(annotator: str, model: str, paths: list[Path]) -> int:
-    shared = annotator != "A"
-    ids = [i["item_id"] for i in _items(shared)]
-    result = ingest(paths, ids, annotator, LABELS / f"annotations_round3_{annotator}.csv")
+def _read(name: str) -> pd.DataFrame:
+    path = LABELS / f"{name}.csv"
+    return pd.read_csv(path, keep_default_na=False).set_index("item_id")
+
+
+def _first_round() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
+    a, b = _read("annotations_round3_A"), _read("annotations_round3_B")
+    return a, b, ag.disagreements(a.label, b.label, list(b.index))
+
+
+def discuss(annotator: str) -> int:
+    """The disputed items with both first-round labels and notes, as in the first rounds."""
+    a, b, ids = _first_round()
+    notes = [{i: (x.label[i], x.note[i]) for i in ids} for x in (a, b)]
+    own, other = notes if annotator == "A" else notes[::-1]
+    items = {i["item_id"]: i for i in _items(True)}
+    out = WORK / "packets" / "round3_discussion" / annotator / "discussion.md"
+    ag.write_discussion_packet([items[i] for i in ids], own, other, out, annotator)
+    print(f"{len(ids)} disputed items -> {out}")
+    return 0
+
+
+def record(annotator: str, model: str, paths: list[Path], discussion: bool = False) -> int:
+    shared = annotator != "A" or discussion
+    ids = _first_round()[2] if discussion else [i["item_id"] for i in _items(shared)]
+    kind = "discussion" if discussion else "annotations"
+    result = ingest(paths, ids, annotator, LABELS / f"{kind}_round3_{annotator}.csv")
     path = LABELS / "annotators.json"
     registry = json.loads(path.read_text())
-    registry[f"round3_{annotator}"] = {
+    prompts = "annotation/ai_prompt.md"
+    if discussion:
+        prompts = "annotation/ai_prompt_discussion.md + " + prompts
+    registry[f"round3_{kind}_{annotator}" if discussion else f"round3_{annotator}"] = {
         "kind": "AI model (not a person)",
         "model": model,
-        "instructions": "annotation/ai_prompt.md",
-        "instructions_sha256": prompt_sha256(),
-        "items": "round 3, " + ("shared subset" if shared else "all"),
+        "instructions": prompts,
+        "instructions_sha256": prompt_sha256(*([ag.DISCUSSION_PROMPT] if discussion else [])),
+        "items": "round 3, "
+        + ("disputed shared items" if discussion else "shared subset" if shared else "all"),
         "labelled": result["labelled"],
     }
     path.write_text(json.dumps(registry, indent=2) + "\n")
@@ -103,15 +134,21 @@ def report() -> int:
     df["part"] = df.split.where(~df.split.str.startswith("fold"), "2021")
     table = pd.crosstab(df.label, df.part, margins=True)
     print(table.reindex([n for n in [*NAMES, "All"] if n in table.index]).to_string())
-    path = LABELS / "annotations_round3_B.csv"
-    if path.exists():
-        from sklearn.metrics import cohen_kappa_score
-
-        b = pd.read_csv(path, keep_default_na=False)
-        both = a.merge(b, on="item_id", suffixes=("_a", "_b"))
-        kappa = cohen_kappa_score(both.label_a, both.label_b)
-        same = (both.label_a == both.label_b).mean()
-        print(f"A and B: {len(both)} items, same label {same:.1%}, kappa {kappa:.3f}")
+    if (LABELS / "annotations_round3_B.csv").exists():
+        a, b, _ = _first_round()
+        ids = list(b.index)
+        out = {"before": ag.summary(a.label, b.label, ids)}
+        if all((LABELS / f"discussion_round3_{x}.csv").exists() for x in "AB"):
+            now = [
+                ag.after_discussion(
+                    x.label[ids].to_dict(), _read(f"discussion_round3_{n}").label.to_dict()
+                )
+                for n, x in (("A", a), ("B", b))
+            ]
+            out["after"] = ag.summary(*now, ids)
+            out["still_disputed"] = ag.disagreements(*now, ids)
+        AGREEMENT.write_text(json.dumps(out, indent=2) + "\n")
+        print(json.dumps(out, indent=2))
     return 0
 
 
@@ -120,7 +157,10 @@ def main() -> int:
     sub = ap.add_subparsers(dest="command", required=True)
     for name in ("prepare", "packet", "report"):
         sub.add_parser(name)
+    d = sub.add_parser("discuss")
+    d.add_argument("--annotator", required=True, choices=["A", "B"])
     g = sub.add_parser("ingest")
+    g.add_argument("--discussion", action="store_true", help="labels after the discussion")
     g.add_argument("--annotator", required=True)
     g.add_argument("--model", required=True, help="the model's exact name and version")
     g.add_argument("paths", type=Path, nargs="+")
@@ -129,8 +169,10 @@ def main() -> int:
         paths = write_packets(_items(True), WORK / "packets" / "round3_B", "B", 40)
         print(f"{len(paths)} packets in {paths[0].parent}")
         return 0
+    if args.command == "discuss":
+        return discuss(args.annotator)
     if args.command == "ingest":
-        return record(args.annotator, args.model, args.paths)
+        return record(args.annotator, args.model, args.paths, args.discussion)
     return prepare() if args.command == "prepare" else report()
 
 

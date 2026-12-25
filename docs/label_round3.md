@@ -49,6 +49,35 @@ How the rule was applied:
 - `self_confusion`, `global_local`: the pattern caused the error shown, or was added and removed by
   trial. Using `global` correctly at once is NONE.
 
+## Agreement
+
+Annotator B (Gemini Neon) labelled the 89 shared items without seeing A's labels. Both are AI models.
+
+| | Value |
+|---|---:|
+| Same label | 80.9% (72 of 89) |
+| **Cohen's κ** | **0.692** (first round: 0.749; target ≥ 0.80: **not met**) |
+
+| Label | A | B | Both | κ |
+|---|---:|---:|---:|---:|
+| `identity_literal` | 1 | 1 | 1 | 1.000 |
+| `self_confusion` | 8 | 9 | 8 | 0.935 |
+| `indentation_scope` | 17 | 20 | 16 | 0.830 |
+| `global_local` | 3 | 7 | 3 | 0.580 |
+| `int_division` | 8 | 3 | 2 | 0.331 |
+| NONE | 52 | 49 | 42 | 0.611 |
+
+**Discussion** (`annotation/ai_prompt_discussion.md`, as in `docs/agreement.md`). A re-read the 17
+disputed items, changed 10 labels and kept 7. Two mistakes of A explain the low `int_division` value:
+
+- `math.floor()` or `math.ceil()` was already around the division, so the student knew that it gives
+  a float (R0005, R0351, R0356);
+- `/` and `//` were tried as a test of divisibility, where `%` is needed (R0028, R0136, R0234).
+
+The second mistake also occurs in two items that only A labelled, R0013 and R0075. They are
+unchanged until the author decides. B's side of the discussion is still open. Report κ before the
+discussion as the reliability.
+
 ## Simulated sessions
 
 Neither cohort shows mutable defaults or aliasing, and only three identity cases exist. These classes
@@ -78,8 +107,8 @@ whose hash is in `data/fusion_v2_manifest.json`. The version before this round d
 
 ## Limits
 
-- **One annotator so far.** The 89 shared items wait for annotator B, and agreement is not known.
-  Until then these labels are weaker than those of the first rounds.
+- **Agreement is below the target** (κ 0.692, target 0.80), and `int_division` is weak. The
+  disputes are not settled yet, so the counts above are annotator A's first labels.
 - The test items were read to label them, by the same kind of model that wrote the simulated
   programs. The programs were written after that reading.
 - Scores for mutable default, aliasing and identity cannot be measured on real students.

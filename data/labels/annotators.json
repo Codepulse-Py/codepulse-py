@@ -62,5 +62,21 @@
     "instructions_sha256": "a1130014770c75f02e6483a07c4099d013de65a69cbfcb7ba20568253a018b76",
     "items": "round 3, all",
     "labelled": 445
+  },
+  "round3_B": {
+    "kind": "AI model (not a person)",
+    "model": "Gemini Neon (macOS app 1.156.8.1774, 2026-12-25)",
+    "instructions": "annotation/ai_prompt.md",
+    "instructions_sha256": "a1130014770c75f02e6483a07c4099d013de65a69cbfcb7ba20568253a018b76",
+    "items": "round 3, shared subset",
+    "labelled": 89
+  },
+  "round3_discussion_A": {
+    "kind": "AI model (not a person)",
+    "model": "an AI model",
+    "instructions": "annotation/ai_prompt_discussion.md + annotation/ai_prompt.md",
+    "instructions_sha256": "b3353087abb7540d59232cb6f1d3b339790c624efe5ea24d3ed820a90a2a8686",
+    "items": "round 3, disputed shared items",
+    "labelled": 17
   }
 }
