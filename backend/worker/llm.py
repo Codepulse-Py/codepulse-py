@@ -46,8 +46,11 @@ def softmax(scores: list[float]) -> list[float]:
 
 
 class Llm:
-    def __init__(self, url: str, model: str, timeout: float = 30):
+    def __init__(self, url: str, model: str, timeout: float = 30, key: str = ""):
         self.url, self.model, self.timeout = url.rstrip("/"), model, timeout
+        self.headers = {"Content-Type": "application/json", "User-Agent": "codepulse-worker"}
+        if key:
+            self.headers["Authorization"] = f"Bearer {key}"
 
     def label_probs(self, messages: list[dict]) -> dict[str, float]:
         prompt = chat_prompt(messages)
@@ -89,7 +92,7 @@ class Llm:
         request = urllib.request.Request(
             f"{self.url}/{path}",
             data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json"},
+            headers=self.headers,
         )
         with urllib.request.urlopen(request, timeout=self.timeout) as r:
             return json.load(r)["choices"]

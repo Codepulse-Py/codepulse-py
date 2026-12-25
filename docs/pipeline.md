@@ -69,11 +69,12 @@ the prompt and the chat format are different.
 
 By default this is the **stub**, which is not a model: it repeats the detector's flag with
 probability 0.9, so the whole path can be tested without a GPU. Serving the
-fine-tuned model (Qwen3.5-9B with the final v2 adapter) is #18.
+fine-tuned model (Qwen3.5-9B with the final v2 adapter) is #18 ([serving.md](serving.md)).
 
 | Setting | Default | |
 |---|---|---|
 | `LLM_URL` | `http://vllm:8200/v1` | Model server |
+| `LLM_API_KEY` | empty | Sent to the model server if set |
 | `LLM_MODEL` | `qwen3.5-9b-stub` | Model name; stored with every detection |
 | `LLM_TIMEOUT` | `30` | Seconds to wait for an answer |
 | `CONFIDENCE_THRESHOLD` | `0.75` | Provisional; to be calibrated in #17 |
