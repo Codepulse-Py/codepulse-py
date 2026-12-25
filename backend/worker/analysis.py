@@ -11,14 +11,13 @@ from __future__ import annotations
 import math
 from collections.abc import Collection
 from dataclasses import dataclass, replace
-
-import pandas as pd
+from types import SimpleNamespace
+from typing import TYPE_CHECKING
 
 from annotation.codebook import NONE
 from annotation.content import CONTEXT_MS, session_content
 from annotation.moves import TRIED, depths_tried
 from backend.app.convert import to_replay_events
-from backend.app.db import StoredEvent
 from detectors import StructuralAnalyzer
 from detectors.base import Finding
 from features.windows import STRIDE_MS, WINDOW_MS, RunOutcome
@@ -26,6 +25,9 @@ from mining.episodes import Episode, EpisodeTracker
 from models.fusion_v2 import SYSTEM, prompt
 from replay.engine import FileState
 from replay.progsnap import Event
+
+if TYPE_CHECKING:  # the hosted platform runs this in the browser, without SQLAlchemy
+    from backend.app.db import StoredEvent
 
 # An answer later than this helps nobody: the model was down, or events arrived after a long
 # time offline.
@@ -178,17 +180,18 @@ class LiveSession:
         return Step(candidates, min(later, default=None))
 
     def _candidates(self, ready: list[Episode]) -> list[Candidate]:
-        items = pd.DataFrame(
-            {
-                "item_id": "",
-                "kind": "candidate",
-                "cohort": "live",
-                "file": [ep.file for ep in ready],
-                "detector": [ep.detector for ep in ready],
-                "rule": [ep.rule for ep in ready],
-                "anchor_ms": [ep.start_ms for ep in ready],
-            }
-        )
+        items = [
+            SimpleNamespace(
+                item_id="",
+                kind="candidate",
+                cohort="live",
+                file=ep.file,
+                detector=ep.detector,
+                rule=ep.rule,
+                anchor_ms=ep.start_ms,
+            )
+            for ep in ready
+        ]
         contents = session_content(items, self.events, self.runs)
         return [
             Candidate(

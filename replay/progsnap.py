@@ -8,10 +8,12 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from itertools import groupby
 from pathlib import Path
-
-import pandas as pd
+from typing import TYPE_CHECKING
 
 from replay.engine import Edit, FileState
+
+if TYPE_CHECKING:  # the live analysis also runs in a browser, without pandas (docs/platform.md)
+    import pandas as pd
 
 # ProgSnap2 column -> attribute name used during replay.
 COLUMNS = {
@@ -92,6 +94,8 @@ def parses(source: str) -> bool:
 
 def load_main_table(path: Path) -> pd.DataFrame:
     """Read the columns replay needs, sorted into replay order."""
+    import pandas as pd
+
     df = pd.read_csv(path, usecols=lambda c: c in COLUMNS, dtype=str, keep_default_na=False)
     df = df.rename(columns=COLUMNS)
     if "meta" not in df:
