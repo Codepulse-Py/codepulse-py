@@ -224,3 +224,10 @@ data/interim/
 
 # macOS
 .DS_Store
+
+# hosted platform (docs/platform.md)
+.tools/
+supabase/.temp/
+supabase/.branches/
+supabase/.env*
+frontend/platform/.env.local

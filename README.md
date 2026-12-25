@@ -11,10 +11,20 @@ Real-time misconception detection and adaptive interention for introductory Pyth
 | `features/` | Sliding-window feature extraction |
 | `models/` | Baselines, fine-tuning and serving (`models/serving/`) |
 | `backend/` | FastAPI + Socket.IO API |
-| `frontend/` | React + TypeScript + Monaco editor |
+| `frontend/` | React + TypeScript + Monaco editor; `frontend/platform/` is the full platform |
+| `supabase/` | Database and functions of the platform |
 | `sandbox/` | Isolated CPython 3.11 code runner |
 | `eval/` | Replay harness and evaluation stages |
 | `docs/`, `scripts/` | Plan, write-ups and one-off tooling |
+
+## The platform
+
+Student editor with hints, instructor dashboard, accounts, courses and model connections, on
+<http://localhost:5180>. Needs Docker, Node 24 and the Supabase CLI (see [docs/platform.md](docs/platform.md)):
+
+```bash
+scripts/platform.sh demo
+```
 
 ## Development
 

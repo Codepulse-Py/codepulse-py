@@ -1,6 +1,7 @@
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { type Dashboard, HELP, percent, rows, step, TITLES } from "./dashboard.ts";
+import { type Dashboard, HELP, TITLES } from "./dashboard.ts";
+import { Heatmap } from "./Heatmap.tsx";
 import "./style.css";
 import "./instructor.css";
 
@@ -47,46 +48,6 @@ function SignIn({ error, onToken }: { error: string; onToken: (t: string) => voi
 
 const when = (iso: string) =>
   new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
-
-function Heatmap({ data }: { data: Dashboard }) {
-  return (
-    <section>
-      <h2>Misconceptions by assignment</h2>
-      <p className="muted">
-        Share of the students who worked on the assignment and showed the misconception at least once.
-      </p>
-      <div className="scroll" tabIndex={0} role="region" aria-label="Misconceptions by assignment">
-        <table className="heatmap">
-          <thead>
-            <tr>
-              <th scope="col">Misconception</th>
-              <th scope="col">Whole course</th>
-              {data.assignments.map((a) => <th scope="col" key={a.name}>{a.name}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {rows(data).map((r) => (
-              <tr key={r.label}>
-                <th scope="row">{r.title}</th>
-                {r.counts.map((c) => (
-                  <td key={c.key} className={`s${step(c.n, c.of)}`}>
-                    <strong>{percent(c.n, c.of)}</strong>
-                    <span>{c.n} of {c.of}</span>
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <ul className="key" aria-label="Colours">
-        {["Nobody", "Up to 10%", "Up to 25%", "Up to 50%", "More than 50%"].map((t, i) => (
-          <li key={t}><i className={`s${i}`} />{t}</li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 function AtRisk({ data }: { data: Dashboard }) {
   return (

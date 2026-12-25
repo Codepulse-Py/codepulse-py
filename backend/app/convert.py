@@ -1,15 +1,18 @@
 """Stored live events -> the replay events every algorithm in this repo reads (#20, for #23).
 
-Not imported by the API itself: ``replay`` needs pandas, which the API image does not carry.
+Not imported by the API itself: its image does not carry ``replay``.
 """
 
 from __future__ import annotations
 
 from collections.abc import Iterable
+from typing import TYPE_CHECKING
 
-from backend.app.db import StoredEvent
 from replay.engine import Edit
 from replay.progsnap import Event
+
+if TYPE_CHECKING:  # the hosted platform runs this in the browser, without SQLAlchemy
+    from backend.app.db import StoredEvent
 
 KINDS = {"edit": "edit", "run_start": "run"}  # the rest is "other", as in the 2021 loader
 

@@ -2,7 +2,7 @@
 
 export interface Dashboard {
   students: number;
-  assignments: { name: string; students: number }[];
+  assignments: { name: string; title?: string; students: number }[]; // `name` identifies it
   cells: { assignment: string | null; label: string; students: number }[]; // null: whole course
   at_risk: {
     participant: string;
@@ -44,7 +44,7 @@ export interface Row {
 }
 
 /** One row for each misconception, the most common in the course first. */
-export function rows(d: Dashboard): Row[] {
+export function rows(d: Pick<Dashboard, "students" | "assignments" | "cells">): Row[] {
   const found = new Map(d.cells.map((c) => [JSON.stringify([c.assignment, c.label]), c.students]));
   const columns = [{ name: null, students: d.students }, ...d.assignments];
   return Object.entries(TITLES)

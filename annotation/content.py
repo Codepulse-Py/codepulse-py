@@ -9,9 +9,8 @@ pastes are summarised and runs show their outcome (#7).
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-
-import pandas as pd
 
 from detectors import analyse
 from features.states import PASTE_CHARS
@@ -109,13 +108,19 @@ def states(item, run_events: list[Event], runs: dict, texts: dict) -> list[dict]
     ]
 
 
-def session_content(items: pd.DataFrame, events: list[Event], runs: dict) -> list[dict]:
-    """Content for every item of one session (events in replay order)."""
+def session_content(items: Iterable, events: list[Event], runs: dict) -> list[dict]:
+    """Content for every item of one session (events in replay order).
+
+    ``items`` is a data frame, or any objects with its columns: ``item_id``, ``kind``, ``cohort``,
+    ``file``, ``detector``, ``rule`` and ``anchor_ms``.
+    """
+    items = list(items.itertuples() if hasattr(items, "itertuples") else items)
+    anchors = [i.anchor_ms for i in items]
     run_at = {
         a: [e for e in events if e.kind == "run" and abs(e.timestamp - a) <= CONTEXT_MS]
-        for a in items.anchor_ms
+        for a in anchors
     }
-    wanted = {t for a in items.anchor_ms for t in (a - CONTEXT_MS, a, a + CONTEXT_MS)}
+    wanted = {t for a in anchors for t in (a - CONTEXT_MS, a, a + CONTEXT_MS)}
     wanted = sorted(wanted | {e.timestamp for es in run_at.values() for e in es})
     files: dict[str, FileState] = {}
     lines_before: dict[int, int] = {}
@@ -135,7 +140,7 @@ def session_content(items: pd.DataFrame, events: list[Event], runs: dict) -> lis
             texts[(t, name)] = f.text
     # Line numbers for edits after the last snapshot time are not needed (outside every trace).
     out = []
-    for item in items.itertuples():
+    for item in items:
         code = texts.get((item.anchor_ms, item.file), "")
         after = texts.get((item.anchor_ms + CONTEXT_MS, item.file), code)
         flagged = []
