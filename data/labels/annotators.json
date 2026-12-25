@@ -54,5 +54,13 @@
     "instructions_sha256": "a1130014770c75f02e6483a07c4099d013de65a69cbfcb7ba20568253a018b76",
     "items": "shared subset (unflagged extension)",
     "labelled": 120
+  },
+  "round3_A": {
+    "kind": "AI model (not a person)",
+    "model": "an AI model",
+    "instructions": "annotation/ai_prompt.md",
+    "instructions_sha256": "a1130014770c75f02e6483a07c4099d013de65a69cbfcb7ba20568253a018b76",
+    "items": "round 3, all",
+    "labelled": 445
   }
 }
