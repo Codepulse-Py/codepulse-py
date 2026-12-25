@@ -1,0 +1,157 @@
+openapi: 3.1.0
+info:
+  title: CodePulse-Py model API
+  version: "1.0"
+  description: |
+    For a model that has no public address, such as one in a Colab notebook. It collects the waiting
+    questions and posts its answers, with outgoing requests only. `scripts/model_worker.py` does this
+    for a vLLM server. See docs/platform.md.
+
+    A question is about one pattern in one student's program: is it the misconception that the
+    detector suspects, another one, or none? It is offered to one caller at a time, and again after two
+    minutes without an answer.
+servers:
+  - url: http://127.0.0.1:54321/functions/v1/model-api
+    description: on this computer
+  - url: https://{project}.supabase.co/functions/v1/model-api
+    variables:
+      project: { default: your-project }
+security:
+  - key: []
+paths:
+  /health:
+    get:
+      summary: "Is the API there, and which labels does it know?"
+      security: []
+      responses:
+        "200":
+          description: Yes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { const: ok }
+                  labels: { type: array, items: { $ref: "#/components/schemas/Label" } }
+  /model:
+    get:
+      summary: The model that this key belongs to
+      responses:
+        "200":
+          description: The model
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name: { type: string }
+                  active: { type: boolean, description: Only the active model gets questions. }
+                  threshold: { type: number, description: Confidence from which a label counts. }
+                  waiting: { type: integer }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /jobs/claim:
+    post:
+      summary: Take waiting questions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                limit: { type: integer, minimum: 1, maximum: 32, default: 8 }
+      responses:
+        "200":
+          description: The questions, the oldest first. Empty when nothing waits.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  jobs: { type: array, items: { $ref: "#/components/schemas/Job" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /jobs/{id}/result:
+    post:
+      summary: Answer one question
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Result" }
+            examples:
+              probabilities:
+                value:
+                  probs: { int_division: 0.93, NONE: 0.07 }
+                  question: What kind of number is len(marks) / 2?
+                  latency_ms: 840
+              label only:
+                value: { label: NONE }
+      responses:
+        "200":
+          description: Taken
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  stored:
+                    type: boolean
+                    description: |
+                      false if somebody else had answered already, or the student withdrew. This is
+                      not an error.
+                  label: { $ref: "#/components/schemas/Label" }
+                  confidence: { type: number }
+                  flagged: { type: boolean, description: "Did the confidence reach the threshold?" }
+        "400": { description: "The probabilities are not valid (`invalid`)." }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { description: "Another model is active now (`not_active`), or the answer is `invalid`." }
+components:
+  securitySchemes:
+    key:
+      type: http
+      scheme: bearer
+      description: A key from Administration > Models. It starts with `cpk_`.
+  responses:
+    Unauthorized:
+      description: The key is missing, wrong or revoked (`unauthorized`).
+  schemas:
+    Label:
+      type: string
+      enum: [mutable_default, aliasing, identity_literal, indentation_scope, global_local,
+             self_confusion, int_division, NONE]
+    Message:
+      type: object
+      properties:
+        role: { type: string, enum: [system, user] }
+        content: { type: string }
+    Job:
+      type: object
+      properties:
+        id: { type: integer }
+        detector: { $ref: "#/components/schemas/Label" }
+        messages:
+          type: array
+          items: { $ref: "#/components/schemas/Message" }
+          description: |
+            The prompt that the model was fine-tuned on (docs/finetune_v2.md). It contains the
+            student's code. Do not store it.
+        question_messages:
+          type: [array, "null"]
+          items: { $ref: "#/components/schemas/Message" }
+          description: A second prompt, for a short question to the student. Optional.
+        created_at: { type: string, format: date-time }
+    Result:
+      type: object
+      description: Either `probs` or `label`.
+      properties:
+        probs:
+          type: object
+          additionalProperties: { type: number, minimum: 0, maximum: 1 }
+          description: Label to probability. They add up to 1.
+        label: { $ref: "#/components/schemas/Label" }
+        question:
+          type: [string, "null"]
+          maxLength: 1000
+          description: Shown as the first hint if it passes the checks in docs/interventions.md.
+        latency_ms: { type: [integer, "null"] }
