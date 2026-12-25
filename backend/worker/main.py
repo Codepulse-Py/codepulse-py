@@ -274,6 +274,7 @@ async def main() -> None:
         os.environ["LLM_URL"],
         os.getenv("LLM_MODEL", "codepulse-fusion"),
         float(os.getenv("LLM_TIMEOUT", "30")),
+        os.getenv("LLM_API_KEY", ""),
     )
     threshold = float(os.getenv("CONFIDENCE_THRESHOLD", "0.75"))
     stop = asyncio.Event()

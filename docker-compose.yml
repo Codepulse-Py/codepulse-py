@@ -48,6 +48,7 @@ services:
       LLM_URL: ${LLM_URL:-http://vllm:8200/v1}
       LLM_MODEL: ${LLM_MODEL:-qwen3.5-9b-stub}
       LLM_TIMEOUT: ${LLM_TIMEOUT:-30}
+      LLM_API_KEY: ${LLM_API_KEY:-}
       CONFIDENCE_THRESHOLD: ${CONFIDENCE_THRESHOLD:-0.75}
     depends_on:
       api:  # it creates the tables
