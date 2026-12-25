@@ -144,8 +144,7 @@ Every configuration on the test folds, for information only:
 - The larger model helped more than the simulated sessions: on validation, 0.541 to 0.630 with real
   data only, then 0.683 with simulated sessions.
 - `indentation_scope` was the class to work on. See the next section.
-- The live pipeline still builds the v1 prompt. It needs the v2 prompt before this model can be
-  served (#18).
+- The live pipeline builds this prompt ([pipeline.md](pipeline.md)). Serving the model is #18.
 
 ## Follow-up: a rule for `indentation_scope`
 
@@ -184,5 +183,4 @@ Macro-F1 of the whole system (`python scripts/score_v2.py --locked --indentation
   rule, still the highest).
 - **Label limit.** Whole blocks that are indented again are `indentation_scope` in 8 items and NONE
   in 2 (`docs/agreement.md`). Two of the 7 counted cases in the locked half are of this kind.
-- The live pipeline does not use the rule yet. `session_content`, which it calls, already returns
-  the states that the rule needs.
+- The live pipeline uses the rule ([pipeline.md](pipeline.md)).

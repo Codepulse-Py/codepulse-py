@@ -4,13 +4,13 @@
 
 Feeds every 2021 session that has a labelled candidate through the live analysis, 10 s at a time and
 only up to the moment of each decision, and compares the prompt with the one in
-data/interim/fusion (scripts/build_fusion_dataset.py). Takes about two minutes; prints counts only.
+data/interim/fusion_v2 (scripts/build_fusion_v2.py), and the indentation rule's answer with
+data/indentation_depths.csv. Takes about a minute; prints counts only.
 """
 
 from __future__ import annotations
 
 import json
-import re
 import sys
 import time
 from collections import Counter
@@ -22,8 +22,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from annotation.moves import TRIED  # noqa: E402
 from backend.app.db import StoredEvent  # noqa: E402
-from backend.worker.analysis import LiveSession, decision_ms  # noqa: E402
+from backend.worker.analysis import Candidate, LiveSession, decision_ms  # noqa: E402
 from features.run_outcomes import load_run_outcomes  # noqa: E402
 from features.states import activity  # noqa: E402
 from features.windows import RunOutcome  # noqa: E402
@@ -31,7 +32,8 @@ from replay.progsnap import Event, iter_sessions, load_main_table  # noqa: E402
 from scripts.baseline_xgb import _labelled  # noqa: E402
 
 RAW = ROOT / "data" / "raw" / "2021"
-FUSION = ROOT / "data" / "interim" / "fusion"
+FUSION = ROOT / "data" / "interim" / "fusion_v2"
+DEPTHS = ROOT / "data" / "indentation_depths.csv"
 TICK_MS = 10_000
 
 
@@ -56,7 +58,7 @@ def _rows(events: list[Event], runs: dict[int, RunOutcome]) -> list[StoredEvent]
     ]
 
 
-def _live_prompts(job) -> tuple[list[tuple[str, str | None]], list[float]]:
+def _live_prompts(job) -> tuple[list[tuple[str, Candidate | None]], list[float]]:
     events, runs, items = job
     rows, live, i, looks, out = _rows(events, runs), LiveSession(), 0, [], []
     t0, decided = activity(events)[0].timestamp, set()
@@ -74,19 +76,20 @@ def _live_prompts(job) -> tuple[list[tuple[str, str | None]], list[float]]:
             i = j
         step = live.step(due)
         hit = [c for c in step.ready if c.key[:3] == (anchor, file, detector)]
-        out.append((item_id, hit[0].messages[1]["content"] if hit else None))
+        out.append((item_id, hit[0] if hit else None))
     return out, looks
 
 
-def _post(prompt: str) -> str:
-    return prompt.split("Window ending 30 s later (30 s):")[1]
+def _parts(prompt: str) -> list[str]:
+    """Flag, code, change and trace."""
+    return prompt.split("\n\n### ")
 
 
 def main() -> int:
     df = _labelled()
     df = df[(df.cohort.astype(str) == "2021") & (df.kind == "candidate")]
     offline = {}
-    for path in FUSION.glob("fold*/fusion/test.jsonl"):
+    for path in FUSION.glob("fold*/test.jsonl"):
         for line in path.read_text().splitlines():
             x = json.loads(line)
             offline[x["id"]] = x["messages"][1]["content"]
@@ -108,23 +111,28 @@ def main() -> int:
     with Pool(6) as pool:
         done = list(pool.imap_unordered(_live_prompts, jobs))
 
-    counts, lines = Counter(), Counter()
-    for item_id, live in (x for out, _ in done for x in out):
+    depths = pd.read_csv(DEPTHS).set_index("item_id").depths
+    counts, lines, rule = Counter(), Counter(), Counter()
+    for item_id, c in (x for out, _ in done for x in out):
         want = offline[item_id]
-        if live is None:
+        if c is None:
             counts["not asked live"] += 1
-        elif live == want:
+            continue
+        live = c.messages[1]["content"]
+        if c.probs:
+            yes = max(c.probs, key=c.probs.get) != "NONE"
+            rule["same" if yes == (depths[item_id] >= TRIED) else "different"] += 1
+        if live == want:
             counts["identical"] += 1
-        elif live.split("\n\nBehaviour:")[0] != want.split("\n\nBehaviour:")[0]:
-            counts["code or flags differ"] += 1
-        elif "no activity" in _post(live) and "no activity" not in _post(want):
-            counts["dataset used a window from later"] += 1
+        elif _parts(live)[:-1] != _parts(want)[:-1]:
+            counts["code, change or flag differ"] += 1
         else:
-            counts["behaviour numbers differ"] += 1
-            changed = set(live.split("\n")) ^ set(want.split("\n"))
-            lines.update({m[1] for x in changed if (m := re.match(r"- ([^:]+):", x))})
+            counts["trace differs"] += 1
+            new = set(live.split("\n")) - set(want.split("\n"))
+            lines.update(x.split(": ")[-1] if " ran " in x else "an edit" for x in new)
     print(f"{sum(counts.values())} candidates: {dict(counts)}")
-    print("numbers that differ:", lines.most_common(8))
+    print("lines that differ:", lines.most_common(8))
+    print("answers of the indentation rule:", dict(rule))
     looks = sorted(s for _, looks in done for s in looks)
     mean, p95 = sum(looks) / len(looks), looks[int(0.95 * len(looks))]
     print(f"{len(looks)} looks: mean {mean * 1000:.0f} ms, p95 {p95 * 1000:.0f} ms, "

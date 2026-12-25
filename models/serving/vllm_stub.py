@@ -1,10 +1,10 @@
 """Stand-in for the vLLM OpenAI-compatible server (stdlib only).
 
 Lets the stack run on machines without a GPU. It mimics the handful of vLLM
-routes the pipeline calls; real serving of the fine-tuned Qwen2.5-Coder-7B
+routes the pipeline calls; real serving of the fine-tuned Qwen3.5-9B
 adapter lands in #18.
 
-**It is not a model.** On ``/v1/completions`` it agrees with the first detector
+**It is not a model.** On ``/v1/completions`` it agrees with the detector
 flag in the prompt (90%), or answers NONE if there is no flag.
 """
 
@@ -14,13 +14,13 @@ import os
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-MODEL_NAME = os.getenv("MODEL_NAME", "qwen2.5-coder-7b-stub")
+MODEL_NAME = os.getenv("MODEL_NAME", "qwen3.5-9b-stub")
 
 
 def completion(index: int, prompt: str) -> dict:
     """One ``echo`` choice: the prompt's tokens with their log-probabilities, then one new token."""
     head, _, label = prompt.rpartition(" ")
-    flag = re.search(r"^Detector flags:\n- .*? \((\w+)\), line", prompt, re.M)
+    flag = re.search(r"^Candidate: .*? \((\w+)\)\. Detector:", prompt, re.M)
     p = 0.9 if label == (flag[1] if flag else "NONE") else 0.1 / 7
     return {
         "index": index,
