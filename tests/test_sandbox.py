@@ -152,7 +152,11 @@ attempt("socket", connect)
 attempt("root", lambda: os.setuid(0))
 attempt("other user", lambda: os.setuid(20000 + (me + 1) % 8))
 for pid in filter(str.isdigit, os.listdir("/proc")):
-    if os.stat(f"/proc/{pid}").st_uid == 0:
+    try:
+        owner = os.stat(f"/proc/{pid}").st_uid
+    except FileNotFoundError:
+        continue  # it ended after the listing
+    if owner == 0:
         attempt("kill", lambda: os.kill(int(pid), signal.SIGKILL))
         attempt("memory", lambda: open(f"/proc/{pid}/mem", "rb"))
         attempt("environ", lambda: open(f"/proc/{pid}/environ").read())
