@@ -86,3 +86,10 @@ One line for each session, without any code:
 
 When a session is done, it is deleted from the service, with its consent record: nobody gave that consent.
 The harness only connects to this computer. A pack does hold student code, so keep it in `data/interim`.
+
+## Limits
+
+- **The fine-tuned model has not been used here yet.** Set `LLM_URL`, `LLM_MODEL` and `LLM_API_KEY`
+  ([pipeline.md](pipeline.md)) when the stack starts; the server must be one of the project.
+- The sessions of one student are streamed at the same time, as different participants. So hints do not
+  carry over from one session to the next, as they do for a real student.
