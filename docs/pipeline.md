@@ -78,6 +78,7 @@ fine-tuned model (Qwen3.5-9B with the final v2 adapter) is #18 ([serving.md](ser
 | `LLM_MODEL` | `qwen3.5-9b-stub` | Model name; stored with every detection |
 | `LLM_TIMEOUT` | `30` | Seconds to wait for an answer |
 | `CONFIDENCE_THRESHOLD` | `0.75` | Provisional; to be calibrated in #17 |
+| `CLOCK_SPEED` | `1` | Only for recorded sessions ([replay_harness.md](replay_harness.md)). The API needs the same value |
 
 ## When something goes wrong
 

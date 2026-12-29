@@ -19,7 +19,7 @@ from backend.app import ingest
 from backend.app.dashboard import MIN_TOKEN, Dashboard, allowed, dashboard
 from backend.app.db import Database
 from backend.app.ingest import IngestError
-from backend.app.schedule import Schedule
+from backend.app.schedule import SPEED, Schedule
 from backend.app.schemas import SessionIn, SessionOut
 from backend.app.sockets import create_sio
 
@@ -90,6 +90,7 @@ def health() -> dict:
     return {
         "status": "ok",
         "service": "api",
+        "clock_speed": SPEED,
         "deps": {
             "database": bool(os.getenv("DATABASE_URL")),
             "redis": bool(os.getenv("REDIS_URL")),

@@ -6,8 +6,10 @@ at most once, so a busy student makes one job every 10 s and not one per batch.
 
 from __future__ import annotations
 
+import os
 import time
 import uuid
+from datetime import datetime
 
 from redis.asyncio import Redis
 
@@ -17,6 +19,12 @@ OF_SESSION = "codepulse:questions-of:"
 CACHE_S = 3600
 EVERY_MS = 10_000
 LEASE_MS = 60_000  # a job whose worker died is taken over after this
+
+# How fast the clock of the analysis goes: 10 when recorded sessions are streamed ten times as fast
+# (docs/replay_harness.md). Always 1 for students.
+SPEED = float(os.getenv("CLOCK_SPEED") or 1)
+if not 1 <= SPEED <= 100:
+    raise ValueError("CLOCK_SPEED must be from 1 to 100")
 
 # Take the most overdue session and keep it, due again when the lease ends.
 _CLAIM = """
@@ -33,8 +41,12 @@ return redis.call('ZADD', KEYS[1], ARGV[3], ARGV[1])
 """
 
 
+def clock_ms(at: datetime) -> int:
+    return int(at.timestamp() * 1000 * SPEED)
+
+
 def now_ms() -> int:
-    return time.time_ns() // 1_000_000
+    return int(time.time() * 1000 * SPEED)
 
 
 class Schedule:
@@ -51,7 +63,7 @@ class Schedule:
     async def claim(self) -> tuple[uuid.UUID, int] | None:
         """A session that is due, and the lease to give back to ``done``."""
         now = now_ms()
-        lease = now + LEASE_MS
+        lease = now + int(LEASE_MS * SPEED)  # a worker is not faster than usual
         found = await self.redis.eval(_CLAIM, 1, DUE, now, lease)
         return (uuid.UUID(found), lease) if found else None
 
