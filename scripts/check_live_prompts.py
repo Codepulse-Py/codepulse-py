@@ -23,13 +23,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from annotation.moves import TRIED  # noqa: E402
-from backend.app.db import StoredEvent  # noqa: E402
 from backend.worker.analysis import Candidate, LiveSession, decision_ms  # noqa: E402
-from features.run_outcomes import load_run_outcomes  # noqa: E402
 from features.states import activity  # noqa: E402
-from features.windows import RunOutcome  # noqa: E402
-from replay.progsnap import Event, iter_sessions, load_main_table  # noqa: E402
+from replay.progsnap import iter_sessions, load_main_table  # noqa: E402
 from scripts.baseline_xgb import _labelled  # noqa: E402
+from scripts.replay_sessions import live_rows, outcomes, stored  # noqa: E402
 
 RAW = ROOT / "data" / "raw" / "2021"
 FUSION = ROOT / "data" / "interim" / "fusion_v2"
@@ -37,30 +35,9 @@ DEPTHS = ROOT / "data" / "indentation_depths.csv"
 TICK_MS = 10_000
 
 
-def _rows(events: list[Event], runs: dict[int, RunOutcome]) -> list[StoredEvent]:
-    """The session as the live editor would have sent it."""
-    out = []
-    for e in events:
-        if e.kind == "edit":
-            data = {"offset": e.edit.offset, "insert": e.edit.insert, "delete": e.edit.delete}
-            out.append((e.timestamp, 1, e.file, "edit", data))
-        elif e.kind == "run":
-            out.append((e.timestamp, 1, e.file, "run_start", {}))
-    for r in runs.values():
-        if r.end_ms is not None:
-            code = 1 if r.errored else -9 if r.terminated else 0
-            data = {"exit_code": code, "error_type": r.error_type}
-            out.append((r.end_ms, 0, "", "run_end", data))
-    out.sort(key=lambda x: x[:2])
-    return [
-        StoredEvent(event_id=i, t_ms=t, file=file, kind=kind, data=data)
-        for i, (t, _, file, kind, data) in enumerate(out, 1)
-    ]
-
-
 def _live_prompts(job) -> tuple[list[tuple[str, Candidate | None]], list[float]]:
     events, runs, items = job
-    rows, live, i, looks, out = _rows(events, runs), LiveSession(), 0, [], []
+    rows, live, i, looks, out = stored(live_rows(events, runs)), LiveSession(), 0, [], []
     t0, decided = activity(events)[0].timestamp, set()
     for item_id, anchor, detector, file in sorted(items, key=lambda x: x[1]):
         due = decision_ms(t0, anchor)
@@ -98,11 +75,7 @@ def main() -> int:
     main_table = main_table[
         [k in wanted for k in zip(main_table.subject, main_table.assignment, strict=True)]
     ]
-    runs: dict = {}
-    for r in load_run_outcomes(RAW, "2021").itertuples(index=False):
-        end = None if pd.isna(r.end_ms) else int(r.end_ms)
-        outcome = RunOutcome(bool(r.errored), bool(r.terminated), r.error_type, end)
-        runs.setdefault((r.subject, r.assignment), {})[int(r.timestamp)] = outcome
+    runs = outcomes("2021")
     jobs = [
         (events, runs.get((s, a), {}),
          [(r.item_id, int(r.anchor_ms), r.detector, r.file) for r in wanted[s, a].itertuples()])

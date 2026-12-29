@@ -1,0 +1,24 @@
+# A second, throwaway stack to stream recorded sessions into (docs/replay_harness.md):
+#   CLOCK_SPEED=10 docker compose -f docker-compose.yml -f docker-compose.replay.yml up -d --build --wait
+# It has its own name and ports, so it runs next to the normal stack. Its database is in memory and
+# is gone when it stops.
+name: codepulse-replay
+
+services:
+  api:
+    ports: !override ["127.0.0.1:8001:8000"]
+    environment:
+      CLOCK_SPEED: ${CLOCK_SPEED:-1}
+  worker:
+    environment:
+      CLOCK_SPEED: ${CLOCK_SPEED:-1}
+  postgres:
+    ports: !override ["127.0.0.1:5433:5432"]
+    volumes: !reset []
+    tmpfs: ["/var/lib/postgresql/data"]
+  redis:
+    ports: !override ["127.0.0.1:6380:6379"]
+  vllm:
+    ports: !reset []
+  frontend:
+    profiles: ["page"]  # not needed

@@ -99,6 +99,12 @@ Manually verify candidates in a local labelling tool (see [docs/annotation.md](d
 python scripts/annotate.py prepare && python scripts/annotate.py serve --annotator A
 ```
 
+Stream recorded sessions into the live service at 1× or 10× and collect the flags (see [docs/replay_harness.md](docs/replay_harness.md)):
+
+```bash
+python scripts/stream_sessions.py run PACK.jsonl.xz RESULTS.jsonl
+```
+
 ## Running the stack
 
 ```bash

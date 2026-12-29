@@ -6,6 +6,7 @@ import pytest
 
 from backend.app.db import CodingSession
 from backend.worker.main import Worker
+from features.windows import RunOutcome
 from replay.engine import Edit
 from replay.progsnap import Event
 from scripts.replay_sessions import Student, live_rows, page, summary
@@ -50,7 +51,8 @@ def long_session(t=1_000_000):
 def test_a_recorded_session_becomes_live_events():
     edit = Event(1, 10, "a.py", "edit", edit=Edit(1, 0, "x", ""))
     run, other = Event(2, 20, "a.py", "run"), Event(3, 15, "a.py", "other")
-    assert live_rows([edit, run, other], {20: (1, "NameError")}) == [
+    failed = RunOutcome(True, False, "NameError", 21)
+    assert live_rows([edit, run, other], {20: failed}) == [
         [10, "a.py", "edit", [0, "x", ""]],
         [20, "a.py", "run_start", {}],
         [21, "a.py", "run_end", {"exit_code": 1, "error_type": "NameError"}],

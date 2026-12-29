@@ -1,13 +1,14 @@
 """Replay recorded sessions through the live analysis, model and hints (docs/live_replay.md).
 
-    python scripts/replay_sessions.py pack PACK.jsonl.xz [--limit STUDENTS]     (with data/raw)
+    python scripts/replay_sessions.py pack PACK.jsonl.xz [--cohort 2021] [--fold 1]  (data/raw)
     python scripts/replay_sessions.py run PACK.jsonl.xz RESULTS.jsonl           (with LLM_URL)
     python scripts/replay_sessions.py show RESULTS.jsonl PAGE.html
 
-``pack`` writes the sessions of the 2019 students that no model was trained on, as the live editor
-would have sent them. ``run`` does what the worker does, with the clock of the recording instead of
-the real one and lists in memory instead of the database. The results and the page hold student
-code: keep them out of git.
+``pack`` writes the sessions of students the model was not trained on, as the live editor would have
+sent them: the locked half of 2019, or 2021 (all of it, or the test students of one fold). ``run``
+does what the worker does, with the clock of the recording instead of the real one and lists in
+memory instead of the database. The pack, the results and the page hold student code: keep them out
+of git. ``scripts/stream_sessions.py`` sends a pack through the real service instead.
 """
 
 from __future__ import annotations
@@ -24,18 +25,25 @@ from collections.abc import Iterator
 from multiprocessing import Lock, Pool
 from pathlib import Path
 
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from annotation.codebook import CODEBOOK, NONE  # noqa: E402
+from backend.app.convert import to_replay_events  # noqa: E402
 from backend.app.db import StoredEvent  # noqa: E402
 from backend.worker.analysis import Candidate, LiveSession  # noqa: E402
 from backend.worker.hints import build, checked_question, question_prompt  # noqa: E402
 from backend.worker.ladder import Given, next_help, resolved  # noqa: E402
 from backend.worker.llm import Llm, LlmError  # noqa: E402
+from features.windows import RunOutcome  # noqa: E402
+from mining.episodes import mine_session  # noqa: E402
+from replay.progsnap import Event, iter_sessions, load_main_table  # noqa: E402
 
-RAW = ROOT / "data" / "raw" / "2019"
+RAW = ROOT / "data" / "raw"
 SPLIT = ROOT / "data" / "split_2019_v2.json"
+FOLDS = ROOT / "data" / "folds.json"
 TICK_MS = 10_000
 EDIT = ("offset", "insert", "delete")
 RUN_MS = 1  # 2019 does not say when a run ended, only how
@@ -44,46 +52,81 @@ RUN_MS = 1  # 2019 does not say when a run ended, only how
 # ---------------------------------------------------------------- pack
 
 
-def live_rows(events, runs: dict[int, tuple[int, str]]) -> list[list]:
+def live_rows(events: list[Event], runs: dict[int, RunOutcome]) -> list[list]:
     """[t_ms, file, kind, data] of a session, as the live editor sends it, but an edit as a list
-    (EDIT). ``runs``: exit code and
-    exception type by the time of the start."""
+    (EDIT). ``runs``: the outcomes by the time of the start."""
     out = []
     for e in events:
         if e.kind == "edit":
             out.append([e.timestamp, e.file, "edit", [e.edit.offset, e.edit.insert, e.edit.delete]])
         elif e.kind == "run":
             out.append([e.timestamp, e.file, "run_start", {}])
-            if e.timestamp in runs:
-                code, error = runs[e.timestamp]
-                data = {"exit_code": code, "error_type": error}
-                out.append([e.timestamp + RUN_MS, e.file, "run_end", data])
-    out.sort(key=lambda r: r[0])
+            r = runs.get(e.timestamp)
+            if r is not None and r.end_ms is not None:
+                code = 1 if r.errored else -9 if r.terminated else 0
+                data = {"exit_code": code, "error_type": r.error_type}
+                out.append([r.end_ms, e.file, "run_end", data])
+    out.sort(key=lambda r: (r[0], r[2] != "run_end"))
     return out
 
 
-def pack(path: Path, limit: int | None) -> None:
-    from features.run_outcomes import load_run_outcomes
-    from replay.progsnap import iter_sessions, load_main_table
+def stored(rows: list[list]) -> list[StoredEvent]:
+    """The rows of ``live_rows`` as the API stores them."""
+    return [
+        StoredEvent(event_id=i, t_ms=t, file=file, kind=kind,
+                    data=dict(zip(EDIT, data, strict=True)) if kind == "edit" else data)
+        for i, (t, file, kind, data) in enumerate(rows, 1)
+    ]  # fmt: skip
 
-    students = sorted(json.loads(SPLIT.read_text())["locked_test"])[:limit]
-    table = load_main_table(RAW / "keystrokes.csv")
-    table = table[table.subject.isin(students)]
+
+def pattern_ms(rows: list[list]) -> int | None:
+    """When the first pattern appears that the live analysis decides on."""
+    found = mine_session("", "", to_replay_events(stored(rows)))
+    return min((ep.start_ms for ep in found if ep.persistent), default=None)
+
+
+def outcomes(cohort: str) -> dict[tuple[str, str], dict[int, RunOutcome]]:
+    """The outcomes of each session's runs by the time of the start."""
+    from features.run_outcomes import load_run_outcomes
+
     runs: dict = {}
-    for r in load_run_outcomes(RAW, "2019").itertuples(index=False):
-        code = 1 if r.errored else -9 if r.terminated else 0
-        runs.setdefault((r.subject, r.assignment), {})[int(r.timestamp)] = (code, r.error_type)
+    for r in load_run_outcomes(RAW / cohort, cohort).itertuples(index=False):
+        at = int(r.timestamp)
+        end = at + RUN_MS if cohort == "2019" else None if pd.isna(r.end_ms) else int(r.end_ms)
+        outcome = RunOutcome(bool(r.errored), bool(r.terminated), r.error_type, end)
+        runs.setdefault((r.subject, r.assignment), {})[at] = outcome
+    return runs
+
+
+def held_out(cohort: str, fold: int | None) -> list[str]:
+    if cohort == "2019":
+        return json.loads(SPLIT.read_text())["locked_test"]
+    folds = json.loads(FOLDS.read_text())["folds"]
+    return sum(folds, []) if fold is None else folds[fold - 1]
+
+
+def pack(path: Path, cohort: str, fold: int | None, limit: int | None) -> None:
+    students = sorted(held_out(cohort, fold))[:limit]
+    table = load_main_table(RAW / cohort / "keystrokes.csv")
+    table = table[table.subject.isin(students)]
+    runs = outcomes(cohort)
     by_student: dict[str, list] = {}
     for student, assignment, events in iter_sessions(table):
         rows = live_rows(events, runs.get((student, assignment), {}))
         if rows:
             by_student.setdefault(student, []).append({"assignment": assignment, "rows": rows})
+    # The slow part: the detectors look at every code state.
+    every = [s for of_student in by_student.values() for s in of_student]
+    with Pool(8) as pool:
+        for s, at in zip(every, pool.imap(pattern_ms, [s["rows"] for s in every]), strict=True):
+            s["pattern_ms"] = at
     with lzma.open(path, "wt") as f:
         for student, sessions in by_student.items():
             sessions.sort(key=lambda s: s["rows"][0][0])
             line = {"student": student, "sessions": sessions}
             f.write(json.dumps(line, separators=(",", ":")) + "\n")
-    print(f"{len(by_student)} students, {sum(map(len, by_student.values()))} sessions, "
+    print(f"{len(by_student)} students, {len(every)} sessions, "
+          f"{sum(s['pattern_ms'] is not None for s in every)} with a pattern, "
           f"{path.stat().st_size / 1e6:.1f} MB")  # fmt: skip
 
 
@@ -113,17 +156,7 @@ class Student:
         self.judged: dict = {}
         self.out = {"assignment": assignment, "decisions": [], "hints": [], "resolved": []}
         self.looks: list[float] = []
-        rows = [
-            StoredEvent(
-                event_id=i,
-                t_ms=t,
-                file=file,
-                kind=kind,
-                data=dict(zip(EDIT, data, strict=True)) if kind == "edit" else data,
-            )
-            for i, (t, file, kind, data) in enumerate(packed, 1)
-        ]
-        i = 0
+        rows, i = stored(packed), 0
         while i < len(rows):
             j, until = i, rows[i].t_ms + TICK_MS
             while j < len(rows) and rows[j].t_ms <= until:
@@ -416,7 +449,9 @@ def main() -> int:
     sub = ap.add_subparsers(dest="what", required=True)
     p = sub.add_parser("pack")
     p.add_argument("out", type=Path)
-    p.add_argument("--limit", type=int)
+    p.add_argument("--cohort", choices=["2019", "2021"], default="2019")
+    p.add_argument("--fold", type=int, choices=range(1, 6), help="test students of one 2021 fold")
+    p.add_argument("--limit", type=int, help="number of students")
     p = sub.add_parser("run")
     p.add_argument("packed", type=Path)
     p.add_argument("out", type=Path)
@@ -427,7 +462,9 @@ def main() -> int:
     p.add_argument("page", type=Path)
     args = ap.parse_args()
     if args.what == "pack":
-        pack(args.out, args.limit)
+        if args.fold and args.cohort != "2021":
+            ap.error("only 2021 has folds")
+        pack(args.out, args.cohort, args.fold, args.limit)
     elif args.what == "run":
         run(args.packed, args.out, args.jobs, args.threshold)
     else:

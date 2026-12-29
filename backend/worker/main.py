@@ -26,7 +26,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from annotation.codebook import NONE
 from backend.app.db import CodingSession, Consent, Database, Detection, Hint, StoredEvent
-from backend.app.schedule import EVERY_MS, Schedule, now_ms
+from backend.app.schedule import EVERY_MS, SPEED, Schedule, clock_ms, now_ms
 from backend.worker.analysis import Candidate, LiveSession
 from backend.worker.hints import build, checked_question, question_prompt
 from backend.worker.ladder import Given, next_help, resolved
@@ -95,9 +95,7 @@ class Worker:
         await asyncio.to_thread(live.feed, rows)
         # The events carry the student's clock. The quickest delivery shows how far it is off.
         if rows:
-            live.behind_ms = min(
-                int(r.received_at.timestamp() * 1000) - r.t_ms for r in rows[-CLOCK_ROWS:]
-            )
+            live.behind_ms = min(clock_ms(r.received_at) - r.t_ms for r in rows[-CLOCK_ROWS:])
         step = await asyncio.to_thread(live.step, now_ms() - live.behind_ms, decided)
         analysed_ms = round((time.perf_counter() - began) * 1000)
 
@@ -281,6 +279,8 @@ async def main() -> None:
     for sig in (signal.SIGTERM, signal.SIGINT):
         asyncio.get_running_loop().add_signal_handler(sig, stop.set)
     log.info("worker ready: model %s, threshold %.2f", llm.model, threshold)
+    if SPEED != 1:
+        log.warning("the clock goes %g times as fast: for recorded sessions only", SPEED)
     await Worker(db, schedule, llm, threshold).run(stop)
     await schedule.close()
     await db.close()
