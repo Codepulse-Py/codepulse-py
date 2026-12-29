@@ -20,7 +20,7 @@ import urllib.request
 import socketio
 
 
-def _post(url: str, body: dict | None = None, token: str = "") -> dict:
+def post(url: str, body: dict | None = None, token: str = "") -> dict:
     headers = {"Content-Type": "application/json", "Authorization": f"Bearer {token}"}
     req = urllib.request.Request(url, json.dumps(body or {}).encode(), headers, method="POST")
     with urllib.request.urlopen(req) as r:
@@ -33,7 +33,7 @@ async def student(base: str, n: int, seconds: float, per_batch: int, begin: floa
         "assignment": "bench",
         "consent": {"accepted": True, "version": "2026-12d"},
     }
-    s = await asyncio.to_thread(_post, f"{base}/api/sessions", new)
+    s = await asyncio.to_thread(post, f"{base}/api/sessions", new)
     sio = socketio.AsyncClient()
     await sio.connect(
         base, auth={k: s[k] for k in ("session_id", "token")}, transports=["websocket"]
@@ -57,7 +57,7 @@ async def student(base: str, n: int, seconds: float, per_batch: int, begin: floa
     finally:
         await sio.disconnect()
         url = f"{base}/api/sessions/{s['session_id']}/withdraw"
-        await asyncio.to_thread(_post, url, None, s["token"])
+        await asyncio.to_thread(post, url, None, s["token"])
     return took
 
 

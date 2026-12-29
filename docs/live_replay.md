@@ -3,7 +3,7 @@
 `scripts/replay_sessions.py` plays recorded sessions through the code of the live app: the analysis
 every 10 s, the indentation rule, the fine-tuned model ([serving.md](serving.md)) and the hint ladder
 ([interventions.md](interventions.md)). It is the end-to-end demo as long as the live app has no GPU
-machine.
+machine. [replay_harness.md](replay_harness.md) sends the sessions through the real service instead.
 
 **Which sessions:** the 128 students of 2019 whose sessions no model was trained on
 (`locked_test` in `data/split_2019_v2.json`).
